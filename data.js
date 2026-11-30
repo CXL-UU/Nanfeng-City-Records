@@ -47,7 +47,9 @@ window.MC_DATA = {
       "en": "",
       "title": "人员规划"
     }
-  },
+    "anniv": {
+      "en": "ANNIVERSARY",
+      "title": "周年庆"
   "mods": [
     {
       "name": "快速建造",
@@ -623,7 +625,35 @@ window.MC_DATA = {
         "风尘仆仆"
       ],
       "img": ""
-    }
+      }
   ],
+  "anniversary": {
+    "date": "2025-12-24",
+    "mode": "auto",
+    "window": 7,
+    "wish": "愿南风市的每一块方块，都有人记得。",
+    "stats": [
+      {
+        "label": "在线小时",
+        "value": "1200"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2025-12-24",
+        "icon": "🏗️",
+        "title": "南风市奠基",
+        "body": "第一块方块落下，一切从这里开始。"
+      },
+      {
+        "date": "",
+        "icon": "⭐",
+        "title": "点击编辑：里程碑 2",
+        "body": "登录后点这里，写下这一年里发生的大事。"
+      }
+    ]
+  }
+};
+
   "rev": 1795941345376
 };
