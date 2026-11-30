@@ -130,7 +130,9 @@
       <a href="#map">区域规划</a>
       <a href="#story">背景故事</a>
       <a href="#mods">使用模组</a>
-      <a href="#archive">城市档案</a>
+      <a href="#gallery">作品展览</a>
+      <a href="#log">建造日志</a>
+      <a href="#team">建造人员</a>
     </nav>
   </header>
 
@@ -208,7 +210,12 @@
       </div>
     </section>
 
-    <section id="map">
+    <section id="lore" class="module glass lore">
+      <div class="tabs" role="tablist" aria-label="城市志">
+        <button class="tab active" data-tab="map" role="tab" aria-selected="true" type="button"><span class="t-ico" aria-hidden="true">🗺️</span><span class="t-txt">区域规划</span></button>
+        <button class="tab" data-tab="story" role="tab" aria-selected="false" tabindex="-1" type="button"><span class="t-ico" aria-hidden="true">📖</span><span class="t-txt">背景故事</span></button>
+      </div>
+    <section id="map" class="lore-pane" role="tabpanel">
       <div class="sec-title"><h2><span class="en"></span><span data-edit contenteditable="false"></span></h2></div>
       <div class="split glass">
         <div class="media">
@@ -224,7 +231,7 @@
       </div>
     </section>
 
-    <section id="story">
+    <section id="story" class="lore-pane" role="tabpanel" hidden>
       <div class="sec-title"><h2><span class="en"></span><span data-edit contenteditable="false"></span></h2></div>
       <div class="split glass reverse">
         <div class="media">
@@ -239,12 +246,16 @@
         </div>
       </div>
     </section>
+    </section>
 
-    <section id="mods">
+    <section id="mods" class="fold collapsed glass">
       <div class="sec-title">
         <h2><span class="en" data-bind="sectionTitles.mods.en"></span><span data-bind="sectionTitles.mods.title" data-edit contenteditable="false"></span></h2>
         <button class="px-btn small edit-only" data-act="add-mod" type="button">＋ 添加模组</button>
+        <button class="px-btn small gray fold-toggle" data-act="fold" type="button" aria-expanded="false" aria-controls="modBody"><span class="ft-txt">展开</span><span class="ft-ar" aria-hidden="true">▾</span></button>
       </div>
+      <p class="fold-sum" id="modSummary" data-act="fold"></p>
+      <div class="fold-body" id="modBody" hidden>
       <div class="tl-filters" data-g="mod">
         <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
         <button class="chip" data-act="filter" data-f="主力模组" type="button">主力模组</button>
@@ -252,60 +263,53 @@
         <button class="chip" data-act="filter" data-f="材质光影" type="button">材质光影</button>
       </div>
       <div class="grid" id="modGrid"></div>
+      </div>
     </section>
 
-    <!-- 🏛️ 城市档案：建造日志（主栏）+ 建造人员 / 作品展览（右侧吸顶侧栏） -->
-    <section id="archive" class="archive">
+    <section id="gallery" class="module glass">
       <div class="sec-title">
-        <h2><span class="en" data-bind="sectionTitles.archive.en"></span><span data-bind="sectionTitles.archive.title" data-edit contenteditable="false">城市档案</span></h2>
+        <h2><span class="en" data-bind="sectionTitles.gallery.en"></span><span data-bind="sectionTitles.gallery.title" data-edit contenteditable="false"></span></h2>
+        <button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button>
       </div>
-      <div class="arch-grid">
-        <div class="arch-main" id="log">
-          <div class="sub-head">
-            <h3><span class="en" data-bind="sectionTitles.log.en"></span><span data-bind="sectionTitles.log.title" data-edit contenteditable="false"></span></h3>
-            <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
-            <button class="px-btn small gray edit-only" data-act="log-sort" type="button">⇅ 按日期排序</button>
-          </div>
-          <div class="tl-filters" data-g="log">
-            <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
-            <button class="chip" data-act="filter" data-f="建筑" type="button">建筑</button>
-            <button class="chip" data-act="filter" data-f="轨道交通" type="button">轨道交通</button>
-            <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
-            <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
-            <button class="chip" data-act="filter" data-f="优化" type="button">优化</button>
-          </div>
-          <div class="tl" id="tl"></div>
-        </div>
-
-        <aside class="arch-side">
-          <div class="side-card glass team" id="team">
-            <div class="sub-head">
-              <h3><span class="en" data-bind="sectionTitles.team.en"></span><span data-bind="sectionTitles.team.title" data-edit contenteditable="false"></span></h3>
-              <button class="px-btn small edit-only" data-act="add-member" type="button">＋ 添加成员</button>
-            </div>
-            <div class="grid" id="teamGrid"></div>
-          </div>
-
-          <div class="side-card glass" id="gallery">
-            <div class="sub-head">
-              <h3><span class="en" data-bind="sectionTitles.gallery.en"></span><span data-bind="sectionTitles.gallery.title" data-edit contenteditable="false"></span></h3>
-              <button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button>
-            </div>
-            <div class="tl-filters" data-g="gal">
-              <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
-              <button class="chip" data-act="filter" data-f="单体建筑" type="button">单体建筑</button>
-              <button class="chip" data-act="filter" data-f="多体建筑" type="button">多体建筑</button>
-              <button class="chip" data-act="filter" data-f="建筑群" type="button">建筑群</button>
-              <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
-              <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
-              <button class="chip" data-act="filter" data-f="轨道" type="button">轨道</button>
-              <button class="chip" data-act="filter" data-f="大型建筑群" type="button">大型建筑群</button>
-            </div>
-            <div class="grid" id="galGrid"></div>
-          </div>
-        </aside>
+      <div class="tl-filters" data-g="gal">
+        <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
+        <button class="chip" data-act="filter" data-f="单体建筑" type="button">单体建筑</button>
+        <button class="chip" data-act="filter" data-f="多体建筑" type="button">多体建筑</button>
+        <button class="chip" data-act="filter" data-f="建筑群" type="button">建筑群</button>
+        <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
+        <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
+        <button class="chip" data-act="filter" data-f="轨道" type="button">轨道</button>
+        <button class="chip" data-act="filter" data-f="大型建筑群" type="button">大型建筑群</button>
       </div>
+      <div class="grid" id="galGrid"></div>
     </section>
+
+    <section id="crew" class="module glass crew"><div class="crew-cols">
+    <section id="log" class="crew-main">
+      <div class="sec-title">
+        <h2><span class="en" data-bind="sectionTitles.log.en"></span><span data-bind="sectionTitles.log.title" data-edit contenteditable="false"></span></h2>
+        <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
+        <button class="px-btn small gray edit-only" data-act="log-sort" type="button">⇅ 按日期排序</button>
+      </div>
+      <div class="tl-filters" data-g="log">
+        <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
+        <button class="chip" data-act="filter" data-f="建筑" type="button">建筑</button>
+        <button class="chip" data-act="filter" data-f="轨道交通" type="button">轨道交通</button>
+        <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
+        <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
+        <button class="chip" data-act="filter" data-f="优化" type="button">优化</button>
+      </div>
+      <div class="tl" id="tl"></div>
+    </section>
+
+    <section id="team" class="team crew-side">
+      <div class="sec-title">
+        <h2><span class="en" data-bind="sectionTitles.team.en"></span><span data-bind="sectionTitles.team.title" data-edit contenteditable="false"></span></h2>
+        <button class="px-btn small edit-only" data-act="add-member" type="button">＋ 添加成员</button>
+      </div>
+      <div class="grid" id="teamGrid"></div>
+    </section>
+    </div></section>
   </main>
 
   <footer data-bind="meta.footer" data-edit contenteditable="false">© 2026 南风市建筑收藏集 · Not an official Minecraft product.</footer>
@@ -435,8 +439,8 @@
     m = m || {};
     return '<article class="item glass" data-type="member">' +
       imgWrapHTML('sq', '成员头像', m.img) +
-      '<h3 data-edit contenteditable="false" data-f="name">' + esc(m.name || 'Steve_ID') + '</h3>' +
-      '<div class="role" data-edit contenteditable="false" data-f="role">' + esc(m.role || '分工：主建筑师') + '</div>' +
+      '<div class="m-info"><h3 data-edit contenteditable="false" data-f="name">' + esc(m.name || 'Steve_ID') + '</h3>' +
+      '<div class="role" data-edit contenteditable="false" data-f="role">' + esc(m.role || '分工：主建筑师') + '</div></div>' +
       '<button class="px-btn small danger edit-only" data-act="del" type="button">🗑 删除</button>' +
     '</article>';
   }
@@ -602,7 +606,7 @@
     // 临时显示所有日志项，确保 innerText 能取到换行
     var tl = $('#tl');
     var hiddenState = [];
-    $$('.tl-item, #modGrid .item, #galGrid .item').forEach(function(it){ hiddenState.push([it, it.hidden]); it.hidden = false; });
+    $$('.tl-item, #modGrid .item, #galGrid .item, .fold-body, .lore-pane').forEach(function(it){ hiddenState.push([it, it.hidden]); it.hidden = false; });
 
     $$('[data-bind]').forEach(function(el){
       setPath(d, el.getAttribute('data-bind'), textOf(el));
@@ -724,6 +728,7 @@
     $$('[data-edit]').forEach(function(el){ el.setAttribute('contenteditable', editing ? 'true' : 'false'); });
     $$('.field input').forEach(function(i){ i.readOnly = !editing; });
     syncEmpty();
+    if(editing) setFold(true);
     var b = $('#authBtn'); if(b) b.textContent = editing ? '🔓 退出编辑' : '🔑';
   }
   function setEditing(on){
@@ -963,9 +968,14 @@
     progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
     var hd = $('header.top'); if(hd) hd.classList.toggle('scrolled', y > 30);
     toTop.classList.toggle('show', y > 500);
-    var secs = $$('main section'), cur = null;
+    var secs = $$('main section').filter(function(s){ return !s.hidden; }), cur = null;
     secs.forEach(function(s){ if(s.getBoundingClientRect().top <= 170) cur = s.id; });
     if(h > 0 && y >= h - 4 && secs.length) cur = secs[secs.length-1].id;
+    if(cur === 'lore') cur = loreTab;
+    if(cur === 'crew' || cur === 'team'){
+      var lg = $('#log').getBoundingClientRect(), tm = $('#team').getBoundingClientRect();
+      cur = (lg.top <= 170 && lg.bottom > 170) ? 'log' : (tm.top <= 170 && tm.bottom > 170 && tm.top < lg.top ? 'team' : 'log');
+    }
     if(cur !== lastActive){
       lastActive = cur;
       var nav = $('nav.menu');
@@ -1001,6 +1011,7 @@
   }
 
   function renderStats(animate){
+    syncHub();
     var hero = $('.hero'); if(!hero) return;
     var box = $('.stats', hero);
     if(!box){
@@ -1364,11 +1375,61 @@
     requestAnimationFrame(frame);
   }
 
+  /* ============ 板块整理：使用模组折叠 ============ */
+  function setFold(open){
+    var s = $('#mods'), body = $('#modBody'), b = $('.fold-toggle'); if(!s || !body || !b) return;
+    body.hidden = !open; s.classList.toggle('collapsed', !open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('.ft-txt', b).textContent = open ? '收起' : '展开';
+  }
+  var LORE = ['map', 'story'], loreTab = 'map';
+  function setLoreTab(id){
+    if(LORE.indexOf(id) < 0) return;
+    loreTab = id;
+    LORE.forEach(function(k){ var p = document.getElementById(k); if(p) p.hidden = (k !== id); });
+    $$('.tab').forEach(function(b){
+      var on = b.getAttribute('data-tab') === id;
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+    });
+    lastActive = null; updateScroll();
+  }
+  function syncHub(){
+    $$('.tab').forEach(function(b){
+      var tt = $('#' + b.getAttribute('data-tab') + ' .sec-title [data-edit]');
+      if(tt && tt.textContent.trim()) $('.t-txt', b).textContent = tt.textContent.trim();
+    });
+    var mods = $$('#modGrid [data-type="mod"]'), by = {}, order = [];
+    mods.forEach(function(m){
+      var ch = $('.cat-chip', m), c = ch ? ch.textContent.trim() : '';
+      if(!c) return; if(!(c in by)){ by[c] = 0; order.push(c); } by[c]++;
+    });
+    var sm = $('#modSummary');
+    if(sm) sm.textContent = '共 ' + mods.length + ' 个模组' + order.map(function(c){ return ' · ' + c + ' ' + by[c]; }).join('') + '　点击展开 ▾';
+  }
+  function jump(id){ var el = document.getElementById(id); if(el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+  function goHash(){
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    if(LORE.indexOf(id) >= 0){ setLoreTab(id); jump('lore'); }
+    else if(id === 'mods'){ setFold(true); jump('mods'); }
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target; if(!t || !t.closest) return;
+    if(t.closest('[data-act="fold"]')){ setFold($('#modBody').hidden); return; }
+    var tab = t.closest('.tab');
+    if(tab){ setLoreTab(tab.getAttribute('data-tab')); return; }
+    var a = t.closest('a[href^="#"]'); if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(LORE.indexOf(id) >= 0){ e.preventDefault(); setLoreTab(id); jump('lore'); }
+    else if(id === 'mods'){ e.preventDefault(); setFold(true); jump('mods'); }
+  });
+  window.addEventListener('hashchange', goHash);
+
   /* ============ 启动 ============ */
   setEditing(false);
   renderAll();
   initTheme();
   renderStats(true);
+  if(location.hash) setTimeout(goHash, 60);
   updateScroll();
   startTypewriter();
   startFX();
