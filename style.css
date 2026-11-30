@@ -812,3 +812,14 @@ html[data-theme="day"] .pick-item{background:rgba(255,255,255,.5)}
 .anniv-event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.anniv-event{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem}.event-icon{font-size:2rem;line-height:1.2;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.45))}.event-tag{font-size:.68rem;color:var(--gold);letter-spacing:.1em}.anniv-event h3{font-size:1.05rem;color:#fff;margin:.12rem 0 .3rem}.anniv-event p{font-size:.83rem;color:#cbd4e7}.anniv-closing{text-align:center;margin-top:2rem;padding:2rem 1rem;border-color:rgba(255,210,74,.35);background:radial-gradient(ellipse at 50% 0,rgba(255,210,74,.15),transparent 70%),var(--glass)}.anniv-closing-mark{font-family:var(--pixel-font);font-size:.75rem;color:var(--gold);letter-spacing:.2em}.anniv-closing h2{font-size:clamp(1.2rem,3vw,1.8rem);margin:.7rem 0;color:#fff0bb}.anniv-closing p{color:var(--muted);margin-bottom:1rem}.anniv-empty{grid-column:1/-1;padding:1.5rem;text-align:center;color:var(--muted)}
 @media(max-width:700px){.anniv-timeline{grid-template-columns:1fr;gap:.8rem}.anniv-memory-grid{grid-template-columns:1fr}.anniv-memory-image,.anniv-memory-placeholder{height:190px}.anniv-event-grid{grid-template-columns:1fr}.anniv-hero::before{left:2%;top:5%}.anniv-hero::after{right:3%;bottom:8%}.anniv-kicker,.anniv-eyebrow{font-size:.48rem}.anniv-heading{margin-top:2.2rem}}
 @media(prefers-reduced-motion:reduce){.anniv-memory-image img{transition:none}}
+
+
+/* ===== 周年庆倒计时 ===== */
+.anniv-countdown{max-width:560px;margin:1.5rem auto .3rem;padding:1rem 1.2rem 1.05rem;border:1px solid rgba(255,210,74,.45);background:linear-gradient(135deg,rgba(255,210,74,.13),rgba(255,255,255,.035));box-shadow:inset 0 0 22px rgba(255,210,74,.06),4px 4px 0 rgba(0,0,0,.28)}
+.anniv-countdown-title{font-family:var(--pixel-font);font-size:.68rem;letter-spacing:.08em;color:#ffe6a0;text-shadow:2px 2px #34230c;margin-bottom:.8rem}
+.anniv-countdown-digits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+.anniv-time-unit{display:flex;flex-direction:column;align-items:center;gap:.18rem;padding:.55rem .2rem;background:rgba(5,10,20,.48);border:1px solid rgba(255,210,74,.25)}
+.anniv-time-unit b{font-family:var(--pixel-font);font-size:clamp(1.25rem,4vw,2rem);line-height:1.35;color:#ffdc78;text-shadow:2px 2px #5a3b0c;font-variant-numeric:tabular-nums}
+.anniv-time-unit span{font-size:.72rem;color:#d7deed}
+.anniv-countdown-note{margin:.75rem 0 0;color:#f3dfa9;font-size:.8rem}
+@media(max-width:420px){.anniv-countdown{padding:.85rem .65rem}.anniv-countdown-title{font-size:.58rem}.anniv-countdown-digits{gap:.35rem}.anniv-time-unit{padding:.5rem .1rem}}
