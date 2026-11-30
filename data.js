@@ -1,10 +1,10 @@
-/* 南风市 · 数据文件（已合并旧内容与周年庆结构）
+/* 南风市 · 数据文件（由网站导出）
  *
- * 用法：用本文件覆盖仓库根目录里的 data.js，然后提交（commit & push）即可。
+ * 用法：用本文件覆盖仓库里的 data.js，然后提交即可。
+ * 页面加载时会对比 rev：文件里的 rev 比本地草稿新时，自动使用文件数据。
  */
 
 window.MC_DATA = {
-  "rev": 1795941345377,
   "meta": {
     "siteTitle": "南风市",
     "siteSub": "NANFENG CITY · 建筑收藏集",
@@ -31,10 +31,6 @@ window.MC_DATA = {
     }
   },
   "sectionTitles": {
-    "overview": {
-      "en": "CITY OVERVIEW",
-      "title": "城市概览"
-    },
     "mods": {
       "en": "",
       "title": "使用模组（单位：钻石）"
@@ -50,10 +46,6 @@ window.MC_DATA = {
     "team": {
       "en": "",
       "title": "人员规划"
-    },
-    "anniv": {
-      "en": "ANNIVERSARY",
-      "title": "周年庆"
     }
   },
   "mods": [
@@ -633,31 +625,5 @@ window.MC_DATA = {
       "img": ""
     }
   ],
-  "anniversary": {
-    "date": "2025-12-24",
-    "mode": "auto",
-    "window": 7,
-    "wish": "愿南风市的每一块方块，都有人记得。",
-    "stats": [],
-    "milestones": [
-      {
-        "date": "2026-10-31",
-        "icon": "🏛️",
-        "title": "万象市政府成立",
-        "body": "城市发展与各项指标进入统一管理阶段。"
-      },
-      {
-        "date": "2026-11-18",
-        "icon": "🎓",
-        "title": "喵宁学院建成",
-        "body": "楼部与大楼全部建成，为西校园做好准备。"
-      },
-      {
-        "date": "",
-        "icon": "⭐",
-        "title": "点击编辑：更多里程碑",
-        "body": "登录编辑模式后，可直接修改日期、图标、标题与说明。"
-      }
-    ]
-  }
+  "rev": 1795941345376
 };
