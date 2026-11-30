@@ -130,9 +130,7 @@
       <a href="#map">区域规划</a>
       <a href="#story">背景故事</a>
       <a href="#mods">使用模组</a>
-      <a href="#gallery">作品展览</a>
-      <a href="#log">建造日志</a>
-      <a href="#team">建造人员</a>
+      <a href="#archive">城市档案</a>
     </nav>
   </header>
 
@@ -256,47 +254,57 @@
       <div class="grid" id="modGrid"></div>
     </section>
 
-    <section id="gallery">
+    <!-- 🏛️ 城市档案：建造日志（主栏）+ 建造人员 / 作品展览（右侧吸顶侧栏） -->
+    <section id="archive" class="archive">
       <div class="sec-title">
-        <h2><span class="en" data-bind="sectionTitles.gallery.en"></span><span data-bind="sectionTitles.gallery.title" data-edit contenteditable="false"></span></h2>
-        <button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button>
+        <h2><span class="en" data-bind="sectionTitles.archive.en"></span><span data-bind="sectionTitles.archive.title" data-edit contenteditable="false">城市档案</span></h2>
       </div>
-      <div class="tl-filters" data-g="gal">
-        <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
-        <button class="chip" data-act="filter" data-f="单体建筑" type="button">单体建筑</button>
-        <button class="chip" data-act="filter" data-f="多体建筑" type="button">多体建筑</button>
-        <button class="chip" data-act="filter" data-f="建筑群" type="button">建筑群</button>
-        <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
-        <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
-        <button class="chip" data-act="filter" data-f="轨道" type="button">轨道</button>
-        <button class="chip" data-act="filter" data-f="大型建筑群" type="button">大型建筑群</button>
-      </div>
-      <div class="grid" id="galGrid"></div>
-    </section>
+      <div class="arch-grid">
+        <div class="arch-main" id="log">
+          <div class="sub-head">
+            <h3><span class="en" data-bind="sectionTitles.log.en"></span><span data-bind="sectionTitles.log.title" data-edit contenteditable="false"></span></h3>
+            <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
+            <button class="px-btn small gray edit-only" data-act="log-sort" type="button">⇅ 按日期排序</button>
+          </div>
+          <div class="tl-filters" data-g="log">
+            <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
+            <button class="chip" data-act="filter" data-f="建筑" type="button">建筑</button>
+            <button class="chip" data-act="filter" data-f="轨道交通" type="button">轨道交通</button>
+            <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
+            <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
+            <button class="chip" data-act="filter" data-f="优化" type="button">优化</button>
+          </div>
+          <div class="tl" id="tl"></div>
+        </div>
 
-    <section id="log">
-      <div class="sec-title">
-        <h2><span class="en" data-bind="sectionTitles.log.en"></span><span data-bind="sectionTitles.log.title" data-edit contenteditable="false"></span></h2>
-        <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
-        <button class="px-btn small gray edit-only" data-act="log-sort" type="button">⇅ 按日期排序</button>
-      </div>
-      <div class="tl-filters" data-g="log">
-        <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
-        <button class="chip" data-act="filter" data-f="建筑" type="button">建筑</button>
-        <button class="chip" data-act="filter" data-f="轨道交通" type="button">轨道交通</button>
-        <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
-        <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
-        <button class="chip" data-act="filter" data-f="优化" type="button">优化</button>
-      </div>
-      <div class="tl" id="tl"></div>
-    </section>
+        <aside class="arch-side">
+          <div class="side-card glass team" id="team">
+            <div class="sub-head">
+              <h3><span class="en" data-bind="sectionTitles.team.en"></span><span data-bind="sectionTitles.team.title" data-edit contenteditable="false"></span></h3>
+              <button class="px-btn small edit-only" data-act="add-member" type="button">＋ 添加成员</button>
+            </div>
+            <div class="grid" id="teamGrid"></div>
+          </div>
 
-    <section id="team" class="team">
-      <div class="sec-title">
-        <h2><span class="en" data-bind="sectionTitles.team.en"></span><span data-bind="sectionTitles.team.title" data-edit contenteditable="false"></span></h2>
-        <button class="px-btn small edit-only" data-act="add-member" type="button">＋ 添加成员</button>
+          <div class="side-card glass" id="gallery">
+            <div class="sub-head">
+              <h3><span class="en" data-bind="sectionTitles.gallery.en"></span><span data-bind="sectionTitles.gallery.title" data-edit contenteditable="false"></span></h3>
+              <button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button>
+            </div>
+            <div class="tl-filters" data-g="gal">
+              <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
+              <button class="chip" data-act="filter" data-f="单体建筑" type="button">单体建筑</button>
+              <button class="chip" data-act="filter" data-f="多体建筑" type="button">多体建筑</button>
+              <button class="chip" data-act="filter" data-f="建筑群" type="button">建筑群</button>
+              <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
+              <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
+              <button class="chip" data-act="filter" data-f="轨道" type="button">轨道</button>
+              <button class="chip" data-act="filter" data-f="大型建筑群" type="button">大型建筑群</button>
+            </div>
+            <div class="grid" id="galGrid"></div>
+          </div>
+        </aside>
       </div>
-      <div class="grid" id="teamGrid"></div>
     </section>
   </main>
 

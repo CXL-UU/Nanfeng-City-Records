@@ -31,6 +31,10 @@ window.MC_DATA = {
     }
   },
   "sectionTitles": {
+    "archive": {
+      "en": "",
+      "title": "城市档案"
+    },
     "mods": {
       "en": "",
       "title": "使用模组（单位：钻石）"
