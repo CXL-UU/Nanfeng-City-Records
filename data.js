@@ -434,6 +434,35 @@ window.MC_DATA = {
   ],
   "logs": [
     {
+      "date": "2026-11-30",
+      "stage": "V99",
+      "cat": "建筑",
+      "title": "周年庆确认！",
+      "body": "7人于今天开会讨论于2026，12,26举办南风市一周年周年庆",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "天羽悠悠",
+        "龙华WX",
+        "风尘仆仆",
+        "鹿乃故里",
+        "风又"
+      ],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIYsmsNLZL6X1QPBSpcZCaVAR96_cQlAAKdHwACDy5pULOcoFJiVJryPQQ.jpg"
+    },
+    {
+      "date": "2026-11-30",
+      "stage": "V0.1",
+      "cat": "建筑",
+      "title": "城市体育馆",
+      "body": "城市体育馆加工完成",
+      "builders": [
+        "风尘仆仆",
+        "风又"
+      ],
+      "img": ""
+    },
+    {
       "date": "2026-11-29",
       "stage": "",
       "cat": "轨道交通",
@@ -625,5 +654,5 @@ window.MC_DATA = {
       "img": ""
     }
   ],
-  "rev": 1795941345376
+  "rev": 1796025791624
 };
