@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="南风市 · 我的世界建筑作品与收藏集：区域规划、背景故事、使用模组、作品展览与建造日志。">
+<meta name="theme-color" content="#0d1b2a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="南风市 · 我的世界建筑作品与收藏集">
+<meta property="og:description" content="收藏服务器里最用心的建筑作品、世界观设定与团队故事。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2312324a'/%3E%3Crect x='12' y='1' width='3' height='3' fill='%23ffd24a'/%3E%3Crect x='1' y='10' width='3' height='6' fill='%235dd35d'/%3E%3Crect x='5' y='7' width='4' height='9' fill='%233aa43a'/%3E%3Crect x='10' y='9' width='4' height='7' fill='%232f8f2f'/%3E%3C/svg%3E">
 <script>
 /* 首屏前先确定主题，避免闪烁 */
 (function(){
@@ -15,7 +21,9 @@
 </script>
 <title>南风市 · 我的世界建筑作品与收藏集</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -53,10 +61,11 @@
     <label>日期<input type="date" id="lfDate"></label>
     <label>版本号 / 阶段标签<input type="text" id="lfStage" maxlength="30" placeholder="如 v0.3 主体结构"></label>
     <label>分类
-      <select id="lfCat"><option>建筑</option><option>红石</option><option>地形</option><option>优化</option></select>
+      <select id="lfCat"><option>建筑</option><option>轨道交通</option><option>道路</option><option>地形</option><option>优化</option></select>
     </label>
     <label>标题<input type="text" id="lfTitle" maxlength="60" placeholder="这次的主题"></label>
     <label>正文（这次干了什么）<textarea id="lfBody" rows="4" placeholder="写下这次的进展、遇到的问题、用到的方块…"></textarea></label>
+    <div class="form-label">建造人员（可多选，也可不选）<div class="pick-list" id="lfBuilders"></div></div>
     <label>图片链接（可留空，留空则不显示图片）<input type="text" id="lfImg" placeholder="https://..."></label>
     <div id="lfMsg"></div>
     <div class="row">
@@ -64,6 +73,20 @@
       <button class="px-btn gray" type="button" id="lfCancel">取消</button>
     </div>
   </form>
+</div>
+
+<!-- 选择建造人员 -->
+<div id="pickModal" class="modal">
+  <div class="lock-card form-card glass" role="dialog" aria-label="选择建造人员">
+    <h2>👷 选择建造人员</h2>
+    <p class="pick-hint">可单选或多选，名单来自页面下方「人员规划」。</p>
+    <div class="pick-list" id="pickList"></div>
+    <div class="row">
+      <button class="px-btn" id="pickOk" type="button">确定</button>
+      <button class="px-btn gray" id="pickClear" type="button">清空</button>
+      <button class="px-btn gray" id="pickCancel" type="button">取消</button>
+    </div>
+  </div>
 </div>
 
 <!-- 密码锁 -->
@@ -82,7 +105,13 @@
 </div>
 
 <div id="toast"></div>
-<div id="lightbox"><img src="" alt=""></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+  <img src="" alt="">
+  <button class="lb-nav lb-prev" type="button" aria-label="上一张">‹</button>
+  <button class="lb-nav lb-next" type="button" aria-label="下一张">›</button>
+  <button class="lb-nav lb-close" type="button" aria-label="关闭">✕</button>
+  <div class="lb-count"></div>
+</div>
 
 <div id="app">
   <div class="bg" id="bg"></div>
@@ -97,7 +126,7 @@
     </div>
     <nav class="menu">
       <a href="#home">主页</a>
-      <a href="#anniv" id="navAnniv" hidden>🎂 周年庆</a>
+      <a href="#anniversary">周年庆典</a>
       <a href="#map">区域规划</a>
       <a href="#story">背景故事</a>
       <a href="#mods">使用模组</a>
@@ -107,22 +136,9 @@
     </nav>
   </header>
 
-  <!-- 周年庆横幅：周年前后自动出现（见下方 #anniv 卡片和 data.js 的 anniversary） -->
-  <div id="annivBar" class="anniv-bar" hidden>
-    <a href="#anniv" id="annivBarText"></a>
-    <button type="button" data-act="bar-close" aria-label="关闭横幅">✕</button>
-  </div>
-
   <main>
-
-    <!-- 卡片 1 · 🏙️ 城市概览：简介 + 统计数字（数字由 JS 按实际条目数自动统计） -->
-    <section id="home" class="panel glass">
-      <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">🏙️</span>
-        <h2><span class="en" data-bind="sectionTitles.overview.en">CITY OVERVIEW</span><span data-bind="sectionTitles.overview.title" data-edit contenteditable="false">城市概览</span></h2>
-        
-      </div>
-      <div class="hero">
+    <section id="home">
+      <div class="hero glass">
         <svg class="logo big" aria-hidden="true"><use href="#nanfeng-logo"/></svg>
         <div class="pixel-tag" data-bind="meta.heroTag" data-edit contenteditable="false">MINECRAFT BUILD SHOWCASE</div>
         <h2 data-bind="meta.heroTitle" data-edit contenteditable="false">欢迎来到南风市</h2>
@@ -134,54 +150,62 @@
       </div>
     </section>
 
-    <!-- 🎂 周年庆：倒计时 + 蛋糕烟花 + 年度数据 + 里程碑。周年前后自动显示；数据在 data.js 的 anniversary 字段 -->
-    <section id="anniv" class="panel glass anniv" hidden>
-      <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">🎂</span>
-        <h2><span class="en" data-bind="sectionTitles.anniv.en">ANNIVERSARY</span><span data-bind="sectionTitles.anniv.title" data-edit contenteditable="false">周年庆</span></h2>
-        <span class="an-ctl">
-          <label>建城日 <input type="date" id="anDate"></label>
-          <label>显示 <select id="anMode"><option value="auto">自动（周年前后）</option><option value="on">常开</option><option value="off">关闭</option></select></label>
-        </span>
-      </div>
-      <p class="an-note" id="anNote"></p>
-
-      <div class="an-hero">
-        <div class="cake" id="cake"></div>
-        <div class="an-main">
-          <div class="an-kicker" id="anKicker"></div>
-          <div class="an-count" id="anCount"></div>
-          <div class="an-days" id="anDays"></div>
-          <div class="an-msg">
-            <div class="an-hint">👆 点一点蜡烛，许个愿吧</div>
-            <p class="an-wish" data-edit data-an="wish" contenteditable="false"></p>
-          </div>
-          <div class="an-actions">
-            <button class="px-btn" data-act="fw" type="button">🎆 放烟花</button>
-            <button class="px-btn gray" id="cakeReset" data-act="cake-reset" type="button" hidden>↺ 再来一次</button>
-          </div>
+    <section id="anniversary" class="anniversary-section">
+      <div class="anniv-hero glass">
+        <div class="anniv-kicker">NANFENG CITY · CELEBRATION</div>
+        <div class="anniv-emblem" aria-hidden="true">✦</div>
+        <p class="anniv-overline">城市记忆 · 荣耀同行 · 共赴未来</p>
+        <h2>南风市周年庆典</h2>
+        <p class="anniv-slogan">一路向南，风景依旧。</p>
+        <p class="anniv-intro">从最初的一方土地，到今天灯火相连的城市。每一块方块、每一条道路、每一位同行者，都写下了南风市独一无二的故事。</p>
+        <div class="anniv-actions">
+          <a class="px-btn anniv-gold-btn" href="#anniv-history">⌛ 回顾城市历程</a>
+          <a class="px-btn gray" href="#anniv-memories">✧ 走进城市记忆</a>
         </div>
+        <div class="anniv-stats" id="annivStats" aria-label="城市建设数据"></div>
+        <div class="anniv-spark" aria-hidden="true">✦　·　✧　·　✦</div>
       </div>
 
-      <h3 class="an-sub">📊 年度数据 <button class="px-btn small edit-only" data-act="add-stat" type="button">＋ 添加数据项</button></h3>
-      <div class="an-stats" id="anStats"></div>
+      <div class="anniv-heading" id="anniv-history">
+        <span class="anniv-eyebrow">THE ROAD WE BUILT</span>
+        <h2>城市成长纪事</h2>
+        <p>重要的每一步，都值得被认真记住。</p>
+      </div>
+      <div class="anniv-timeline glass" id="annivTimeline" aria-live="polite"></div>
 
-      <h3 class="an-sub">🏆 里程碑 <button class="px-btn small edit-only" data-act="add-ms" type="button">＋ 添加里程碑</button></h3>
-      <div class="grid an-ms" id="anMs"></div>
+      <div class="anniv-heading" id="anniv-memories">
+        <span class="anniv-eyebrow">CITY MEMORIES</span>
+        <h2>值得珍藏的城市记忆</h2>
+        <p>这些作品，拼成了我们共同生活过的南风市。</p>
+      </div>
+      <div class="anniv-memory-grid" id="annivMemories"></div>
+
+      <div class="anniv-heading">
+        <span class="anniv-eyebrow">FESTIVAL PROGRAM</span>
+        <h2>周年庆典企划</h2>
+        <p>把庆祝变成一场全城参与的节日。以下为活动创意，可按实际安排调整。</p>
+      </div>
+      <div class="anniv-event-grid">
+        <article class="anniv-event glass"><span class="event-icon">🎆</span><div><span class="event-tag">夜间庆典</span><h3>城市烟花之夜</h3><p>在城市广场集合，用一场烟花为南风市庆生。</p></div></article>
+        <article class="anniv-event glass"><span class="event-icon">🚇</span><div><span class="event-tag">城市巡游</span><h3>周年纪念专列</h3><p>乘坐特别涂装列车，串联城市地标与特色街区。</p></div></article>
+        <article class="anniv-event glass"><span class="event-icon">🏙️</span><div><span class="event-tag">开放日</span><h3>全城建筑巡礼</h3><p>走进平日不曾留意的角落，发现建筑背后的故事。</p></div></article>
+        <article class="anniv-event glass"><span class="event-icon">📸</span><div><span class="event-tag">共同留念</span><h3>市民纪念合影</h3><p>邀请建设者与朋友们，在最喜欢的城市地标前合影。</p></div></article>
+      </div>
+
+      <div class="anniv-closing glass">
+        <div class="anniv-closing-mark">南风市</div>
+        <h2>下一段故事，由我们继续书写。</h2>
+        <p>感谢每一位让这座城市变得特别的人。</p>
+        <a class="px-btn anniv-gold-btn" href="#team">致敬每一位建设者　→</a>
+      </div>
     </section>
 
-    <!-- 卡片 2 · 🗺️ 区域规划：规划图 + 分区说明 -->
-    <section id="map" class="panel glass">
-      <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">🗺️</span>
-        <h2><span class="en">MAP</span><span data-edit contenteditable="false">区域规划</span></h2>
-        
-      </div>
-      <div class="split">
+    <section id="map">
+      <div class="sec-title"><h2><span class="en"></span><span data-edit contenteditable="false"></span></h2></div>
+      <div class="split glass">
         <div class="media">
           <div class="img-wrap">
-            <img src="" alt="区域规划地图" loading="lazy" referrerpolicy="no-referrer">
-            <button class="copy-btn" data-act="copy" type="button">⧉ 复制链接</button>
+            <img src="" alt="区域规划地图" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <button class="swap-btn edit-only" data-act="swap" type="button">✎ 换图</button>
           </div>
         </div>
@@ -192,18 +216,12 @@
       </div>
     </section>
 
-    <!-- 卡片 3 · 📖 背景故事：“很久以前……”的叙事 -->
-    <section id="story" class="panel glass">
-      <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">📖</span>
-        <h2><span class="en">STORY</span><span data-edit contenteditable="false">背景故事</span></h2>
-        
-      </div>
-      <div class="split reverse">
+    <section id="story">
+      <div class="sec-title"><h2><span class="en"></span><span data-edit contenteditable="false"></span></h2></div>
+      <div class="split glass reverse">
         <div class="media">
           <div class="img-wrap">
-            <img src="" alt="背景故事插图" loading="lazy" referrerpolicy="no-referrer">
-            <button class="copy-btn" data-act="copy" type="button">⧉ 复制链接</button>
+            <img src="" alt="背景故事插图" loading="lazy" decoding="async" referrerpolicy="no-referrer">
             <button class="swap-btn edit-only" data-act="swap" type="button">✎ 换图</button>
           </div>
         </div>
@@ -214,77 +232,82 @@
       </div>
     </section>
 
-    <!-- 卡片 4 · 🧩 使用模组：卡片里再套一个紧凑的小网格（纯文字，无图片） -->
-    <section id="mods" class="panel glass">
+    <section id="mods">
       <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">🧩</span>
-        <h2><span class="en" data-bind="sectionTitles.mods.en">MODS</span><span data-bind="sectionTitles.mods.title" data-edit contenteditable="false">使用模组</span></h2>
-        <span class="count" data-count="mods"></span><button class="px-btn small edit-only" data-act="add-mod" type="button">＋ 添加模组</button>
+        <h2><span class="en" data-bind="sectionTitles.mods.en"></span><span data-bind="sectionTitles.mods.title" data-edit contenteditable="false"></span></h2>
+        <button class="px-btn small edit-only" data-act="add-mod" type="button">＋ 添加模组</button>
       </div>
-      <div class="grid compact" id="modGrid"></div>
+      <div class="tl-filters" data-g="mod">
+        <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
+        <button class="chip" data-act="filter" data-f="主力模组" type="button">主力模组</button>
+        <button class="chip" data-act="filter" data-f="装饰模组" type="button">装饰模组</button>
+        <button class="chip" data-act="filter" data-f="材质光影" type="button">材质光影</button>
+      </div>
+      <div class="grid" id="modGrid"></div>
     </section>
 
-    <!-- 卡片 5 · 🎨 作品展览：建筑截图网格 -->
-    <section id="gallery" class="panel glass">
+    <section id="gallery">
       <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">🎨</span>
-        <h2><span class="en" data-bind="sectionTitles.gallery.en">GALLERY</span><span data-bind="sectionTitles.gallery.title" data-edit contenteditable="false">作品展览</span></h2>
-        <span class="count" data-count="gallery"></span><button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button>
+        <h2><span class="en" data-bind="sectionTitles.gallery.en"></span><span data-bind="sectionTitles.gallery.title" data-edit contenteditable="false"></span></h2>
+        <button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button>
+      </div>
+      <div class="tl-filters" data-g="gal">
+        <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
+        <button class="chip" data-act="filter" data-f="单体建筑" type="button">单体建筑</button>
+        <button class="chip" data-act="filter" data-f="多体建筑" type="button">多体建筑</button>
+        <button class="chip" data-act="filter" data-f="建筑群" type="button">建筑群</button>
+        <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
+        <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
+        <button class="chip" data-act="filter" data-f="轨道" type="button">轨道</button>
+        <button class="chip" data-act="filter" data-f="大型建筑群" type="button">大型建筑群</button>
       </div>
       <div class="grid" id="galGrid"></div>
     </section>
 
-    <!-- 卡片 6 · 📋 建造日志：时间线 -->
-    <section id="log" class="panel glass">
+    <section id="log">
       <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">📋</span>
-        <h2><span class="en" data-bind="sectionTitles.log.en">DEVLOG</span><span data-bind="sectionTitles.log.title" data-edit contenteditable="false">建造日志</span></h2>
-        <span class="count" data-count="log"></span><button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
+        <h2><span class="en" data-bind="sectionTitles.log.en"></span><span data-bind="sectionTitles.log.title" data-edit contenteditable="false"></span></h2>
+        <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
         <button class="px-btn small gray edit-only" data-act="log-sort" type="button">⇅ 按日期排序</button>
       </div>
-      <div class="tl-filters">
+      <div class="tl-filters" data-g="log">
         <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
         <button class="chip" data-act="filter" data-f="建筑" type="button">建筑</button>
-        <button class="chip" data-act="filter" data-f="红石" type="button">红石</button>
+        <button class="chip" data-act="filter" data-f="轨道交通" type="button">轨道交通</button>
+        <button class="chip" data-act="filter" data-f="道路" type="button">道路</button>
         <button class="chip" data-act="filter" data-f="地形" type="button">地形</button>
         <button class="chip" data-act="filter" data-f="优化" type="button">优化</button>
       </div>
       <div class="tl" id="tl"></div>
     </section>
 
-    <!-- 卡片 7 · 👥 建造人员：成员卡片 -->
-    <section id="team" class="panel glass team">
+    <section id="team" class="team">
       <div class="sec-title">
-        <span class="sec-ico" aria-hidden="true">👥</span>
-        <h2><span class="en" data-bind="sectionTitles.team.en">TEAM</span><span data-bind="sectionTitles.team.title" data-edit contenteditable="false">建造人员</span></h2>
-        <span class="count" data-count="team"></span><button class="px-btn small edit-only" data-act="add-member" type="button">＋ 添加成员</button>
+        <h2><span class="en" data-bind="sectionTitles.team.en"></span><span data-bind="sectionTitles.team.title" data-edit contenteditable="false"></span></h2>
+        <button class="px-btn small edit-only" data-act="add-member" type="button">＋ 添加成员</button>
       </div>
       <div class="grid" id="teamGrid"></div>
     </section>
-
   </main>
 
   <footer data-bind="meta.footer" data-edit contenteditable="false">© 2026 南风市建筑收藏集 · Not an official Minecraft product.</footer>
 </div>
 
 <div id="toolbar" class="glass edit-only">
-  <span id="saveState"></span>
   <button class="px-btn small" data-act="save" type="button">💾 保存草稿</button>
-  <button class="px-btn small" data-act="export-js" type="button">⬇ 导出 data.js（发布用）</button>
+  <button class="px-btn small" data-act="export-js" type="button">⬇ 导出 data.js</button>
   <button class="px-btn small gray" data-act="bg" type="button">🖼 设置背景图</button>
-  <button class="px-btn small danger" data-act="reset" type="button">↺ 丢弃草稿</button>
+  <button class="px-btn small danger" data-act="reset" type="button">↺ 重置</button>
 </div>
 <button id="authBtn" class="px-btn small gray" type="button" title="编辑登录" aria-label="编辑登录">🔑</button>
 
-<!-- 数据文件：作品 / 人员 / 日志 / 模组 / 文案都在 data.js 里 -->
 <script src="data.js"></script>
 <script>
 (function(){
   'use strict';
   /* ============ 配置 ============ */
-  var PASSWORD = 'mc2026';
+  var PASSWORD = 'a1472880';
   var DRAFT_KEY = 'mc_draft_v3';
-  var dirty = false;                  // 有尚未导出到 data.js 的改动
 
   var $ = function(s,r){return (r||document).querySelector(s)};
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -306,48 +329,18 @@
 
   /* ============ 工具 ============ */
   var toastTimer;
-  function toast(msg, err, ms){
+  function toast(msg, err){
     var t = $('#toast');
     t.textContent = msg;
     t.className = 'show' + (err ? ' err' : '');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.className = ''; }, ms || 2000);
-  }
-  function updateState(){
-    var s = $('#saveState'); if(!s) return;
-    s.textContent = dirty ? '● 有改动尚未导出：访客暂时看不到（请导出 data.js 并提交到仓库）' : '✓ 当前内容与 data.js 一致';
-    s.classList.toggle('dirty', dirty);
-  }
-  function copyText(text){
-    if(navigator.clipboard && window.isSecureContext){
-      return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback()});
-    }
-    return Promise.resolve(fallback());
-    function fallback(){
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-      document.body.appendChild(ta); ta.focus(); ta.select();
-      var ok = false;
-      try{ ok = document.execCommand('copy'); }catch(e){}
-      ta.remove(); return ok;
-    }
+    toastTimer = setTimeout(function(){ t.className = ''; }, 2000);
   }
   function esc(s){return String(s == null ? '' : s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function textOf(el){
     if(!el) return '';
     var v = (el.innerText != null ? el.innerText : el.textContent);
     return v.replace(/^\s+|\s+$/g, '');
-  }
-  function cleanHtml(html){
-    var t = document.createElement('template'); t.innerHTML = String(html || '');
-    Array.prototype.forEach.call(t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,form,input,button,svg,math,img'), function(n){ n.remove(); });
-    Array.prototype.forEach.call(t.content.querySelectorAll('*'), function(n){
-      Array.prototype.slice.call(n.attributes).forEach(function(at){
-        var ok = n.tagName === 'A' && at.name.toLowerCase() === 'href' && /^(https?:|mailto:|#)/i.test(at.value.trim());
-        if(!ok) n.removeAttribute(at.name);
-      });
-    });
-    return t.innerHTML;
   }
   function getPath(obj, path){
     var parts = path.split('.'), o = obj;
@@ -371,35 +364,52 @@
   /* ============ 模板 ============ */
   function imgWrapHTML(cls, alt, src){
     return '<div class="img-wrap ' + (cls||'') + '">' +
-      '<img src="' + esc(src || '') + '" alt="' + esc(alt||'') + '" loading="lazy" referrerpolicy="no-referrer">' +
-      '<button class="copy-btn" data-act="copy" type="button">⧉ 复制链接</button>' +
+      '<img src="' + esc(src || '') + '" alt="' + esc(alt||'') + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
       '<button class="swap-btn edit-only" data-act="swap" type="button">✎ 换图</button>' +
     '</div>';
   }
   function logImgHTML(src){
     return '<div class="img-wrap wide">' +
-      '<img src="' + esc(src || '') + '" alt="日志配图" loading="lazy" referrerpolicy="no-referrer">' +
-      '<button class="copy-btn" data-act="copy" type="button">⧉ 复制链接</button>' +
+      '<img src="' + esc(src || '') + '" alt="日志配图" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
       '<button class="swap-btn edit-only" data-act="swap" type="button">✎ 换图</button>' +
     '</div>';
   }
+  function buildersHTML(arr){
+    arr = Array.isArray(arr) ? arr : [];
+    return '<div class="builders' + (arr.length ? '' : ' empty') + '" data-builders="' + esc(JSON.stringify(arr)) + '">' +
+      '<span class="b-label">建造</span>' +
+      '<span class="b-list">' + arr.map(function(n){ return '<span class="b-chip">' + esc(n) + '</span>'; }).join('') + '</span>' +
+      '<button class="px-btn small gray edit-only" data-act="pick-builders" type="button">👷 选择建造人员</button>' +
+    '</div>';
+  }
+  var CARD = {
+    mod:{grid:'#modGrid', sel:'[data-type="mod"]', cats:['主力模组', '装饰模组', '材质光影']},
+    gal:{grid:'#galGrid', sel:'[data-type="gal"]', cats:['单体建筑', '多体建筑', '建筑群', '地形', '道路', '轨道', '大型建筑群']}
+  };
+  var cardFilter = {mod:'all', gal:'all'};
+  function cardCat(g, c){ var cs = CARD[g].cats; return cs.indexOf(c) < 0 ? cs[0] : c; }
+  function catChipHTML(g, c){
+    c = cardCat(g, c);
+    return '<button class="cat-chip" data-act="card-cat" data-g="' + g + '" data-c="' + esc(c) + '" type="button" title="编辑模式下点击切换分类">' + esc(c) + '</button>';
+  }
   function tplMod(m){
     m = m || {};
-    return '<article class="item mod glass" data-type="mod">' +
-      '<div class="mod-head"><span class="mod-ico"></span>' +
-      '<h3 data-edit contenteditable="false" data-f="name">' + esc(m.name || '模组名称') + '</h3></div>' +
-      '<p class="desc" data-edit contenteditable="false" data-f="desc">' + esc(m.desc || '') + '</p>' +
-      '<label class="field' + (m.code ? '' : ' empty') + '"><span>组件码</span><input class="code" data-f="code" placeholder="待填写" readonly value="' + esc(m.code || '') + '"></label>' +
-      '<label class="field price' + (m.price ? '' : ' empty') + '"><span>售价</span><input class="price-in" data-f="price" placeholder="¥ 0.00" readonly value="' + esc(m.price || '') + '"></label>' +
+    return '<article class="item glass" data-type="mod" data-cat="' + esc(cardCat('mod', m.cat)) + '">' +
+      '<div class="tag-row">' + catChipHTML('mod', m.cat) + '</div>' +
+      '<h3 data-edit contenteditable="false" data-f="name">' + esc(m.name || '模组名称') + '</h3>' +
+      '<label class="field"><span>组件码</span><input class="code" data-f="code" placeholder="选填，可留空" readonly value="' + esc(m.code || '') + '"></label>' +
+      '<label class="field price"><span>售价</span><input class="price-in" data-f="price" placeholder="选填" readonly value="' + esc(m.price || '') + '"></label>' +
       '<button class="px-btn small danger edit-only" data-act="del" type="button">🗑 删除</button>' +
     '</article>';
   }
   function tplGal(g){
     g = g || {};
-    return '<figure class="item glass" data-type="gal">' +
+    return '<figure class="item glass" data-type="gal" data-cat="' + esc(cardCat('gal', g.cat)) + '">' +
       imgWrapHTML('', '建筑截图', g.img) +
+      '<div class="tag-row">' + catChipHTML('gal', g.cat) + '</div>' +
       '<h3 data-edit contenteditable="false" data-f="name">' + esc(g.name || '建筑名称') + '</h3>' +
       '<p class="desc" data-edit contenteditable="false" data-f="desc">' + esc(g.desc || '') + '</p>' +
+      buildersHTML(g.builders) +
       '<button class="px-btn small danger edit-only" data-act="del" type="button">🗑 删除</button>' +
     '</figure>';
   }
@@ -423,6 +433,7 @@
         '</div>' +
         '<h3 data-edit contenteditable="false">' + esc(o.title || '') + '</h3>' +
         '<p class="desc" data-edit contenteditable="false">' + esc(o.body || '') + '</p>' +
+        buildersHTML(o.builders) +
         (o.img ? logImgHTML(o.img) : '') +
         '<div class="tools edit-only">' +
           '<button class="px-btn small gray add-img" data-act="log-addimg" type="button">＋ 配图</button>' +
@@ -430,6 +441,32 @@
           '<button class="px-btn small danger" data-act="log-del" type="button">🗑 删除</button>' +
         '</div>' +
       '</div></article>';
+  }
+
+  /* ============ 周年庆专题：复用真实日志、作品与成员数据 ============ */
+  function renderAnniversary(){
+    var d = currentData || {}, logs = (d.logs || []).slice().filter(function(x){ return x && (x.date || x.title); });
+    logs.sort(function(a,b){ return String(a.date || '').localeCompare(String(b.date || '')); });
+    var gallery = (d.gallery || []).filter(function(x){ return x && x.name; });
+    var team = (d.team || []).filter(function(x){ return x && x.name; });
+    var stats = $('#annivStats');
+    if(stats) stats.innerHTML = [
+      [gallery.length, '收录城市作品'], [logs.length, '记录建设节点'], [team.length, '同行建设成员']
+    ].map(function(x){ return '<div class="anniv-stat"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+    var timeline = $('#annivTimeline');
+    if(timeline){
+      var milestones = logs.slice(0, 6);
+      timeline.innerHTML = milestones.length ? milestones.map(function(x,i){
+        return '<article class="anniv-milestone"><span class="milestone-dot">' + (i+1) + '</span><div class="milestone-date">' + esc(x.date || '日期待补充') + (x.stage ? ' · ' + esc(x.stage) : '') + '</div><h3>' + esc(x.title || '城市建设节点') + '</h3><p>' + esc(x.body || '') + '</p><span class="milestone-category">' + esc(x.cat || '城市建设') + '</span></article>';
+      }).join('') : '<p class="anniv-empty">建造日志还没有内容，添加日志后，这里就会自动生成城市成长纪事。</p>';
+    }
+    var memories = $('#annivMemories');
+    if(memories){
+      var picks = gallery.slice(0,3);
+      memories.innerHTML = picks.length ? picks.map(function(x){
+        return '<article class="anniv-memory glass">' + (x.img ? '<div class="anniv-memory-image"><img src="' + esc(x.img) + '" alt="' + esc(x.name) + '" loading="lazy"></div>' : '<div class="anniv-memory-placeholder">南风市 · 城市记忆</div>') + '<div class="anniv-memory-copy"><span>FEATURED MEMORY</span><h3>' + esc(x.name) + '</h3><p>' + esc(x.desc || '一份值得珍藏的城市记忆。') + '</p>' + (x.builders && x.builders.length ? '<small>建设者：' + esc(x.builders.join('、')) + '</small>' : '') + '</div></article>';
+      }).join('') : '<p class="anniv-empty">作品展览添加内容后，这里会自动展示城市记忆。</p>';
+    }
   }
 
   /* ============ 渲染（数据 → DOM） ============ */
@@ -445,6 +482,7 @@
 
     renderSplit('map', d.sections && d.sections.map);
     renderSplit('story', d.sections && d.sections.story);
+    renderAnniversary();
 
     $('#modGrid').innerHTML  = (d.mods || []).map(tplMod).join('');
     $('#galGrid').innerHTML  = (d.gallery || []).map(tplGal).join('');
@@ -457,24 +495,53 @@
       observeLog();
     }
 
-    renderAnniv();
     $$('.img-wrap img').forEach(syncImg);
+    renderCards('mod'); renderCards('gal');
     applyEditingState();
     applyReveal();
     $$('.tl-card').forEach(function(c, i){ prep(c, (i % 5) * 80); });
+  }
+
+  /* 模组 / 作品：分类筛选 */
+  function renderCards(g, replay){
+    var c = CARD[g], grid = $(c.grid); if(!grid) return;
+    var items = $$(c.sel, grid), f = cardFilter[g];
+    items.forEach(function(it){
+      var chip = $('.cat-chip', it), cat = chip ? chip.textContent.trim() : '';
+      it.setAttribute('data-cat', cat);
+      it.hidden = !(f === 'all' || cat === f);
+    });
+    var vis = items.filter(function(it){ return !it.hidden; });
+    grid.setAttribute('data-empty', vis.length ? '0' : '1');
+    $$('.tl-filters[data-g="' + g + '"] .chip').forEach(function(ch){
+      var ff = ch.getAttribute('data-f');
+      ch.classList.toggle('active', ff === f);
+      ch.setAttribute('data-n', ff === 'all' ? items.length : items.filter(function(it){ return it.getAttribute('data-cat') === ff; }).length);
+    });
+    if(replay){
+      vis.forEach(function(it, i){
+        it.style.setProperty('--d', ((i % 8) * 60) + 'ms');
+        it.classList.add('reveal'); it.classList.remove('in'); void it.offsetWidth; it.classList.add('in');
+      });
+    }
+  }
+  function syncEmpty(){
+    $$('#modGrid .field').forEach(function(f){
+      var i = $('input', f); f.classList.toggle('empty', !(i && i.value.trim()));
+    });
   }
 
   function renderSplit(id, s){
     var sec = document.getElementById(id);
     if(!sec || !s) return;
     var split = $('.split', sec);
-    if(s.reversed != null) split.classList.toggle('reverse', !!s.reversed);
+    split.classList.toggle('reverse', !!s.reversed);
     var en = $('.sec-title .en', sec);
     var title = $('.sec-title [data-edit]', sec);
-    if(en && s.en) en.textContent = s.en;
-    if(title && s.title) title.textContent = s.title;
+    if(en) en.textContent = s.en || '';
+    if(title) title.textContent = s.title || '';
     var textBox = $('.text [data-edit]', split);
-    if(textBox && s.html != null) textBox.innerHTML = cleanHtml(s.html);
+    if(textBox) textBox.innerHTML = s.html || '';
     var img = $('.img-wrap img', split);
     if(img){ img.setAttribute('src', s.image || ''); syncImg(img); }
   }
@@ -487,14 +554,12 @@
 
   /* ============ 收集（DOM → 数据） ============ */
   function collectData(){
-    finishTypewriter();                       // 保证标语是完整文字，而不是打字机的半截
     var d = deepClone(currentData);
-    if(!d.meta) d.meta = {};
 
     // 临时显示所有日志项，确保 innerText 能取到换行
     var tl = $('#tl');
     var hiddenState = [];
-    if(tl) $$('.tl-item', tl).forEach(function(it){ hiddenState.push([it, it.hidden]); it.hidden = false; });
+    $$('.tl-item, #modGrid .item, #galGrid .item').forEach(function(it){ hiddenState.push([it, it.hidden]); it.hidden = false; });
 
     $$('[data-bind]').forEach(function(el){
       setPath(d, el.getAttribute('data-bind'), textOf(el));
@@ -512,7 +577,7 @@
       var split = $('.split', sec);
       var textBox = $('.text [data-edit]', split);
       var img = $('.img-wrap img', split);
-      d.sections[k].html = textBox ? cleanHtml(textBox.innerHTML) : '';
+      d.sections[k].html = textBox ? textBox.innerHTML : '';
       d.sections[k].reversed = split.classList.contains('reverse');
       d.sections[k].image = img ? (img.getAttribute('src') || '') : '';
       d.sections[k].en = $('.sec-title .en', sec) ? textOf($('.sec-title .en', sec)) : d.sections[k].en;
@@ -522,9 +587,9 @@
     d.mods = $$('#modGrid [data-type="mod"]').map(function(el){
       return {
         name: textOf($('[data-f="name"]', el)),
-        desc: textOf($('[data-f="desc"]', el)),
-        code: $('[data-f="code"]', el).value,
-        price: $('[data-f="price"]', el).value
+        cat: textOf($('.cat-chip', el)) || CARD.mod.cats[0],
+        code: $('[data-f="code"]', el).value.trim(),
+        price: $('[data-f="price"]', el).value.trim()
       };
     });
 
@@ -532,6 +597,8 @@
       return {
         name: textOf($('[data-f="name"]', el)),
         desc: textOf($('[data-f="desc"]', el)),
+        cat: textOf($('.cat-chip', el)) || CARD.gal.cats[0],
+        builders: buildersOf(el),
         img: imgSrcOf(el)
       };
     });
@@ -557,11 +624,10 @@
         cat: cat ? textOf(cat) : '建筑',
         title: title ? textOf(title) : '',
         body: body ? textOf(body) : '',
+        builders: buildersOf(it),
         img: img ? (img.getAttribute('src') || '') : ''
       };
     });
-
-    syncAnniv(); d.anniversary = deepClone(annivData());
 
     hiddenState.forEach(function(p){ p[0].hidden = p[1]; });
     return d;
@@ -574,7 +640,7 @@
     try{
       localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
       currentData = d;
-      toast('✓ 草稿已存在本浏览器。访客要看到，请点“导出 data.js”并提交到仓库', false, 4200);
+      toast('✓ 草稿已保存，刷新后仍可见');
     }catch(err){
       toast('保存失败：存储空间不足或被禁用', true);
     }
@@ -596,12 +662,11 @@
     var header =
       '/* 南风市 · 数据文件（由网站导出）\n' +
       ' *\n' +
-      ' * 用法：用本文件覆盖仓库根目录里的 data.js，然后提交（commit & push）即可。\n' +
-      ' * 所有访客看到的永远是这份 data.js；本地草稿只在你登录编辑时才会提示载入。\n' +
+      ' * 用法：用本文件覆盖仓库里的 data.js，然后提交即可。\n' +
+      ' * 页面加载时会对比 rev：文件里的 rev 比本地草稿新时，自动使用文件数据。\n' +
       ' */\n\n';
     downloadFile('data.js', header + 'window.MC_DATA = ' + JSON.stringify(d, null, 2) + ';\n');
-    dirty = false; updateState();
-    toast('✓ 已导出 data.js：覆盖仓库里的 data.js 并提交后，所有访客即可看到', false, 5200);
+    toast('✓ 已导出 data.js，替换仓库文件即可');
   }
 
   function resetAll(){
@@ -614,29 +679,14 @@
   function applyEditingState(){
     document.body.classList.toggle('editing', editing);
     $$('[data-edit]').forEach(function(el){ el.setAttribute('contenteditable', editing ? 'true' : 'false'); });
-    $$('.field input').forEach(function(i){ i.readOnly = !editing; i.parentNode.classList.toggle('empty', !i.value.trim()); });
-    updateState();
+    $$('.field input').forEach(function(i){ i.readOnly = !editing; });
+    syncEmpty();
     var b = $('#authBtn'); if(b) b.textContent = editing ? '🔓 退出编辑' : '🔑';
   }
   function setEditing(on){
     editing = on;
     if(on) finishTypewriter();
     applyEditingState();
-    if(annivReady) refreshAnniv();      // 编辑者始终能看到周年庆卡片；退出编辑后按自动规则显示/隐藏
-  }
-
-  /* 草稿：只在编辑者登录后询问，绝不静默覆盖 data.js，保证访客与仓库内容一致 */
-  function offerDraft(){
-    var raw = null; try{ raw = localStorage.getItem(DRAFT_KEY); }catch(e){}
-    if(!raw) return;
-    var dr; try{ dr = JSON.parse(raw); }catch(e){ return; }
-    if(!dr || !(+dr.rev > (+fileData.rev || 0))){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} return; }   // 草稿已过期（data.js 更新过）
-    if(+dr.rev === +currentData.rev) return;
-    var when = new Date(+dr.rev).toLocaleString();
-    if(confirm('发现一份比 data.js 更新的本地草稿（保存于 ' + when + '）。\n载入它继续编辑吗？\n（取消 = 保持 data.js 的内容，草稿仍会保留）')){
-      currentData = dr; renderAll(); renderStats(false); dirty = true; updateState();
-      toast('✓ 已载入本地草稿');
-    }
   }
 
   /* ============ 登录 ============ */
@@ -644,8 +694,7 @@
   function tryLogin(){
     if(pwd.value === PASSWORD){
       lock.classList.add('hide'); pwd.value=''; $('#lockMsg').textContent='';
-      setEditing(true); toast('✓ 已进入编辑模式：改完点“导出 data.js”并提交到仓库，才对访客生效', false, 4800);
-      setTimeout(offerDraft, 400);
+      setEditing(true); toast('✓ 已进入编辑模式');
     }else{
       $('#lockMsg').textContent = '密码错误，请重试';
       var c = $('.lock-card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
@@ -669,6 +718,10 @@
     else{ lock.classList.remove('hide'); setTimeout(function(){pwd.focus()},50); }
   });
 
+  document.addEventListener('input', function(e){
+    if(e.target.closest && e.target.closest('#modGrid .field')) syncEmpty();
+  });
+
   /* ============ 粘贴纯文本 ============ */
   document.addEventListener('paste', function(e){
     var el = e.target.closest && e.target.closest('[data-edit]');
@@ -676,14 +729,6 @@
     e.preventDefault();
     var txt = (e.clipboardData || window.clipboardData).getData('text/plain');
     document.execCommand('insertText', false, txt);
-  });
-
-  /* ============ 改动追踪 ============ */
-  document.addEventListener('input', function(e){
-    if(!editing || !e.target.closest) return;
-    var f = e.target.closest('.field input');
-    if(f) f.parentNode.classList.toggle('empty', !f.value.trim());
-    if(f || e.target.closest('[data-edit]')){ dirty = true; updateState(); }
   });
 
   /* ============ 图片加载状态 ============ */
@@ -703,40 +748,113 @@
     else { w.classList.remove('ld','broken'); w.classList.add('loading'); }
   }
 
+  /* ============ 灯箱（左右切换 / 手机滑动 / 键盘） ============ */
+  var lbEl = $('#lightbox'), lbImg = $('img', lbEl), lbCount = $('.lb-count', lbEl);
+  var lbList = [], lbIdx = 0, lbX = 0, lbY = 0;
+  function lbOpen(){ return lbEl.classList.contains('open'); }
+  function lbShow(i){
+    if(!lbList.length) return;
+    lbIdx = (i + lbList.length) % lbList.length;
+    var im = lbList[lbIdx];
+    lbImg.src = im.currentSrc || im.src;
+    lbImg.alt = im.alt || '';
+    lbImg.classList.remove('swap'); void lbImg.offsetWidth; lbImg.classList.add('swap');
+    lbEl.setAttribute('data-single', lbList.length < 2 ? '1' : '0');
+    lbCount.textContent = lbList.length > 1 ? (lbIdx + 1) + ' / ' + lbList.length : '';
+  }
+  function openLB(img){
+    var scope = img.closest('#galGrid') ? '#galGrid .item:not([hidden]) .img-wrap img'
+              : img.closest('#tl') ? '#tl .tl-item:not([hidden]) .img-wrap img' : null;
+    lbList = scope ? $$(scope).filter(function(m){ return m.getAttribute('src'); }) : [img];
+    lbShow(Math.max(0, lbList.indexOf(img)));
+    lbEl.classList.add('open');
+    document.documentElement.classList.add('lb-lock');
+  }
+  function closeLB(){ lbEl.classList.remove('open'); document.documentElement.classList.remove('lb-lock'); }
+  function lbClick(e){
+    var b = e.target.closest('.lb-nav');
+    if(b && b.classList.contains('lb-prev')) lbShow(lbIdx - 1);
+    else if(b && b.classList.contains('lb-next')) lbShow(lbIdx + 1);
+    else closeLB();
+  }
+  lbEl.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; lbX = t.clientX; lbY = t.clientY; }, {passive:true});
+  lbEl.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - lbX, dy = t.clientY - lbY;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+  document.addEventListener('keydown', function(e){
+    if(!lbOpen()) return;
+    if(e.key === 'Escape') closeLB();
+    else if(e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+    else if(e.key === 'ArrowRight') lbShow(lbIdx + 1);
+  });
+
+  /* ============ 建造人员选择（名单取自「人员规划」） ============ */
+  var pickModal = $('#pickModal'), pickTarget = null;
+  function teamList(){
+    return $$('#teamGrid [data-type="member"]').map(function(m){
+      return {name: textOf($('[data-f="name"]', m)), role: textOf($('[data-f="role"]', m))};
+    }).filter(function(x){ return x.name; });
+  }
+  function currentBuilders(el){
+    try{ var a = JSON.parse(el.getAttribute('data-builders') || '[]'); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function buildersOf(root){ var b = $('.builders', root); return b ? currentBuilders(b) : []; }
+  function setBuilders(el, arr){
+    el.setAttribute('data-builders', JSON.stringify(arr));
+    $('.b-list', el).innerHTML = arr.map(function(n){ return '<span class="b-chip">' + esc(n) + '</span>'; }).join('');
+    el.classList.toggle('empty', !arr.length);
+  }
+  function fillPickList(box, selected){
+    selected = selected || [];
+    box.innerHTML = '';
+    var list = teamList(), names = list.map(function(x){ return x.name; });
+    selected.forEach(function(n){ if(names.indexOf(n) < 0) list.push({name:n, role:'（已不在人员名单中）'}); });
+    if(!list.length){ box.textContent = '人员规划里还没有成员，请先在页面下方添加。'; return; }
+    list.forEach(function(m){
+      var l = document.createElement('label'); l.className = 'pick-item';
+      var i = document.createElement('input'); i.type = 'checkbox'; i.value = m.name; i.checked = selected.indexOf(m.name) >= 0;
+      var t = document.createElement('span'); t.className = 'pi-t';
+      var a = document.createElement('b'); a.textContent = m.name;
+      var r = document.createElement('small'); r.textContent = m.role;
+      t.appendChild(a); t.appendChild(r); l.appendChild(i); l.appendChild(t);
+      l.classList.toggle('on', i.checked);
+      i.addEventListener('change', function(){ l.classList.toggle('on', i.checked); });
+      box.appendChild(l);
+    });
+  }
+  function readPickList(box){ return $$('input:checked', box).map(function(i){ return i.value; }); }
+  function openPicker(el){
+    pickTarget = el;
+    fillPickList($('#pickList'), currentBuilders(el));
+    pickModal.classList.add('open');
+  }
+  function closePicker(){ pickModal.classList.remove('open'); pickTarget = null; }
+  $('#pickOk').addEventListener('click', function(){
+    if(pickTarget){ setBuilders(pickTarget, readPickList($('#pickList'))); toast('✓ 建造人员已更新'); }
+    closePicker();
+  });
+  $('#pickClear').addEventListener('click', function(){
+    $$('#pickList input').forEach(function(i){ i.checked = false; i.closest('.pick-item').classList.remove('on'); });
+  });
+  $('#pickCancel').addEventListener('click', closePicker);
+  pickModal.addEventListener('click', function(e){ if(e.target === pickModal) closePicker(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pickModal.classList.contains('open')) closePicker(); });
+
   /* ============ 点击（主） ============ */
   document.addEventListener('click', function(e){
-    var lb = $('#lightbox');
-    if(lb.classList.contains('open')){ lb.classList.remove('open'); return; }
+    if(lbOpen()){ lbClick(e); return; }
 
     var btn = e.target.closest('[data-act]');
     if(!btn){
       var img = e.target.closest('#galGrid .img-wrap img');
-      if(img && !editing && img.getAttribute('src')){
-        $('#lightbox img').src = img.src; lb.classList.add('open');
-      }
+      if(img && !editing && img.getAttribute('src')) openLB(img);
       return;
     }
     var act = btn.getAttribute('data-act');
 
-    if(act === 'copy'){
-      e.stopPropagation();
-      var im = btn.closest('.img-wrap').querySelector('img');
-      var src = im ? im.src : '';
-      if(!im || !im.getAttribute('src')){ toast('src 为空，请先填入图片链接', true); return; }
-      copyText(src).then(function(ok){
-        if(!ok){ toast('复制失败，请手动复制', true); return; }
-        toast('✓ 已复制');
-        var old = btn.getAttribute('data-old') || btn.textContent;
-        btn.setAttribute('data-old', old);
-        btn.textContent = '✓ 已复制'; btn.classList.add('ok');
-        clearTimeout(btn._t);
-        btn._t = setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1300);
-      });
-      return;
-    }
-
     if(!editing) return;
-    if(/^(swap|flip|add-mod|add-gal|add-member|del|bg)$/.test(act)){ dirty = true; updateState(); }
 
     if(act === 'swap'){
       var im2 = btn.closest('.img-wrap').querySelector('img');
@@ -754,7 +872,13 @@
     }else if(act === 'add-gal'){ addItem('#galGrid', tplGal());
     }else if(act === 'add-member'){ addItem('#teamGrid', tplMember());
     }else if(act === 'del'){
-      if(confirm('确定删除这一项吗？')){ btn.closest('.item').remove(); renderStats(false); }
+      if(confirm('确定删除这一项吗？')){ btn.closest('.item').remove(); renderStats(false); renderCards('mod'); renderCards('gal'); }
+    }else if(act === 'pick-builders'){
+      openPicker(btn.closest('.builders'));
+    }else if(act === 'card-cat'){
+      var gk = btn.getAttribute('data-g'), cs = CARD[gk].cats;
+      var ci = (cs.indexOf(btn.textContent.trim()) + 1) % cs.length;
+      btn.textContent = cs[ci]; btn.setAttribute('data-c', cs[ci]); renderCards(gk);
     }else if(act === 'save'){ saveDraft();
     }else if(act === 'export-js'){ exportDataJS();
     }else if(act === 'bg'){
@@ -768,352 +892,14 @@
 
   function addItem(sel, html){
     var g = $(sel); g.insertAdjacentHTML('beforeend', html);
+    var kind = sel === '#modGrid' ? 'mod' : sel === '#galGrid' ? 'gal' : null;
+    if(kind){ cardFilter[kind] = 'all'; renderCards(kind); }
     setEditing(true);
     var el = g.lastElementChild;
     prep(el, 0);
     $$('.img-wrap img', el).forEach(syncImg);
     renderStats(false);
     el.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-
-  /* ============ 🎂 周年庆 ============ */
-  /* 数据放在 data.js 的 anniversary 字段里（可选；没有时用下面的默认值，编辑后导出就会写进 data.js）。
-     预览：网址后面加 ?anniv=1 强制显示；加 ?anniv=2026-12-24 模拟那一天（可写成 2026-12-23T23:59 模拟时刻）。 */
-  var ANNIV_DEFAULT = {
-    date: '2025-12-24',            // 建城日
-    mode: 'auto',                  // auto = 周年前后 window 天内自动显示；on = 常开；off = 关闭
-    window: 7,
-    wish: '愿南风市的每一块方块，都有人记得。',
-    stats: [],                     // 自定义数据，如 {label:'在线小时', value:'1200'}
-    milestones: [
-      {date:'2025-12-24', icon:'🏗️', title:'南风市奠基', body:'第一块方块落下，一切从这里开始。'},
-      {date:'', icon:'⭐', title:'点击编辑：里程碑 2', body:'登录后点这里，写下这一年里发生的大事。'},
-      {date:'', icon:'⭐', title:'点击编辑：里程碑 3', body:'日期、图标（可以是任意 emoji）、标题和说明都能直接改。'}
-    ]
-  };
-  var annivOffset = 0, annivForce = false, annivSt = null, annivBarClosed = false;
-  var annivCountDone = false, annivFinaleDone = false, annivInView = false, annivTimer = null;
-  var cakeN = 0, litCount = 0, annivReady = false;
-
-  (function(){   /* 预览参数 */
-    var q = ''; try{ q = new URLSearchParams(location.search).get('anniv') || ''; }catch(e){}
-    var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?$/.exec(q);
-    if(m){ annivOffset = new Date(+m[1], +m[2]-1, +m[3], m[4] ? +m[4] : 12, m[5] ? +m[5] : 0, 0).getTime() - Date.now(); annivForce = true; }
-    else if(q === '1' || q === 'on') annivForce = true;
-    try{ annivBarClosed = sessionStorage.getItem('mc_bar_x') === '1'; }catch(e){}
-  })();
-
-  function annivNow(){ return new Date(Date.now() + annivOffset); }
-  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-  function pad2(n){ return (n < 10 ? '0' : '') + n; }
-  function parseYMD(s){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? {y:+m[1], m:+m[2], d:+m[3]} : null; }
-  function cityName(){ return (currentData && currentData.meta && currentData.meta.siteTitle) || '南风市'; }
-
-  function annivData(){
-    var a = currentData.anniversary;
-    if(!a || typeof a !== 'object') a = currentData.anniversary = {};
-    Object.keys(ANNIV_DEFAULT).forEach(function(k){ if(!(k in a)) a[k] = deepClone(ANNIV_DEFAULT[k]); });
-    if(!Array.isArray(a.milestones)) a.milestones = [];
-    if(!Array.isArray(a.stats)) a.stats = [];
-    if(['auto','on','off'].indexOf(a.mode) < 0) a.mode = 'auto';
-    return a;
-  }
-
-  /* 计算当前处于哪个周年的哪个阶段：before 倒计时 / day 当天 / after 之后 */
-  function annivCompute(){
-    var a = annivData(), f = parseYMD(a.date); if(!f) return null;
-    var now = annivNow(), today = startOfDay(now), best = null, Y, t, diff;
-    for(Y = now.getFullYear() - 1; Y <= now.getFullYear() + 1; Y++){
-      if(Y <= f.y) continue;
-      t = new Date(Y, f.m - 1, f.d); diff = Math.round((today - t) / 864e5);
-      if(!best || Math.abs(diff) < Math.abs(best.diff)) best = {Y:Y, t:t, diff:diff};
-    }
-    if(!best){ t = new Date(f.y + 1, f.m - 1, f.d); best = {Y:f.y + 1, t:t, diff:Math.round((today - t) / 864e5)}; }
-    var win = Math.max(0, +a.window || 7);
-    return {
-      n: best.Y - f.y, target: best.t, diff: best.diff, win: win,
-      phase: best.diff < 0 ? 'before' : (best.diff === 0 ? 'day' : 'after'),
-      days: Math.max(0, Math.round((today - new Date(f.y, f.m - 1, f.d)) / 864e5)),
-      within: Math.abs(best.diff) <= win
-    };
-  }
-  function annivVisible(st){
-    var a = annivData();
-    if(editing || annivForce) return true;
-    if(a.mode === 'off') return false;
-    if(a.mode === 'on') return true;
-    return !!(st && st.within);
-  }
-  function windowNote(st){
-    var a = annivData();
-    if(a.mode === 'off') return '当前设置：关闭（访客看不到本卡片和横幅）';
-    if(a.mode === 'on') return '当前设置：常开（访客始终可见）';
-    if(!st) return '请先填写正确的建城日';
-    var s = new Date(st.target.getFullYear(), st.target.getMonth(), st.target.getDate() - st.win);
-    var e = new Date(st.target.getFullYear(), st.target.getMonth(), st.target.getDate() + st.win);
-    return '自动模式：访客在 ' + (s.getMonth()+1) + '/' + s.getDate() + ' ~ ' + (e.getMonth()+1) + '/' + e.getDate() + ' 之间能看到（周年前后各 ' + st.win + ' 天）。想提前预览：网址后加 ?anniv=1';
-  }
-
-  /* ---------- 模板 ---------- */
-  function tplMs(m){
-    m = m || {};
-    return '<article class="item ms glass" data-type="ms">' +
-      '<div class="ms-ico" data-edit contenteditable="false" data-f="icon">' + esc(m.icon || '⭐') + '</div>' +
-      '<div class="ms-body"><time data-edit contenteditable="false" data-f="date">' + esc(m.date || '') + '</time>' +
-      '<h4 data-edit contenteditable="false" data-f="title">' + esc(m.title || '') + '</h4>' +
-      '<p class="desc" data-edit contenteditable="false" data-f="body">' + esc(m.body || '') + '</p>' +
-      '<button class="px-btn small danger edit-only" data-act="del-ms" type="button">🗑 删除</button></div>' +
-    '</article>';
-  }
-  function tplStat(s){
-    s = s || {}; var v = String(s.value == null ? '0' : s.value);
-    return '<div class="astat custom"><b data-edit contenteditable="false" data-f="value"' + (/^\d+$/.test(v) ? ' data-n="' + v + '"' : '') + '>' + esc(v) + '</b>' +
-      '<span data-edit contenteditable="false" data-f="label">' + esc(s.label || '数据项') + '</span>' +
-      '<button class="px-btn small danger edit-only astat-del" data-act="del-stat" type="button">✕</button></div>';
-  }
-
-  /* ---------- 页面 → 数据 ---------- */
-  function syncAnniv(){
-    var sec = $('#anniv'); if(!sec || !$('#anMs')) return;
-    var a = annivData();
-    var dEl = $('#anDate'); if(dEl && parseYMD(dEl.value)) a.date = dEl.value;
-    var mEl = $('#anMode'); if(mEl && mEl.value) a.mode = mEl.value;
-    var w = $('[data-an="wish"]'); if(w) a.wish = textOf(w);
-    a.milestones = $$('#anMs .ms').map(function(it){
-      return {icon: textOf($('.ms-ico', it)), date: textOf($('time', it)), title: textOf($('h4', it)), body: textOf($('.desc', it))};
-    });
-    a.stats = $$('#anStats .astat.custom').map(function(it){
-      return {value: textOf($('b', it)), label: textOf($('span', it))};
-    });
-  }
-
-  /* ---------- 渲染 ---------- */
-  function autoStats(st){
-    var c = function(sel){ return document.querySelectorAll(sel).length; };
-    return [
-      {label:'已建成天数', n: st ? st.days : 0},
-      {label:'展出作品', n: c('#galGrid [data-type="gal"]')},
-      {label:'建造日志', n: c('#tl .tl-item')},
-      {label:'使用模组', n: c('#modGrid [data-type="mod"]')},
-      {label:'建造成员', n: c('#teamGrid [data-type="member"]')}
-    ];
-  }
-  function renderAnnivStats(){
-    var box = $('#anStats'); if(!box) return;
-    var a = annivData(), st = annivSt || annivCompute();
-    box.innerHTML = autoStats(st).map(function(s){
-      return '<div class="astat"><b data-n="' + s.n + '">' + s.n + '</b><span>' + esc(s.label) + '</span></div>';
-    }).join('') + a.stats.map(tplStat).join('');
-  }
-  /* 其他板块增删条目时，只原地更新自动统计的数字，避免冲掉正在编辑的自定义数据 */
-  function updateAutoStats(){
-    var tiles = $$('#anStats .astat:not(.custom) b'); if(!tiles.length) return;
-    autoStats(annivSt).forEach(function(s, i){ if(tiles[i]){ tiles[i].textContent = s.n; tiles[i].setAttribute('data-n', s.n); } });
-  }
-  function buildCake(n){
-    var box = $('#cake'); if(!box) return;
-    n = Math.max(1, Math.min(12, n || 1)); cakeN = n; litCount = 0;
-    var svg = '<svg class="cake-svg" viewBox="0 0 32 20" shape-rendering="crispEdges" aria-hidden="true">' +
-      '<rect x="2" y="17" width="28" height="2" fill="#d5deea"/><rect x="4" y="19" width="24" height="1" fill="#8793a8"/>' +
-      '<rect x="4" y="10" width="24" height="7" fill="#c98b5a"/><rect x="4" y="10" width="24" height="2" fill="#fff4e0"/>' +
-      '<rect x="6" y="12" width="2" height="2" fill="#fff4e0"/><rect x="11" y="12" width="2" height="3" fill="#fff4e0"/><rect x="17" y="12" width="2" height="2" fill="#fff4e0"/><rect x="23" y="12" width="2" height="3" fill="#fff4e0"/>' +
-      '<rect x="6" y="15" width="2" height="1" fill="#ff5d73"/><rect x="14" y="14" width="2" height="1" fill="#ffd24a"/><rect x="20" y="15" width="2" height="1" fill="#5dd3ff"/><rect x="25" y="14" width="2" height="1" fill="#8cf08c"/>' +
-      '<rect x="8" y="5" width="16" height="5" fill="#e8709f"/><rect x="8" y="5" width="16" height="2" fill="#fff4e0"/>' +
-      '<rect x="10" y="7" width="2" height="2" fill="#fff4e0"/><rect x="15" y="7" width="2" height="3" fill="#fff4e0"/><rect x="20" y="7" width="2" height="2" fill="#fff4e0"/>' +
-      '</svg>';
-    var cs = '';
-    for(var i = 0; i < n; i++){
-      var left = n === 1 ? 50 : 30 + 40 * (i + .5) / n;
-      cs += '<button type="button" class="candle" data-act="candle" style="left:' + left.toFixed(1) + '%" aria-label="点燃第 ' + (i + 1) + ' 根蜡烛"><i class="flame"></i><i class="stick"></i></button>';
-    }
-    box.innerHTML = svg + cs;
-    updateCelebrate();
-  }
-  function updateCelebrate(){
-    var m = $('.an-main'); if(m) m.classList.toggle('celebrate', cakeN > 0 && litCount >= cakeN);
-    var r = $('#cakeReset'); if(r) r.hidden = litCount === 0;
-  }
-  function updateCountdown(st){
-    var ms = Math.max(0, st.target - annivNow());
-    var v = {D: Math.floor(ms / 864e5), H: Math.floor(ms % 864e5 / 36e5), M: Math.floor(ms % 36e5 / 6e4), S: Math.floor(ms % 6e4 / 1e3)};
-    var set = function(k, x){ var el = $('#cd' + k); if(el && el.textContent !== x){ el.textContent = x; return true; } return false; };
-    set('D', String(v.D)); set('H', pad2(v.H)); set('M', pad2(v.M));
-    var el = $('#cdS');
-    if(set('S', pad2(v.S)) && el && !reduce){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
-  }
-  function renderAnnivHero(st){
-    var a = annivData(), k = $('#anKicker'), c = $('#anCount'), d = $('#anDays');
-    if(!k || !c || !d) return;
-    var nm = cityName();
-    if(st.phase === 'before'){
-      k.textContent = '距离' + nm + ' ' + st.n + ' 周年还有';
-      c.innerHTML = '<div class="cd"><b id="cdD">0</b><span>天</span></div><div class="cd"><b id="cdH">00</b><span>时</span></div><div class="cd"><b id="cdM">00</b><span>分</span></div><div class="cd"><b id="cdS">00</b><span>秒</span></div>';
-      updateCountdown(st);
-      d.textContent = '已建成 ' + st.days + ' 天 · 建城日 ' + a.date;
-    }else if(st.phase === 'day'){
-      k.textContent = '🎉 今天是' + nm + '的 ' + st.n + ' 周岁生日';
-      c.innerHTML = '<div class="an-big">' + st.n + ' 周年快乐！</div>';
-      d.textContent = '已建成 ' + st.days + ' 天 · 建城日 ' + a.date;
-    }else{
-      k.textContent = '🎂 ' + nm + ' ' + st.n + ' 周年快乐';
-      c.innerHTML = '<div class="an-big">已建成 ' + st.days + ' 天</div>';
-      d.textContent = '感谢一路同行 · 建城日 ' + a.date;
-    }
-  }
-  function updateBar(st){
-    var bar = $('#annivBar'); if(!bar) return;
-    var vis = !!st && annivVisible(st) && !annivBarClosed;
-    bar.hidden = !vis; if(!vis) return;
-    var nm = cityName(), t;
-    if(st.phase === 'before'){
-      var ms = Math.max(0, st.target - annivNow());
-      t = '🎂 ' + nm + ' ' + st.n + ' 周年倒计时 ' + Math.floor(ms / 864e5) + ' 天 ' + Math.floor(ms % 864e5 / 36e5) + ' 小时';
-    }else if(st.phase === 'day') t = '🎉 今天是' + nm + ' ' + st.n + ' 周岁生日！';
-    else t = '🎂 ' + nm + ' ' + st.n + ' 周年快乐，感谢一路同行';
-    var el = $('#annivBarText'); if(el) el.textContent = t;
-  }
-  function refreshAnniv(){
-    var sec = $('#anniv'); if(!sec) return;
-    var st = annivCompute(); annivSt = st;
-    var vis = annivVisible(st);
-    sec.hidden = !vis;
-    var nav = $('#navAnniv'); if(nav) nav.hidden = !vis;
-    var note = $('#anNote'); if(note) note.textContent = windowNote(st);
-    if(!st){ updateBar(null); return; }
-    if(st.n !== cakeN) buildCake(st.n);
-    renderAnnivHero(st);
-    updateAutoStats();
-    updateBar(st);
-    if(st.phase === 'day' && annivInView && !annivFinaleDone && !reduce){ annivFinaleDone = true; setTimeout(fwFinale, 700); }
-  }
-  function renderAnniv(){
-    var sec = $('#anniv'); if(!sec) return;
-    var a = annivData();
-    var dEl = $('#anDate'); if(dEl) dEl.value = a.date;
-    var mEl = $('#anMode'); if(mEl) mEl.value = a.mode;
-    var w = $('[data-an="wish"]'); if(w) w.textContent = a.wish;
-    $('#anMs').innerHTML = a.milestones.map(tplMs).join('');
-    annivSt = annivCompute();
-    renderAnnivStats();
-    cakeN = 0; annivReady = true; refreshAnniv();
-  }
-  function annivTick(){
-    if(document.hidden) return;
-    var st = annivCompute(); if(!st) return;
-    var prev = annivSt; annivSt = st;
-    if(!prev || prev.phase !== st.phase || prev.n !== st.n || prev.days !== st.days || annivVisible(st) === $('#anniv').hidden){ refreshAnniv(); return; }
-    if(st.phase === 'before'){ updateCountdown(st); updateBar(st); }
-  }
-  function runCountUp(){
-    if(annivCountDone || reduce || editing) return;
-    annivCountDone = true;
-    var bs = $$('#anStats b[data-n]'); if(!bs.length) return;
-    bs.forEach(function(b){ b.textContent = '0'; });
-    var t0 = null;
-    (function step(ts){
-      if(!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
-      bs.forEach(function(b){ b.textContent = Math.round(+b.getAttribute('data-n') * e); });
-      if(p < 1) requestAnimationFrame(step);
-    })(performance.now());
-  }
-
-  /* ---------- 烟花（粒子总数 ≤ 60；只在有粒子时才跑动画帧） ---------- */
-  var fw = {cv:null, ctx:null, ps:[], raf:0, last:0};
-  var FW_COLORS = ['#ff5d73','#ffd24a','#5dd3ff','#8cf08c','#c58bff','#ffffff'];
-  function fwSize(){ if(!fw.cv) return; fw.cv.width = window.innerWidth; fw.cv.height = window.innerHeight; fw.ctx.imageSmoothingEnabled = false; }
-  function fwInit(){
-    if(fw.cv) return true;
-    var cv = rt(document.createElement('canvas')); cv.className = 'fw-canvas'; cv.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(cv);
-    var ctx = cv.getContext('2d'); if(!ctx){ cv.remove(); return false; }
-    fw.cv = cv; fw.ctx = ctx; fwSize(); window.addEventListener('resize', fwSize);
-    return true;
-  }
-  function fwBurst(x, y){
-    if(reduce || !fwInit()) return;
-    var room = 60 - fw.ps.length; if(room < 8) return;
-    var n = Math.min(24, room), c1 = FW_COLORS[(Math.random() * FW_COLORS.length) | 0], c2 = FW_COLORS[(Math.random() * FW_COLORS.length) | 0];
-    for(var i = 0; i < n; i++){
-      var ang = (i / n) * Math.PI * 2 + Math.random() * .25, sp = 2.1 + Math.random() * 2.7;
-      fw.ps.push({x:x, y:y, vx:Math.cos(ang) * sp, vy:Math.sin(ang) * sp - .5, life:0, max:55 + Math.random() * 28, s:Math.random() < .5 ? 4 : 3, c:i % 3 ? c1 : c2});
-    }
-    if(!fw.raf) fw.raf = requestAnimationFrame(fwFrame);
-  }
-  function fwFrame(ts){
-    var ctx = fw.ctx, dt = Math.min(2.5, (ts - (fw.last || ts)) / 16.67); fw.last = ts;
-    ctx.clearRect(0, 0, fw.cv.width, fw.cv.height);
-    for(var i = fw.ps.length - 1; i >= 0; i--){
-      var p = fw.ps[i]; p.life += dt;
-      var a = 1 - p.life / p.max; if(a <= 0){ fw.ps.splice(i, 1); continue; }
-      p.vy += .06 * dt; p.vx *= .992; p.x += p.vx * dt; p.y += p.vy * dt;
-      ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
-    }
-    ctx.globalAlpha = 1;
-    if(fw.ps.length) fw.raf = requestAnimationFrame(fwFrame);
-    else { fw.raf = 0; fw.last = 0; ctx.clearRect(0, 0, fw.cv.width, fw.cv.height); }
-  }
-  function fwFinale(){
-    if(reduce) return;
-    [0, 420, 840].forEach(function(d, i){
-      setTimeout(function(){ fwBurst(window.innerWidth * (.22 + .28 * i + Math.random() * .1), window.innerHeight * (.2 + Math.random() * .25)); }, d);
-    });
-  }
-  function lightCandle(btn){
-    if(btn.classList.contains('lit')) return;
-    btn.classList.add('lit'); litCount++;
-    var r = btn.getBoundingClientRect(); fwBurst(r.left + r.width / 2, r.top);
-    updateCelebrate();
-    if(litCount >= cakeN) setTimeout(fwFinale, 350);
-  }
-  function resetCake(){ $$('#cake .candle').forEach(function(c){ c.classList.remove('lit'); }); litCount = 0; updateCelebrate(); }
-
-  /* ---------- 事件 ---------- */
-  document.addEventListener('click', function(e){
-    if(!e.target.closest) return;
-    var b = e.target.closest('[data-act]'); if(!b) return;
-    var act = b.getAttribute('data-act');
-    if(act === 'candle'){ lightCandle(b); return; }
-    if(act === 'fw'){ if(reduce) toast('已开启“减少动态效果”，烟花已关闭'); else fwFinale(); return; }
-    if(act === 'cake-reset'){ resetCake(); return; }
-    if(act === 'bar-close'){ annivBarClosed = true; try{ sessionStorage.setItem('mc_bar_x', '1'); }catch(err){} var bar = $('#annivBar'); if(bar) bar.hidden = true; return; }
-    if(!editing) return;
-    var it;
-    if(act === 'add-ms'){
-      syncAnniv(); annivData().milestones.push({date:'', icon:'⭐', title:'新里程碑', body:'在这里写下发生了什么。'});
-      renderAnniv(); applyEditingState(); dirty = true; updateState();
-      it = $$('#anMs .ms').pop(); if(it) it.scrollIntoView({behavior:'smooth', block:'center'});
-    }else if(act === 'add-stat'){
-      syncAnniv(); annivData().stats.push({label:'数据项', value:'0'});
-      renderAnniv(); applyEditingState(); dirty = true; updateState();
-    }else if(act === 'del-ms' || act === 'del-stat'){
-      if(!confirm('确定删除这一项吗？')) return;
-      syncAnniv();
-      var a = annivData(), list = act === 'del-ms' ? a.milestones : a.stats;
-      var nodes = $$(act === 'del-ms' ? '#anMs .ms' : '#anStats .astat.custom');
-      var idx = nodes.indexOf(b.closest(act === 'del-ms' ? '.ms' : '.astat'));
-      if(idx >= 0) list.splice(idx, 1);
-      renderAnniv(); applyEditingState(); dirty = true; updateState();
-    }
-  });
-  document.addEventListener('change', function(e){
-    if(!editing || !e.target || (e.target.id !== 'anDate' && e.target.id !== 'anMode')) return;
-    syncAnniv(); refreshAnniv(); dirty = true; updateState();
-  });
-
-  function initAnniv(){
-    var sec = $('#anniv'); if(!sec) return;
-    annivTimer = setInterval(annivTick, 1000);
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){
-        es.forEach(function(en){
-          annivInView = en.isIntersecting;
-          if(!en.isIntersecting) return;
-          runCountUp();
-          if(annivSt && annivSt.phase === 'day' && !annivFinaleDone && !reduce){ annivFinaleDone = true; setTimeout(fwFinale, 700); }
-        });
-      }, {threshold:.2}).observe(sec);
-    }
   }
 
   /* ============ 动效 ============ */
@@ -1134,7 +920,7 @@
     progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
     var hd = $('header.top'); if(hd) hd.classList.toggle('scrolled', y > 30);
     toTop.classList.toggle('show', y > 500);
-    var secs = $$('main section').filter(function(s){ return !s.hidden; }), cur = null;
+    var secs = $$('main section'), cur = null;
     secs.forEach(function(s){ if(s.getBoundingClientRect().top <= 170) cur = s.id; });
     if(h > 0 && y >= h - 4 && secs.length) cur = secs[secs.length-1].id;
     if(cur !== lastActive){
@@ -1158,7 +944,7 @@
     es.forEach(function(en){
       if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); }
     });
-  }, {threshold:.04, rootMargin:'0px 0px -40px 0px'}) : null;
+  }, {threshold:.1, rootMargin:'0px 0px -30px 0px'}) : null;
   function prep(el, delay){
     if(!el) return;
     el.classList.remove('in'); el.classList.add('reveal');
@@ -1167,12 +953,11 @@
   }
   function applyReveal(){
     $$('.reveal').forEach(function(e){ e.classList.remove('reveal','in'); });
-    $$('.panel,footer').forEach(function(e){ prep(e, 0); });
+    $$('.hero,.sec-title,.split,footer').forEach(function(e){ prep(e, 0); });
     $$('.grid').forEach(function(g){ $$('.item', g).forEach(function(it, i){ prep(it, (i % 6) * 70); }); });
   }
 
   function renderStats(animate){
-    if(annivReady) updateAutoStats();
     var hero = $('.hero'); if(!hero) return;
     var box = $('.stats', hero);
     if(!box){
@@ -1190,11 +975,6 @@
       var g = $(d[0]), n = g ? document.querySelectorAll(d[0]).length : 0;
       return '<div><b data-n="'+n+'">'+(animate && !reduce ? 0 : n)+'</b><span>'+d[1]+'</span></div>';
     }).join('');
-    var cidx = {mods:0, gallery:1, log:2, team:3};
-    $$('[data-count]').forEach(function(c){
-      var k = cidx[c.getAttribute('data-count')];
-      c.textContent = k == null ? '' : document.querySelectorAll(defs[k][0]).length;
-    });
     if(animate && !reduce){
       var bs = $$('b', box), t0 = null;
       (function step(ts){
@@ -1234,6 +1014,7 @@
   function isDay(){ return document.documentElement.getAttribute('data-theme') === 'day'; }
   function applyTheme(t){
     document.documentElement.setAttribute('data-theme', t);
+    var tc = $('meta[name="theme-color"]'); if(tc) tc.setAttribute('content', t === 'day' ? '#6fc3f3' : '#0d1b2a');
     var b = $('.theme-btn');
     if(b){
       b.textContent = t === 'day' ? '🌙' : '☀️';
@@ -1285,7 +1066,7 @@
   }
 
   /* ============ 日志 ============ */
-  var CATS = ['建筑','红石','地形','优化'];
+  var CATS = ['建筑', '轨道交通', '道路', '地形', '优化'];
   var curFilter = 'all';
 
   function getLogDate(it){
@@ -1318,7 +1099,7 @@
     all.forEach(function(it){ it.classList.remove('last'); });
     if(vis.length) vis[vis.length - 1].classList.add('last');
     tl.setAttribute('data-empty', vis.length ? '0' : '1');
-    $$('.tl-filters .chip').forEach(function(c){
+    $$('.tl-filters[data-g="log"] .chip').forEach(function(c){
       var f = c.getAttribute('data-f');
       c.classList.toggle('active', f === curFilter);
       c.setAttribute('data-n', f === 'all' ? n : all.filter(function(it){ return it.getAttribute('data-cat') === f; }).length);
@@ -1351,7 +1132,7 @@
   }
   function openLogForm(){
     $('#lfDate').value = todayStr(); $('#lfStage').value = ''; $('#lfCat').value = CATS[0];
-    $('#lfTitle').value = ''; $('#lfBody').value = ''; $('#lfImg').value = ''; $('#lfMsg').textContent = '';
+    $('#lfTitle').value = ''; $('#lfBody').value = ''; $('#lfImg').value = ''; $('#lfMsg').textContent = ''; fillPickList($('#lfBuilders'), []);
     modal.classList.add('open');
     setTimeout(function(){ $('#lfTitle').focus(); }, 60);
   }
@@ -1366,7 +1147,7 @@
     if(!title){ $('#lfMsg').textContent = '请填写标题'; $('#lfTitle').focus(); return; }
     var o = {
       date: $('#lfDate').value || todayStr(), stage: $('#lfStage').value.trim(), cat: $('#lfCat').value,
-      title: title, body: $('#lfBody').value.trim() || '（暂无正文）', img: $('#lfImg').value.trim()
+      title: title, body: $('#lfBody').value.trim() || '（暂无正文）', builders: readPickList($('#lfBuilders')), img: $('#lfImg').value.trim()
     };
     var tl = $('#tl');
     if(curFilter !== 'all' && curFilter !== o.cat) curFilter = 'all';
@@ -1376,7 +1157,7 @@
     sortLog(); renderLog(); observeOne(it);
     prep($('.tl-card', it), 0);
     applyEditingState();
-    renderStats(false); closeLogForm(); toast('✓ 日志已添加'); dirty = true; updateState();
+    renderStats(false); closeLogForm(); toast('✓ 日志已添加');
     it.scrollIntoView({behavior:'smooth', block:'center'});
   });
 
@@ -1386,13 +1167,17 @@
     var b = e.target.closest('[data-act]');
     if(!b){
       var im = e.target.closest('.tl-card .img-wrap img');
-      if(im && !editing && im.getAttribute('src')){ $('#lightbox img').src = im.src; $('#lightbox').classList.add('open'); }
+      if(im && !editing && im.getAttribute('src')) openLB(im);
       return;
     }
     var act = b.getAttribute('data-act');
-    if(act === 'filter'){ curFilter = b.getAttribute('data-f'); renderLog(); replayLog(); return; }
+    if(act === 'filter'){
+      var grp = b.closest('.tl-filters').getAttribute('data-g');
+      if(grp === 'log'){ curFilter = b.getAttribute('data-f'); renderLog(); replayLog(); }
+      else { cardFilter[grp] = b.getAttribute('data-f'); renderCards(grp, true); }
+      return;
+    }
     if(!editing) return;
-    if(act.indexOf('log-') === 0){ dirty = true; updateState(); }
     var it = b.closest('.tl-item');
     if(act === 'add-log'){ openLogForm(); }
     else if(act === 'log-sort'){ sortLog(); renderLog(); toast('已按日期排序'); }
@@ -1525,6 +1310,7 @@
       heroEls.forEach(function(p){ p[0].style.translate = '0 ' + (s * p[1]).toFixed(1) + 'px'; });
     }
     function frame(ts){
+      if(W < 760 && ts - last < 30){ requestAnimationFrame(frame); return; }
       var dt = Math.min(50, ts - last) / 16.67; last = ts;
       var ty = window.pageYOffset || 0;
       sy += (ty - sy) * Math.min(1, .12 * dt);
@@ -1543,11 +1329,6 @@
   updateScroll();
   startTypewriter();
   startFX();
-  initAnniv();
-  updateState();
-  window.addEventListener('beforeunload', function(e){
-    if(editing && dirty){ e.preventDefault(); e.returnValue = ''; }   // 有未导出的改动时，防止误关页面
-  });
 })();
 </script>
 </body>
