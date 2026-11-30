@@ -282,10 +282,10 @@
         <button class="chip" data-act="filter" data-f="大型建筑群" type="button">大型建筑群</button>
       </div>
       <div class="grid" id="galGrid"></div>
+      <div class="more-wrap" data-g="gal" hidden><button class="px-btn gray" data-act="more" data-g="gal" type="button">查看更早记录</button></div>
     </section>
 
-    <section id="crew" class="module glass crew"><div class="crew-cols">
-    <section id="log" class="crew-main">
+    <section id="log" class="module glass">
       <div class="sec-title">
         <h2><span class="en" data-bind="sectionTitles.log.en"></span><span data-bind="sectionTitles.log.title" data-edit contenteditable="false"></span></h2>
         <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
@@ -300,16 +300,16 @@
         <button class="chip" data-act="filter" data-f="优化" type="button">优化</button>
       </div>
       <div class="tl" id="tl"></div>
+      <div class="more-wrap" data-g="log" hidden><button class="px-btn gray" data-act="more" data-g="log" type="button">查看更早记录</button></div>
     </section>
 
-    <section id="team" class="team crew-side">
+    <section id="team" class="module hall team">
       <div class="sec-title">
         <h2><span class="en" data-bind="sectionTitles.team.en"></span><span data-bind="sectionTitles.team.title" data-edit contenteditable="false"></span></h2>
         <button class="px-btn small edit-only" data-act="add-member" type="button">＋ 添加成员</button>
       </div>
       <div class="grid" id="teamGrid"></div>
     </section>
-    </div></section>
   </main>
 
   <footer data-bind="meta.footer" data-edit contenteditable="false">© 2026 南风市建筑收藏集 · Not an official Minecraft product.</footer>
@@ -409,6 +409,15 @@
     gal:{grid:'#galGrid', sel:'[data-type="gal"]', cats:['单体建筑', '多体建筑', '建筑群', '地形', '道路', '轨道', '大型建筑群']}
   };
   var cardFilter = {mod:'all', gal:'all'};
+  /* 默认只显示最新 N 条，其余折叠在「查看更早记录」里（编辑模式下全部显示） */
+  var LIMIT = 6, expanded = {gal:false, log:false};
+  function limited(g){ return !editing && !expanded[g]; }
+  function updateMore(g, total){
+    var w = $('.more-wrap[data-g="' + g + '"]'); if(!w) return;
+    var b = $('button', w);
+    w.hidden = editing || total <= LIMIT;
+    b.textContent = expanded[g] ? '收起 ▴' : '查看更早记录（还有 ' + (total - LIMIT) + ' 条） ▾';
+  }
   function cardCat(g, c){ var cs = CARD[g].cats; return cs.indexOf(c) < 0 ? cs[0] : c; }
   function catChipHTML(g, c){
     c = cardCat(g, c);
@@ -552,12 +561,15 @@
   /* 模组 / 作品：分类筛选 */
   function renderCards(g, replay){
     var c = CARD[g], grid = $(c.grid); if(!grid) return;
-    var items = $$(c.sel, grid), f = cardFilter[g];
+    var items = $$(c.sel, grid), f = cardFilter[g], matched = 0;
     items.forEach(function(it){
       var chip = $('.cat-chip', it), cat = chip ? chip.textContent.trim() : '';
       it.setAttribute('data-cat', cat);
-      it.hidden = !(f === 'all' || cat === f);
+      var match = (f === 'all' || cat === f);
+      if(match) matched++;
+      it.hidden = !match || (g === 'gal' && limited('gal') && matched > LIMIT);
     });
+    if(g === 'gal') updateMore('gal', matched);
     var vis = items.filter(function(it){ return !it.hidden; });
     grid.setAttribute('data-empty', vis.length ? '0' : '1');
     $$('.tl-filters[data-g="' + g + '"] .chip').forEach(function(ch){
@@ -729,6 +741,7 @@
     $$('.field input').forEach(function(i){ i.readOnly = !editing; });
     syncEmpty();
     if(editing) setFold(true);
+    renderCards('gal'); renderLog();
     var b = $('#authBtn'); if(b) b.textContent = editing ? '🔓 退出编辑' : '🔑';
   }
   function setEditing(on){
@@ -972,10 +985,6 @@
     secs.forEach(function(s){ if(s.getBoundingClientRect().top <= 170) cur = s.id; });
     if(h > 0 && y >= h - 4 && secs.length) cur = secs[secs.length-1].id;
     if(cur === 'lore') cur = loreTab;
-    if(cur === 'crew' || cur === 'team'){
-      var lg = $('#log').getBoundingClientRect(), tm = $('#team').getBoundingClientRect();
-      cur = (lg.top <= 170 && lg.bottom > 170) ? 'log' : (tm.top <= 170 && tm.bottom > 170 && tm.top < lg.top ? 'team' : 'log');
-    }
     if(cur !== lastActive){
       lastActive = cur;
       var nav = $('nav.menu');
@@ -1138,7 +1147,7 @@
   }
   function renderLog(){
     var tl = $('#tl'); if(!tl) return;
-    var all = $$('.tl-item', tl), n = all.length;
+    var all = $$('.tl-item', tl), n = all.length, matchedLog = 0;
     all.forEach(function(it, i){
       var a = n > 1 ? 1 - .72 * (i / (n - 1)) : 1;
       var a2 = n > 1 ? 1 - .72 * ((i + 1) / (n - 1)) : 1;
@@ -1147,8 +1156,11 @@
       it.classList.toggle('first', i === 0);
       var card = $('.tl-card', it); if(card) card.classList.toggle('has-img', !!$('.img-wrap', card));
       var cat = $('.cat-chip', it); if(cat) it.setAttribute('data-cat', cat.textContent.trim());
-      it.hidden = !(curFilter === 'all' || it.getAttribute('data-cat') === curFilter);
+      var matchL = (curFilter === 'all' || it.getAttribute('data-cat') === curFilter);
+      if(matchL) matchedLog++;
+      it.hidden = !matchL || (limited('log') && matchedLog > LIMIT);
     });
+    updateMore('log', matchedLog);
     var vis = all.filter(function(it){ return !it.hidden; });
     all.forEach(function(it){ it.classList.remove('last'); });
     if(vis.length) vis[vis.length - 1].classList.add('last');
@@ -1225,8 +1237,16 @@
       return;
     }
     var act = b.getAttribute('data-act');
+    if(act === 'more'){
+      var mg = b.getAttribute('data-g');
+      expanded[mg] = !expanded[mg];
+      if(mg === 'gal') renderCards('gal'); else renderLog();
+      if(!expanded[mg]) jump(mg === 'gal' ? 'gallery' : 'log');
+      return;
+    }
     if(act === 'filter'){
       var grp = b.closest('.tl-filters').getAttribute('data-g');
+      expanded[grp] = false;
       if(grp === 'log'){ curFilter = b.getAttribute('data-f'); renderLog(); replayLog(); }
       else { cardFilter[grp] = b.getAttribute('data-f'); renderCards(grp, true); }
       return;
