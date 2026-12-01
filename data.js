@@ -387,12 +387,34 @@ window.MC_DATA = {
     },
     {
       "name": "东城街道",
-      "desc": "",
-      "cat": "单体建筑",
+      "desc": "口空着，红绿灯还在换色。\n夕阳从楼缝里漏下来，\n把斑马线烫成一条发亮的河。",
+      "cat": "建筑群",
       "builders": [
         "南风真菌"
       ],
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXS2sFfoScaA2vk5YBLjD79UM-AYKMAAIvIAACt3UoUMiGSejMDLojPQQ.jpg"
+    },
+    {
+      "name": "云端站双层轨道",
+      "desc": "高架之上，城市在两侧退后。\n这一站没有终点，只有风穿过轨道的声音。",
+      "cat": "道路",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "龙华WX"
+      ],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZTmsPDAIC1D0PEe144CCnJXQH9S47AAInJQACCyF4UM9lTGKB7SNxPQQ.jpg"
+    },
+    {
+      "name": "云端站",
+      "desc": "在城市的上空，\n站台叠了两层。\n上层开往远处，下层开回日常，\n中间隔着三十米的风和一整片云。",
+      "cat": "单体建筑",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "龙华WX"
+      ],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZT2sPDQtyBIyhVxxw71XK95cBGOuyAAIpJQACCyF4UImXLa8uVRW1PQQ.jpg"
     }
   ],
   "team": [
@@ -433,6 +455,43 @@ window.MC_DATA = {
     }
   ],
   "logs": [
+    {
+      "date": "2026-12-02",
+      "stage": "R0.1",
+      "cat": "轨道交通",
+      "title": "云端站地铁站改进",
+      "body": "将原有的云端站改为双层云端站，2号线原本的站房拆迁",
+      "builders": [
+        "南风真菌",
+        "龙华WX"
+      ],
+      "img": ""
+    },
+    {
+      "date": "2026-12-01",
+      "stage": "",
+      "cat": "轨道交通",
+      "title": "云端站改造",
+      "body": "原有云端站进行改造，站点总体往下拉 采用上站往下月台方式",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "龙华WX"
+      ],
+      "img": ""
+    },
+    {
+      "date": "2026-12-01",
+      "stage": "V0.1",
+      "cat": "道路",
+      "title": "铁路位置修正",
+      "body": "云端站主路调整，云端站支路调整，云端站S1线道路调整，云端14区间道路调整，间道路调整",
+      "builders": [
+        "HD",
+        "龙华WX"
+      ],
+      "img": ""
+    },
     {
       "date": "2026-11-30",
       "stage": "V99",
@@ -654,5 +713,5 @@ window.MC_DATA = {
       "img": ""
     }
   ],
-  "rev": 1796025791624
+  "rev": 1796148532145
 };
