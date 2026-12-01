@@ -128,6 +128,7 @@
       <a href="#home">主页</a>
       <a href="#anniversary">周年庆典</a>
       <a href="#city-ops">城市运营中心</a>
+      <a href="#stock-exchange">证券交易所</a>
       <a href="#map">区域规划</a>
       <a href="#story">背景故事</a>
       <a href="#mods">使用模组</a>
@@ -351,6 +352,56 @@
         <div class="district-table-wrap"><table class="district-table"><thead><tr><th>行政区域</th><th>城市定位</th><th>经济活跃度</th><th>宜居指数</th><th>本期状态</th></tr></thead><tbody id="districtRows"></tbody></table></div>
       </article>
       <div class="terminal-footer"><span>南风市城市运营中心 / NFOC</span><span>所有数值均为虚构的互动模拟数据 · 仅保存在当前浏览器</span><button type="button" id="resetOps" class="ops-text-btn">重置模拟档案</button></div>
+    </section>
+
+
+    <section id="stock-exchange" class="stock-terminal module glass" aria-labelledby="stockTitle">
+      <div class="stock-head">
+        <div><div class="stock-kicker">NANFENG STOCK EXCHANGE / PAPER TRADING</div><h2 id="stockTitle">南风证券交易所</h2><p>虚拟市场 · 轻松交易 · 标准难度 · 不涉及真实资金</p></div>
+        <div class="stock-market-status"><i></i><span>模拟市场运行中</span><b id="stockDay">第 01 轮</b></div>
+      </div>
+      <div class="stock-disclaimer">SIMULATION ONLY　所有股价、企业和交易均为虚构。行情由本地程序生成，不代表真实证券市场。</div>
+      <div class="stock-account-grid">
+        <article class="stock-account-card"><span>账户总资产</span><strong id="stockEquity">¥100,000.00</strong><small id="stockEquityDelta">初始资产</small></article>
+        <article class="stock-account-card"><span>可用资金</span><strong id="stockCash">¥100,000.00</strong><small>可用于买入股票</small></article>
+        <article class="stock-account-card"><span>持仓市值</span><strong id="stockMarketValue">¥0.00</strong><small>按当前模拟行情估值</small></article>
+        <article class="stock-account-card"><span>累计已实现盈亏</span><strong id="stockRealized">¥0.00</strong><small>已卖出交易的净损益</small></article>
+      </div>
+      <div class="stock-main-grid">
+        <article class="stock-panel stock-quotes-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">01 / MARKET WATCH</span><h3>市场行情</h3></div><button type="button" class="stock-btn stock-btn-primary" id="stockAdvance">推进一轮行情 →</button></div>
+          <div class="stock-quote-list" id="stockQuoteList"></div>
+          <div class="stock-market-foot"><span id="stockMarketMood">市场情绪：平稳</span><span>单轮涨跌幅限制 ±8%</span></div>
+        </article>
+        <article class="stock-panel stock-chart-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">02 / PRICE CHART</span><h3 id="stockChartName">南风建设集团</h3></div><span class="stock-chart-period">模拟历史走势</span></div>
+          <div class="stock-chart-summary"><strong id="stockSelectedPrice">¥32.80</strong><span id="stockSelectedChange">+0.00%</span></div>
+          <div class="stock-chart" id="stockChart" role="img" aria-label="所选股票模拟 K 线图"></div>
+          <div class="stock-chart-legend"><span><i class="stock-up-dot"></i>上涨</span><span><i class="stock-down-dot"></i>下跌</span><span id="stockChartRange">最近 24 轮</span></div>
+          <div class="stock-company-note" id="stockCompanyNote">城市基建投资与房地产市场表现相关。</div>
+        </article>
+      </div>
+      <div class="stock-main-grid stock-lower-grid">
+        <article class="stock-panel stock-trade-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">03 / QUICK ORDER</span><h3>快速交易</h3></div><span class="stock-order-hint">当前选择：<b id="stockOrderName">南风建设集团</b></span></div>
+          <div class="stock-order-price"><span>当前参考价</span><strong id="stockOrderPrice">¥32.80</strong><span id="stockOrderChange">+0.00%</span></div>
+          <label class="stock-field-label" for="stockQuantity">交易数量（股）</label>
+          <div class="stock-quantity-row"><button type="button" id="stockQtyMinus" aria-label="减少数量">−</button><input id="stockQuantity" type="number" min="1" max="999999" step="1" value="100" inputmode="numeric"><button type="button" id="stockQtyPlus" aria-label="增加数量">＋</button></div>
+          <div class="stock-order-estimate"><span>预计成交金额</span><b id="stockEstimate">¥3,280.00</b></div>
+          <div class="stock-order-estimate"><span>预计手续费</span><b id="stockFee">¥5.00</b></div>
+          <div class="stock-order-actions"><button type="button" class="stock-btn stock-buy" id="stockBuy">买入</button><button type="button" class="stock-btn stock-sell" id="stockSell">卖出</button></div>
+          <p class="stock-trade-tip" id="stockTradeTip" aria-live="polite">买入手续费 0.15%（最低 ¥5）；卖出另收 0.05% 模拟税费。</p>
+        </article>
+        <article class="stock-panel stock-holdings-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">04 / PORTFOLIO</span><h3>我的持仓</h3></div><span class="stock-chart-period" id="stockHoldingCount">0 只持仓</span></div>
+          <div class="stock-holdings-wrap"><table class="stock-table"><thead><tr><th>股票</th><th>持有</th><th>成本价</th><th>市值</th><th>浮动盈亏</th></tr></thead><tbody id="stockHoldings"><tr><td colspan="5" class="stock-empty">暂未持有股票，挑选一只试试吧。</td></tr></tbody></table></div>
+        </article>
+      </div>
+      <div class="stock-main-grid stock-bottom-grid">
+        <article class="stock-panel stock-news-panel"><div class="stock-panel-title"><div><span class="stock-code">05 / MARKET BULLETIN</span><h3>市场快讯</h3></div><span class="stock-chart-period">虚构新闻</span></div><div id="stockNews" class="stock-news-list"></div></article>
+        <article class="stock-panel stock-history-panel"><div class="stock-panel-title"><div><span class="stock-code">06 / ORDER HISTORY</span><h3>交易记录</h3></div><span class="stock-chart-period" id="stockTradeCount">0 笔记录</span></div><div id="stockHistory" class="stock-history-list"><p class="stock-empty">还没有交易记录。</p></div></article>
+      </div>
+      <div class="stock-footer"><span>NANFENG STOCK EXCHANGE · NFSX 1.0</span><span>本设备独立存档 · 与城市运营中心经济数据联动</span><div><button type="button" class="stock-text-btn" id="stockExport">导出存档</button><button type="button" class="stock-text-btn" id="stockReset">重置账户</button></div></div>
     </section>
 
     <section id="team" class="module hall team">
@@ -1506,5 +1557,6 @@
 })();
 </script>
 <script src="city-ops.js"></script>
+<script src="stock-exchange.js"></script>
 </body>
 </html>
