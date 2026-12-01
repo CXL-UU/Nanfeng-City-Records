@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="南风市城市模拟中心：城市运营、市民生活与证券交易等纯前端互动玩法。">
+<meta name="theme-color" content="#0d1b2a"><title>南风市 · 城市模拟中心</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"></noscript>
+<link rel="stylesheet" href="style.css">
+<style>
+.sim-top{max-width:1100px;margin:1rem auto 0;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--stroke);border-radius:14px}
+.sim-brand{display:flex;align-items:center;gap:.75rem}.sim-logo{width:38px;height:38px;display:grid;place-items:center;background:#12324a;border:1px solid #54758b;color:#ffd24a;font-size:1.25rem}.sim-brand strong{display:block;font-size:1rem;letter-spacing:.08em}.sim-brand small{display:block;color:var(--muted);font:.55rem var(--pixel-font);margin-top:.25rem}.sim-nav{display:flex;flex-wrap:wrap;gap:.45rem}.sim-nav a{color:#dce8f3;text-decoration:none;border:1px solid var(--stroke);padding:.45rem .65rem;border-radius:6px;font-size:.72rem}.sim-nav a:hover{background:rgba(93,211,93,.13);border-color:var(--accent)}
+.sim-hero{max-width:1100px;margin:1rem auto;padding:1.5rem;border:1px solid rgba(125,164,184,.28);background:linear-gradient(135deg,rgba(15,37,54,.96),rgba(18,48,54,.92));border-radius:14px;position:relative;overflow:hidden}.sim-hero:after{content:'NFC';position:absolute;right:2rem;top:-1.5rem;font:900 8rem var(--pixel-font);color:rgba(255,255,255,.035);pointer-events:none}.sim-hero .eyebrow{font:.6rem var(--pixel-font);letter-spacing:.08em;color:#8db8c9}.sim-hero h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:.6rem 0}.sim-hero p{max-width:650px;color:#b5c8d4;font-size:.85rem}.sim-hero .sim-shortcuts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.sim-shortcuts a{color:#e9f4f8;text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:.55rem .8rem;border-radius:5px;font-size:.75rem}.sim-notice{max-width:1100px;margin:0 auto 1rem;color:#9eb4c3;font-size:.68rem;padding:0 .3rem}
+.citizen-terminal{--cl-line:rgba(139,174,195,.2);--cl-muted:#8fa6b7;position:relative;overflow:hidden;padding:1.25rem!important;color:#e6f0f5;background:linear-gradient(145deg,rgba(10,22,34,.985),rgba(15,34,46,.98));border:1px solid rgba(116,161,186,.35);box-shadow:0 18px 50px rgba(0,0,0,.25)}.citizen-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem .2rem 1rem;border-bottom:1px solid var(--cl-line)}.citizen-kicker,.citizen-code{font:.58rem/1.5 var(--pixel-font);letter-spacing:.07em;color:#8db6c7}.citizen-head h2{font-size:1.65rem;margin:.25rem 0}.citizen-head p{font-size:.76rem;color:var(--cl-muted)}.citizen-day{border:1px solid var(--cl-line);padding:.55rem .8rem;min-width:110px}.citizen-day span,.citizen-day b{display:block}.citizen-day span{font-size:.62rem;color:var(--cl-muted)}.citizen-day b{font:.8rem ui-monospace,monospace;color:#e5c17b;margin-top:.25rem}.citizen-disclaimer{margin:.8rem 0;padding:.55rem .7rem;background:rgba(230,184,92,.08);border-left:2px solid #c9a45c;color:#b9a879;font:.6rem ui-monospace,monospace;line-height:1.6}.citizen-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.8rem 0}.citizen-kpis article,.citizen-panel{background:rgba(13,28,41,.88);border:1px solid var(--cl-line);min-width:0}.citizen-kpis article{padding:.8rem}.citizen-kpis span,.citizen-kpis small{display:block;color:var(--cl-muted);font-size:.65rem}.citizen-kpis strong{display:block;font:600 clamp(1rem,2.2vw,1.35rem) ui-monospace,monospace;color:#edf4f6;margin:.35rem 0}.citizen-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);gap:.7rem}.citizen-panel{padding:.9rem}.citizen-panel-title{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.7rem}.citizen-panel-title h3{font-size:.95rem;margin-top:.2rem}.citizen-btn{border:1px solid rgba(125,164,184,.35);background:#1d655e;color:#f0fffb;padding:.48rem .65rem;font-size:.67rem;cursor:pointer}.citizen-list{display:grid;gap:.35rem}.citizen-person-row{width:100%;display:flex;align-items:center;gap:.55rem;text-align:left;padding:.55rem;background:rgba(255,255,255,.025);border:1px solid transparent;color:#e2edf2;cursor:pointer}.citizen-person-row.active,.citizen-person-row:hover{background:rgba(75,183,165,.09);border-color:rgba(75,183,165,.35)}.citizen-mini-avatar{width:32px;height:32px;display:grid;place-items:center;background:#234355;color:#d8edf5;border-radius:50%;font-weight:700}.citizen-person-row span:nth-child(2){flex:1;min-width:0}.citizen-person-row b,.citizen-person-row small{display:block}.citizen-person-row b{font-size:.72rem}.citizen-person-row small{font-size:.59rem;color:var(--cl-muted);margin-top:.1rem}.citizen-person-row em{font:.63rem ui-monospace,monospace;color:#8bd1bf;font-style:normal}.citizen-person{display:flex;align-items:center;gap:.8rem;padding:.4rem 0 .8rem;border-bottom:1px solid var(--cl-line)}.citizen-avatar{width:54px;height:54px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#31586b,#1c3749);border:1px solid rgba(144,190,207,.3);font-size:1.4rem;color:#f1d9a0}.citizen-person h3{font-size:1.05rem}.citizen-person p{font-size:.68rem;color:var(--cl-muted)}.citizen-mood-tag{font-size:.62rem;padding:.3rem .5rem;background:rgba(75,183,165,.1);color:#8bd1bf;border:1px solid rgba(75,183,165,.25)}.citizen-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.7rem 0}.citizen-profile-grid div{padding:.55rem;background:rgba(255,255,255,.025)}.citizen-profile-grid span,.citizen-profile-grid b{display:block}.citizen-profile-grid span{font-size:.6rem;color:var(--cl-muted)}.citizen-profile-grid b{font:.72rem ui-monospace,monospace;color:#e6c37c;margin-top:.2rem}.citizen-day-card{padding:.7rem;background:rgba(75,183,165,.07);border-left:2px solid #4bb7a5}.citizen-day-card span{font-size:.62rem;color:#8bd1bf}.citizen-day-card p{font-size:.72rem;line-height:1.65;color:#c4d4dc;margin-top:.3rem}.citizen-needs{display:grid;gap:.5rem;margin-top:.8rem}.citizen-needs div{display:grid;grid-template-columns:85px 1fr;align-items:center;gap:.5rem;font-size:.62rem;color:var(--cl-muted)}.citizen-needs i{height:5px;background:rgba(143,169,186,.16);display:block}.citizen-needs b{display:block;height:100%;background:linear-gradient(90deg,#397e7a,#79c9b5)}.citizen-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.7rem}.citizen-small-note{font-size:.6rem;color:var(--cl-muted)}.citizen-voices,.citizen-bulletin{display:grid;gap:.5rem}.citizen-voice,.citizen-bulletin-item{padding:.6rem;background:rgba(255,255,255,.025);border-bottom:1px solid var(--cl-line)}.citizen-voice b,.citizen-bulletin-item b{display:block;font-size:.69rem;color:#dbe7ed}.citizen-voice p,.citizen-bulletin-item p{font-size:.65rem;color:var(--cl-muted);line-height:1.55;margin-top:.2rem}.citizen-voice span{font-size:.57rem;color:#d0ac69}.citizen-footer{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:.8rem .15rem 0;margin-top:.8rem;border-top:1px solid var(--cl-line);font:.57rem ui-monospace,monospace;color:#71899a}.citizen-footer>div{display:flex;gap:.8rem}.citizen-text-btn{border:0;background:none;color:#8aa7b8;text-decoration:underline;cursor:pointer;font:inherit}
+@media(max-width:760px){.sim-top{margin:.5rem .5rem 0;align-items:flex-start;flex-direction:column}.sim-nav{width:100%}.sim-nav a{flex:1;text-align:center}.sim-hero{margin:.6rem .5rem;padding:1rem}.sim-hero:after{font-size:4rem;right:.5rem}.citizen-terminal{padding:.8rem!important}.citizen-head{align-items:flex-start;flex-direction:column}.citizen-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.citizen-layout,.citizen-bottom-grid{grid-template-columns:1fr}.citizen-person-row{padding:.65rem .5rem}}
+</style>
+</head>
+<body><div class="bg" aria-hidden="true"></div>
+<header class="sim-top glass"><a class="sim-brand" href="index.html" style="color:inherit;text-decoration:none"><span class="sim-logo">南</span><span><strong>南风市 · 城市模拟中心</strong><small>NANFENG CITY SIMULATION HUB</small></span></a><nav class="sim-nav"><a href="index.html">返回城市主页</a><a href="#city-ops">城市运营</a><a href="#citizen-life">市民生活</a><a href="#stock-exchange">证券交易</a></nav></header>
+<main>
+  <section class="sim-hero"><div class="eyebrow">NANFENG CITY · INTERACTIVE WORLD</div><h1>城市模拟中心</h1><p>欢迎来到南风市的另一面。在这里，你可以管理城市财政、观察市民生活、体验虚拟证券市场。所有玩法均在浏览器本地运行，每位访客拥有独立进度。</p><div class="sim-shortcuts"><a href="#city-ops">⌂ 城市运营中心</a><a href="#citizen-life">♙ 市民生活系统</a><a href="#stock-exchange">▥ 南风证券交易所</a></div></section>
+  <p class="sim-notice">提示：城市运营中心推进模拟日期后，市民生活系统会同步更新；证券行情可单独推进。虚拟数据不代表真实城市统计或投资行情。</p>
+  <div id="city-ops-container"><section id="city-ops" class="city-terminal module glass" aria-labelledby="cityOpsTitle">
+      <div class="terminal-head">
+        <div><div class="terminal-kicker">NANFENG CITY · MUNICIPAL CONTROL SYSTEM / SIMULATION</div><h2 id="cityOpsTitle">城市运营中心</h2><p>市政经济运行监测 · 虚拟模拟系统 · 非真实财政数据</p></div>
+        <div class="terminal-status"><i></i> SIMULATION ONLINE <span id="opsDay">第 01 日</span></div>
+      </div>
+      <div class="terminal-toolbar"><span>数据周期：<b id="opsDate">模拟第 1 日</b></span><span>系统版本：NFOC 1.0</span><span>数据存储：本设备</span></div>
+      <div class="ops-kpis" id="opsKpis">
+        <article class="ops-kpi"><span>地区生产总值 GDP</span><strong id="kpiGdp">2,860.0 <small>亿元</small></strong><em id="kpiGdpDelta">+0.00%</em><div class="kpi-foot">本模拟年度累计</div></article>
+        <article class="ops-kpi"><span>常住人口</span><strong id="kpiPop">595.5 <small>万人</small></strong><em id="kpiPopDelta">+0.00%</em><div class="kpi-foot">城市人口规模</div></article>
+        <article class="ops-kpi"><span>一般公共预算</span><strong id="kpiBudget">86.4 <small>亿元</small></strong><em id="kpiBudgetDelta">财政可用余额</em><div class="kpi-foot">可用于城市建设与公共服务</div></article>
+        <article class="ops-kpi"><span>居民幸福度</span><strong id="kpiHappy">82.6 <small>/ 100</small></strong><em id="kpiHappyDelta">稳定</em><div class="kpi-foot">由就业、环境与公共服务共同影响</div></article>
+      </div>
+      <div class="ops-main-grid">
+        <article class="ops-panel ops-chart-panel">
+          <div class="ops-panel-head"><div><span class="panel-code">01 / MACROECONOMICS</span><h3>城市经济景气指数</h3></div><span class="live-pill">● 实时模拟</span></div>
+          <div class="chart-legend"><span><i class="legend-gdp"></i> GDP 指数</span><span><i class="legend-mood"></i> 幸福度</span></div>
+          <div class="ops-chart" id="opsChart" role="img" aria-label="城市经济景气指数趋势图"></div>
+          <div class="chart-axis"><span>历史模拟</span><span>当前周期</span></div>
+        </article>
+        <article class="ops-panel fiscal-panel">
+          <div class="ops-panel-head"><div><span class="panel-code">02 / FISCAL FLOW</span><h3>财政资金流向</h3></div><span class="panel-unit">亿元 / 日</span></div>
+          <div class="fiscal-total"><span>本期预算支出</span><strong id="fiscalTotal">0.00 <small>亿元</small></strong></div>
+          <div class="fiscal-bar-list" id="fiscalBars"></div>
+          <p class="ops-note">资金流向为模拟分配，不代表真实政府预算。</p>
+        </article>
+      </div>
+      <div class="ops-main-grid ops-lower-grid">
+        <article class="ops-panel policy-panel">
+          <div class="ops-panel-head"><div><span class="panel-code">03 / POLICY DESK</span><h3>市政政策调节台</h3></div><span class="panel-unit">调整后点击执行</span></div>
+          <div class="policy-control"><label for="taxRate">综合税负 <b id="taxRateVal">8.0%</b></label><input id="taxRate" type="range" min="4" max="16" step="0.5" value="8"><div class="range-hints"><span>低税负 · 刺激经济</span><span>高税负 · 增加财政</span></div></div>
+          <div class="policy-control"><label for="infraBudget">基础设施投入 <b id="infraBudgetVal">30%</b></label><input id="infraBudget" type="range" min="10" max="50" step="5" value="30"><div class="range-hints"><span>控制建设节奏</span><span>提升长期产能</span></div></div>
+          <div class="policy-control"><label for="welfareBudget">民生服务投入 <b id="welfareBudgetVal">35%</b></label><input id="welfareBudget" type="range" min="10" max="60" step="5" value="35"><div class="range-hints"><span>财政压力较低</span><span>提升居民幸福度</span></div></div>
+          <div class="policy-control"><label for="greenBudget">生态环境投入 <b id="greenBudgetVal">15%</b></label><input id="greenBudget" type="range" min="5" max="35" step="5" value="15"><div class="range-hints"><span>控制环境支出</span><span>改善长期宜居性</span></div></div>
+          <div class="policy-actions"><button type="button" class="ops-btn primary" id="applyPolicy">确认政策并模拟下一日 →</button><button type="button" class="ops-btn" id="resetPolicy">恢复建议配置</button></div>
+          <p class="ops-note" id="policyHint">建议：维持财政平衡，适度增加公共服务投入。</p>
+        </article>
+        <article class="ops-panel event-panel">
+          <div class="ops-panel-head"><div><span class="panel-code">04 / CITY INTELLIGENCE</span><h3>城市动态与风险提示</h3></div><span class="panel-unit">事件驱动经济变化</span></div>
+          <div class="event-feed" id="opsEvents" aria-live="polite"><div class="event-item"><time>DAY 01</time><div><b>模拟系统已初始化</b><p>城市经济数据已载入，等待首次政策决策。</p></div></div></div>
+          <div class="risk-meter"><div><span>财政健康度</span><b id="fiscalHealth">良好</b></div><div class="risk-track"><i id="riskFill"></i></div></div>
+        </article>
+      </div>
+      <article class="ops-panel district-panel">
+        <div class="ops-panel-head"><div><span class="panel-code">05 / DISTRICT MONITOR</span><h3>行政区域运行概览</h3></div><span class="panel-unit">按区域定位产业与城市功能</span></div>
+        <div class="district-table-wrap"><table class="district-table"><thead><tr><th>行政区域</th><th>城市定位</th><th>经济活跃度</th><th>宜居指数</th><th>本期状态</th></tr></thead><tbody id="districtRows"></tbody></table></div>
+      </article>
+      <div class="terminal-footer"><span>南风市城市运营中心 / NFOC</span><span>所有数值均为虚构的互动模拟数据 · 仅保存在当前浏览器</span><button type="button" id="resetOps" class="ops-text-btn">重置模拟档案</button></div>
+    </section></div>
+  <section id="citizen-life" class="citizen-terminal module glass" aria-labelledby="citizenTitle">
+  <div class="citizen-head">
+    <div><div class="citizen-kicker">NANFENG CITY · RESIDENT LIFE SIMULATION</div><h2 id="citizenTitle">南风市市民生活系统</h2><p>观察普通市民的一天 · 了解就业、收入、居住与幸福感</p></div>
+    <div class="citizen-day"><span>城市模拟日期</span><b id="citizenDay">第 01 日</b></div>
+  </div>
+  <div class="citizen-disclaimer">CITY LIFE SIMULATION　市民为虚构样本，不代表真实居民数据；所有记录仅保存在当前浏览器。</div>
+  <div class="citizen-kpis">
+    <article><span>样本市民</span><strong id="citizenCount">8 人</strong><small>用于展示城市生活状态</small></article>
+    <article><span>平均幸福感</span><strong id="citizenAvgMood">82.0</strong><small>满分 100</small></article>
+    <article><span>平均月收入</span><strong id="citizenAvgIncome">¥8,200</strong><small>虚拟收入</small></article>
+    <article><span>就业状态</span><strong id="citizenEmployment">稳定</strong><small>受城市经济影响</small></article>
+  </div>
+  <div class="citizen-layout">
+    <article class="citizen-panel citizen-roster">
+      <div class="citizen-panel-title"><div><span class="citizen-code">01 / RESIDENT DIRECTORY</span><h3>市民档案</h3></div><button class="citizen-btn" type="button" id="citizenShuffle">随机访问一位市民 ↗</button></div>
+      <div id="citizenList" class="citizen-list" aria-live="polite"></div>
+    </article>
+    <article class="citizen-panel citizen-profile">
+      <div class="citizen-panel-title"><div><span class="citizen-code">02 / DAILY PROFILE</span><h3>市民的一天</h3></div><span id="citizenMoodTag" class="citizen-mood-tag">生活平稳</span></div>
+      <div class="citizen-person"><div class="citizen-avatar" id="citizenAvatar">林</div><div><h3 id="citizenName">林知夏</h3><p id="citizenMeta">28 岁 · 元美镇 · 城市规划师</p></div></div>
+      <div class="citizen-profile-grid">
+        <div><span>月收入</span><b id="citizenIncome">¥12,600</b></div><div><span>个人储蓄</span><b id="citizenSavings">¥38,000</b></div><div><span>居住区域</span><b id="citizenDistrict">元美镇</b></div><div><span>生活满意度</span><b id="citizenMood">86 / 100</b></div>
+      </div>
+      <div class="citizen-day-card"><span>今日生活记录</span><p id="citizenStory">早上乘坐轨道交通前往 CBD 上班，中午在街角餐馆用餐，傍晚沿着绿道散步回家。</p></div>
+      <div class="citizen-needs"><div><span>居住舒适度</span><i><b id="citizenHomeBar" style="width:86%"></b></i></div><div><span>工作满意度</span><i><b id="citizenWorkBar" style="width:82%"></b></i></div><div><span>休闲生活</span><i><b id="citizenLeisureBar" style="width:78%"></b></i></div></div>
+    </article>
+  </div>
+  <div class="citizen-bottom-grid">
+    <article class="citizen-panel"><div class="citizen-panel-title"><div><span class="citizen-code">03 / CITY VOICE</span><h3>市民留言板</h3></div><span class="citizen-small-note">模拟意见</span></div><div id="citizenVoices" class="citizen-voices"></div></article>
+    <article class="citizen-panel"><div class="citizen-panel-title"><div><span class="citizen-code">04 / DAILY BULLETIN</span><h3>今日城市生活</h3></div><span class="citizen-small-note">随经济变化更新</span></div><div id="citizenBulletin" class="citizen-bulletin"></div></article>
+  </div>
+  <div class="citizen-footer"><span>NANFENG RESIDENT LIFE · NFRL 1.0</span><span>市民状态随城市运营中心的模拟日期变化</span><div><button type="button" class="citizen-text-btn" id="citizenExport">导出市民档案</button><button type="button" class="citizen-text-btn" id="citizenReset">重置市民模拟</button></div></div>
+</section>
+  <section id="stock-exchange" class="stock-terminal module glass" aria-labelledby="stockTitle">
+      <div class="stock-head">
+        <div><div class="stock-kicker">NANFENG STOCK EXCHANGE / PAPER TRADING</div><h2 id="stockTitle">南风证券交易所</h2><p>虚拟市场 · 轻松交易 · 标准难度 · 不涉及真实资金</p></div>
+        <div class="stock-market-status"><i></i><span>模拟市场运行中</span><b id="stockDay">第 01 轮</b></div>
+      </div>
+      <div class="stock-disclaimer">SIMULATION ONLY　所有股价、企业和交易均为虚构。行情由本地程序生成，不代表真实证券市场。</div>
+      <div class="stock-account-grid">
+        <article class="stock-account-card"><span>账户总资产</span><strong id="stockEquity">¥100,000.00</strong><small id="stockEquityDelta">初始资产</small></article>
+        <article class="stock-account-card"><span>可用资金</span><strong id="stockCash">¥100,000.00</strong><small>可用于买入股票</small></article>
+        <article class="stock-account-card"><span>持仓市值</span><strong id="stockMarketValue">¥0.00</strong><small>按当前模拟行情估值</small></article>
+        <article class="stock-account-card"><span>累计已实现盈亏</span><strong id="stockRealized">¥0.00</strong><small>已卖出交易的净损益</small></article>
+      </div>
+      <div class="stock-main-grid">
+        <article class="stock-panel stock-quotes-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">01 / MARKET WATCH</span><h3>市场行情</h3></div><button type="button" class="stock-btn stock-btn-primary" id="stockAdvance">推进一轮行情 →</button></div>
+          <div class="stock-quote-list" id="stockQuoteList"></div>
+          <div class="stock-market-foot"><span id="stockMarketMood">市场情绪：平稳</span><span>单轮涨跌幅限制 ±8%</span></div>
+        </article>
+        <article class="stock-panel stock-chart-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">02 / PRICE CHART</span><h3 id="stockChartName">南风建设集团</h3></div><span class="stock-chart-period">模拟历史走势</span></div>
+          <div class="stock-chart-summary"><strong id="stockSelectedPrice">¥32.80</strong><span id="stockSelectedChange">+0.00%</span></div>
+          <div class="stock-chart" id="stockChart" role="img" aria-label="所选股票模拟 K 线图"></div>
+          <div class="stock-chart-legend"><span><i class="stock-up-dot"></i>上涨</span><span><i class="stock-down-dot"></i>下跌</span><span id="stockChartRange">最近 24 轮</span></div>
+          <div class="stock-company-note" id="stockCompanyNote">城市基建投资与房地产市场表现相关。</div>
+        </article>
+      </div>
+      <div class="stock-main-grid stock-lower-grid">
+        <article class="stock-panel stock-trade-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">03 / QUICK ORDER</span><h3>快速交易</h3></div><span class="stock-order-hint">当前选择：<b id="stockOrderName">南风建设集团</b></span></div>
+          <div class="stock-order-price"><span>当前参考价</span><strong id="stockOrderPrice">¥32.80</strong><span id="stockOrderChange">+0.00%</span></div>
+          <label class="stock-field-label" for="stockQuantity">交易数量（股）</label>
+          <div class="stock-quantity-row"><button type="button" id="stockQtyMinus" aria-label="减少数量">−</button><input id="stockQuantity" type="number" min="1" max="999999" step="1" value="100" inputmode="numeric"><button type="button" id="stockQtyPlus" aria-label="增加数量">＋</button></div>
+          <div class="stock-order-estimate"><span>预计成交金额</span><b id="stockEstimate">¥3,280.00</b></div>
+          <div class="stock-order-estimate"><span>预计手续费</span><b id="stockFee">¥5.00</b></div>
+          <div class="stock-order-actions"><button type="button" class="stock-btn stock-buy" id="stockBuy">买入</button><button type="button" class="stock-btn stock-sell" id="stockSell">卖出</button></div>
+          <p class="stock-trade-tip" id="stockTradeTip" aria-live="polite">买入手续费 0.15%（最低 ¥5）；卖出另收 0.05% 模拟税费。</p>
+        </article>
+        <article class="stock-panel stock-holdings-panel">
+          <div class="stock-panel-title"><div><span class="stock-code">04 / PORTFOLIO</span><h3>我的持仓</h3></div><span class="stock-chart-period" id="stockHoldingCount">0 只持仓</span></div>
+          <div class="stock-holdings-wrap"><table class="stock-table"><thead><tr><th>股票</th><th>持有</th><th>成本价</th><th>市值</th><th>浮动盈亏</th></tr></thead><tbody id="stockHoldings"><tr><td colspan="5" class="stock-empty">暂未持有股票，挑选一只试试吧。</td></tr></tbody></table></div>
+        </article>
+      </div>
+      <div class="stock-main-grid stock-bottom-grid">
+        <article class="stock-panel stock-news-panel"><div class="stock-panel-title"><div><span class="stock-code">05 / MARKET BULLETIN</span><h3>市场快讯</h3></div><span class="stock-chart-period">虚构新闻</span></div><div id="stockNews" class="stock-news-list"></div></article>
+        <article class="stock-panel stock-history-panel"><div class="stock-panel-title"><div><span class="stock-code">06 / ORDER HISTORY</span><h3>交易记录</h3></div><span class="stock-chart-period" id="stockTradeCount">0 笔记录</span></div><div id="stockHistory" class="stock-history-list"><p class="stock-empty">还没有交易记录。</p></div></article>
+      </div>
+      <div class="stock-footer"><span>NANFENG STOCK EXCHANGE · NFSX 1.0</span><span>本设备独立存档 · 与城市运营中心经济数据联动</span><div><button type="button" class="stock-text-btn" id="stockExport">导出存档</button><button type="button" class="stock-text-btn" id="stockReset">重置账户</button></div></div>
+    </section>
+</main>
+<footer style="max-width:1100px;margin:0 auto 2rem;padding:1rem;color:#8095a6;font-size:.65rem;text-align:center">© 2026 南风市城市模拟中心 · STATIC GAME MODULE</footer>
+<script src="city-ops.js"></script><script src="citizen-life.js"></script><script src="stock-exchange.js"></script>
+</body></html>

@@ -58,6 +58,6 @@
   ['taxRate','infraBudget','welfareBudget','greenBudget'].forEach(function(id){$(id).addEventListener('input',function(){var key=id==='taxRate'?'tax':id==='infraBudget'?'infra':id==='welfareBudget'?'welfare':'green';state.policy[key]=Number(this.value);setText(key==='tax'?'taxRateVal':key==='infra'?'infraBudgetVal':key==='welfare'?'welfareBudgetVal':'greenBudgetVal',this.value+'%');});});
   $('applyPolicy').addEventListener('click',simulate);
   $('resetPolicy').addEventListener('click',function(){state.policy={tax:8,infra:30,welfare:35,green:15};render();notice('已恢复建议配置。确认后再执行下一日模拟。');});
-  $('resetOps').addEventListener('click',function(){if(!window.confirm('确定清空城市运营中心的本地模拟进度？原网站内容不会受到影响。'))return;state=clone(initial);save();render();notice('模拟档案已重置。');});
+  $('resetOps').addEventListener('click',function(){if(!window.confirm('确定清空城市运营中心的本地模拟进度？原网站内容不会受到影响。'))return;state=clone(initial);save();render();publish();notice('模拟档案已重置。');});
   state.history=state.history&&state.history.length?state.history:[{gdp:state.gdp*.97,happy:state.happy-1},{gdp:state.gdp*.985,happy:state.happy-.4},{gdp:state.gdp,happy:state.happy}];render();save();publish();
 })();
