@@ -1123,3 +1123,67 @@ html[data-theme="day"] .hall #teamGrid .item h3{color:inherit;text-shadow:none}
   html[data-theme="day"] nav.menu a{background:rgba(255,255,255,.68);border-color:rgba(117,139,157,.2);color:#536674}
   html[data-theme="day"] .glass{box-shadow:0 5px 18px rgba(47,68,79,.07),inset 0 1px 0 rgba(255,255,255,.8)}
 }
+
+
+/* ===== 终极优化：周年庆高对比度 + 晴昼都市交互 ===== */
+html[data-theme="day"] .anniv-hero,
+html[data-theme="day"] .anniv-timeline,
+html[data-theme="day"] .anniv-event,
+html[data-theme="day"] .anniv-closing{color:#263b49}
+html[data-theme="day"] .anniv-hero h2,
+html[data-theme="day"] .anniv-hero .anniv-slogan,
+html[data-theme="day"] .anniv-heading h2,
+html[data-theme="day"] .anniv-milestone h3,
+html[data-theme="day"] .anniv-event h3,
+html[data-theme="day"] .anniv-closing h2{color:#263b49!important;text-shadow:none!important}
+html[data-theme="day"] .anniv-intro,
+html[data-theme="day"] .anniv-heading p,
+html[data-theme="day"] .anniv-milestone p,
+html[data-theme="day"] .anniv-event p,
+html[data-theme="day"] .anniv-closing p{color:#526775!important}
+html[data-theme="day"] .anniv-overline,
+html[data-theme="day"] .anniv-kicker,
+html[data-theme="day"] .anniv-eyebrow,
+html[data-theme="day"] .milestone-date,
+html[data-theme="day"] .milestone-category,
+html[data-theme="day"] .event-tag,
+html[data-theme="day"] .anniv-closing-mark{color:#657f72!important}
+html[data-theme="day"] .anniv-countdown{background:linear-gradient(135deg,#f4f0df,#e9f1ed);border-color:#c6d4c9;box-shadow:0 8px 24px rgba(47,68,79,.08)}
+html[data-theme="day"] .anniv-countdown-title{color:#526b60;text-shadow:none}
+html[data-theme="day"] .anniv-time-unit{background:#fdfdf8;border-color:#d6dfd8}
+html[data-theme="day"] .anniv-time-unit b{color:#385c55;text-shadow:none}
+html[data-theme="day"] .anniv-time-unit span,html[data-theme="day"] .anniv-countdown-note{color:#5d716c}
+html[data-theme="day"] .anniv-milestone{background:linear-gradient(90deg,rgba(133,165,148,.13),transparent 90%);border-left-color:#91aa9b}
+html[data-theme="day"] .anniv-event{border:1px solid rgba(110,137,124,.22)}
+html[data-theme="day"] .anniv-closing{background:radial-gradient(ellipse at 50% 0,rgba(189,204,177,.3),transparent 70%),var(--glass)}
+html[data-theme="day"] .anniv-actions .px-btn{color:#344e56}
+
+/* 主页面模块分区：交替浅色带，强化纵向阅读节奏 */
+html[data-theme="day"] main>section:not(#home):not(#anniversary){position:relative;isolation:isolate}
+html[data-theme="day"] main>section:not(#home):nth-of-type(even)::before,
+html[data-theme="day"] main>section:not(#home):nth-of-type(odd)::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;top:-1.2rem;bottom:-1.2rem;transform:translateX(-50%);pointer-events:none}
+html[data-theme="day"] main>section:not(#home):nth-of-type(even)::before{background:rgba(220,232,224,.42)}
+html[data-theme="day"] main>section:not(#home):nth-of-type(odd)::before{background:rgba(237,242,239,.58)}
+html[data-theme="night"] main>section:not(#home):not(#anniversary){position:relative;isolation:isolate}
+html[data-theme="night"] main>section:not(#home):nth-of-type(even)::before,
+html[data-theme="night"] main>section:not(#home):nth-of-type(odd)::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;top:-1.2rem;bottom:-1.2rem;transform:translateX(-50%);pointer-events:none}
+html[data-theme="night"] main>section:not(#home):nth-of-type(even)::before{background:rgba(13,29,47,.34)}
+html[data-theme="night"] main>section:not(#home):nth-of-type(odd)::before{background:rgba(29,43,62,.22)}
+
+/* 轻量互动反馈 */
+.px-btn,.item,.anniv-event,.anniv-milestone,.anniv-showcase-btn,.anniv-showcase-pause{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,border-color .22s ease}
+html[data-theme="day"] .px-btn:hover,html[data-theme="day"] .anniv-showcase-btn:hover,html[data-theme="day"] .anniv-showcase-pause:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(54,83,74,.14)}
+html[data-theme="day"] .anniv-event:hover,html[data-theme="day"] .anniv-milestone:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(54,83,74,.1)}
+html[data-theme="day"] .anniv-showcase-card{animation:annivFoldIn .9s cubic-bezier(.2,.75,.25,1) both}
+@keyframes nfTap{0%{transform:scale(1)}45%{transform:scale(.975)}100%{transform:scale(1)}}
+.nf-feedback{animation:nfTap .28s ease}
+@media(prefers-reduced-motion:reduce){.px-btn,.item,.anniv-event,.anniv-milestone,.anniv-showcase-btn,.anniv-showcase-pause{transition:none!important}.nf-feedback{animation:none!important}}
+html[data-theme="day"] .anniv-overline{color:#667d70!important}
+html[data-theme="day"] .anniv-stat b{color:#597a6d;text-shadow:none}
+html[data-theme="day"] .anniv-stat span{color:#596f78}
+html[data-theme="day"] .milestone-dot{background:#6f9383;border-color:#dbe7dc;color:#fff;box-shadow:0 0 0 4px rgba(111,147,131,.13)}
+html[data-theme="day"] .anniv-memory-copy h3{color:#2e4650}
+html[data-theme="day"] .anniv-memory-copy p{color:#596d78}
+html[data-theme="day"] .anniv-memory-copy small{color:#71866f}
+html[data-theme="day"] .anniv-spark{color:#8b9f7a}
+html[data-theme="day"] .anniv-emblem{color:#fff8df;border-color:#b4a16c;background:linear-gradient(145deg,#9cae9c,#5e7d78);box-shadow:inset 0 0 0 4px rgba(255,255,255,.2),3px 3px 0 rgba(48,70,74,.16)}
