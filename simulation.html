@@ -47,6 +47,20 @@
 .utility-bottom{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:1.1rem;padding-top:.8rem;border-top:1px solid rgba(151,190,200,.16);font-size:.6rem;color:#7897a4}.utility-bottom>span:first-child{color:#8dd9b7}.utility-bottom button{border:1px solid rgba(151,190,200,.25);background:rgba(255,255,255,.04);color:#c3d9df;border-radius:7px;padding:.45rem .7rem;font-size:.65rem;cursor:pointer}.utility-bottom button:hover{background:rgba(255,255,255,.1)}
 @media(max-width:760px){.utility-module{margin:1.5rem .5rem;border-radius:16px}.utility-head{display:block}.utility-live{display:inline-block;margin-top:.7rem}.utility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.utility-clock{gap:.5rem}.utility-clock small{width:100%}}
 </style>
+<style>
+:root{scroll-behavior:smooth}
+.sim-module, .rail-module, .utility-module, .module{position:relative;isolation:isolate;margin:2rem auto!important;padding:clamp(1rem,2.4vw,1.8rem)!important;border-radius:18px!important}
+.sim-module:nth-of-type(odd),.rail-module:nth-of-type(odd),.utility-module:nth-of-type(odd){background:rgba(20,39,58,.62)}
+.sim-module:nth-of-type(even),.rail-module:nth-of-type(even),.utility-module:nth-of-type(even){background:rgba(34,51,69,.48)}
+.sim-module:before,.rail-module:before,.utility-module:before,.module:before{content:"";position:absolute;inset:0;border:1px solid rgba(153,184,202,.16);border-radius:inherit;pointer-events:none}
+.sim-toast{position:fixed;z-index:9999;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:.8rem 1.1rem;border:1px solid rgba(118,190,169,.45);border-radius:12px;background:rgba(12,27,40,.94);color:#eef8f3;box-shadow:0 12px 32px rgba(0,0,0,.24);font-size:.9rem;max-width:min(92vw,620px);transition:opacity .22s,transform .22s}
+.sim-toast.is-visible{opacity:1;transform:translate(-50%,0)}.sim-toast.is-error{border-color:rgba(232,130,130,.6);background:rgba(65,24,31,.96)}
+html[data-theme="day"] .sim-module,html[data-theme="day"] .rail-module,html[data-theme="day"] .utility-module,html[data-theme="day"] .module{background:rgba(240,245,240,.92)!important;color:#263c48!important;box-shadow:0 14px 38px rgba(47,68,79,.08)}
+html[data-theme="day"] .sim-module:nth-of-type(even),html[data-theme="day"] .rail-module:nth-of-type(even),html[data-theme="day"] .utility-module:nth-of-type(even){background:rgba(224,235,229,.94)!important}
+html[data-theme="day"] .sim-toast{background:rgba(248,250,245,.97);color:#304a50;border-color:#a8c3b4;box-shadow:0 12px 32px rgba(47,68,79,.14)}
+button:active,.stock-btn:active,.citizen-btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.sim-toast{transition:none}}
+</style>
 </head>
 <body><div class="bg" aria-hidden="true"></div>
 <header class="sim-top glass"><a class="sim-brand" href="index.html" style="color:inherit;text-decoration:none"><span class="sim-logo">南</span><span><strong>南风市 · 城市模拟中心</strong><small>NANFENG CITY SIMULATION HUB</small></span></a><nav class="sim-nav"><a href="index.html">返回城市主页</a><a href="#city-ops">城市运营</a><a href="#citizen-life">市民生活</a><a href="#stock-exchange">证券交易</a><a href="#rail-transit">轨道交通</a><a href="#railway-dashboard">铁路枢纽</a><a href="#utility-monitor">电力水利</a></nav></header>
@@ -230,5 +244,21 @@
     </section>
 </main>
 <footer style="max-width:1100px;margin:0 auto 2rem;padding:1rem;color:#8095a6;font-size:.65rem;text-align:center">© 2026 南风市城市模拟中心 · STATIC GAME MODULE</footer>
-<script src="city-ops.js"></script><script src="citizen-life.js"></script><script src="stock-exchange.js"></script><script src="rail-transit.js"></script><script src="energy-water.js"></script>
+<div id="simToast" class="sim-toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var toastEl=document.getElementById('simToast'),timer;
+  window.NANFENG_TOAST=function(message,kind){if(!toastEl)return;toastEl.textContent=message;toastEl.className='sim-toast is-visible'+(kind==='error'?' is-error':'');clearTimeout(timer);timer=setTimeout(function(){toastEl.className='sim-toast';},2600);};
+  var modules=[
+    {id:'city-ops',src:'city-ops.js'},
+    {id:'citizen-life',src:'citizen-life.js'},
+    {id:'stock-exchange',src:'stock-exchange.js'},
+    {id:'rail-transit',src:'rail-transit.js'},
+    {id:'utility-monitor',src:'energy-water.js'}
+  ];
+  function load(item){if(item.loaded)return;item.loaded=true;var script=document.createElement('script');script.src=item.src;script.defer=true;script.onerror=function(){item.loaded=false;window.NANFENG_TOAST('模块加载失败：'+item.src+'，请刷新页面重试。','error');};document.body.appendChild(script);}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){var item=modules.find(function(m){return m.id===entry.target.id;});if(item){load(item);io.unobserve(entry.target);}}});},{rootMargin:'320px 0px'});modules.forEach(function(m){var el=document.getElementById(m.id);if(el)io.observe(el);});}
+  else modules.forEach(load);
+})();
+</script>
 </body></html>
