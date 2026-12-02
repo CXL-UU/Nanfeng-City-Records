@@ -1024,3 +1024,102 @@ html[data-theme="day"] .hall #teamGrid .item h3{text-shadow:none}
 .anniv-showcase-btn:hover,.anniv-showcase-pause:hover{background:rgba(255,210,74,.16)}
 @media(max-width:700px){.anniv-showcase-card{grid-template-columns:1fr;gap:.7rem}.anniv-showcase-stage{min-height:0}.anniv-showcase-image{height:220px}.anniv-showcase-copy{padding:.5rem .2rem}.anniv-showcase-controls{gap:.4rem}}
 @media(prefers-reduced-motion:reduce){.anniv-showcase-card,.anniv-showcase-image img{animation:none}}
+
+/* =====================================================================
+   南风市晴昼都市主题 · 2026.12
+   保留夜晚主题原样，仅重塑白天模式的色彩、玻璃质感与城市导视层级。
+   ===================================================================== */
+html[data-theme="day"]{
+  --glass:rgba(250,249,244,.82);
+  --stroke:rgba(117,139,157,.24);
+  --accent:#789b91;
+  --accent-d:#52786f;
+  --gold:#a8874d;
+  --text:#263746;
+  --muted:#647582;
+  --ts:0 1px 0 rgba(255,255,255,.72);
+  color-scheme:light;
+}
+html[data-theme="day"] body{background:#eeeDE6;color:var(--text)}
+html[data-theme="day"] .bg{
+  background-image:var(--bg-image,none),
+    linear-gradient(180deg,#dce8eb 0%,#e9eeeb 43%,#eeeee6 76%,#e4e8dc 100%);
+}
+html[data-theme="day"] .bg::before{
+  background:radial-gradient(38% 30% at 84% 9%,rgba(255,250,225,.72),transparent 72%),
+    radial-gradient(42% 38% at 12% 78%,rgba(190,211,199,.24),transparent 72%);
+}
+html[data-theme="day"] .bg::after{
+  background-color:rgba(255,255,255,.025);
+  background-image:linear-gradient(rgba(92,116,128,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(92,116,128,.055) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+html[data-theme="day"] .glass{
+  background:linear-gradient(140deg,rgba(255,255,255,.72),rgba(250,249,244,.84) 58%),var(--glass);
+  border:1px solid var(--stroke);
+  box-shadow:0 8px 26px rgba(47,68,79,.075),inset 0 1px 0 rgba(255,255,255,.82);
+}
+html[data-theme="day"] header.top{
+  background:rgba(246,247,242,.88);
+  border-bottom:1px solid rgba(117,139,157,.22);
+  box-shadow:0 5px 22px rgba(47,68,79,.055);
+}
+html[data-theme="day"] .brand h1{color:#294252;text-shadow:none!important}
+html[data-theme="day"] .brand .sub{color:#71877f;text-shadow:none}
+html[data-theme="day"] nav.menu a{color:#536674;border-color:transparent}
+html[data-theme="day"] nav.menu a:hover,
+html[data-theme="day"] nav.menu a:focus-visible{color:#294b4a;background:rgba(120,155,145,.12);border-color:rgba(120,155,145,.28)}
+html[data-theme="day"] .hero h2{color:#294252;text-shadow:none!important}
+html[data-theme="day"] .hero .pixel-tag,
+html[data-theme="day"] .sec-title .en{color:#9a8050;text-shadow:none}
+html[data-theme="day"] .hero p,
+html[data-theme="day"] .split .text p,
+html[data-theme="day"] .split .text li,
+html[data-theme="day"] .item .desc{color:#526471}
+html[data-theme="day"] .sec-title h2,
+html[data-theme="day"] .item h3,
+html[data-theme="day"] .split .text h3,
+html[data-theme="day"] .stats b,
+html[data-theme="day"] .scroll-hint{color:#304957;text-shadow:none}
+html[data-theme="day"] .sec-title::before{background:linear-gradient(#8da99c 0 35%,#b5a17c 35% 100%);border:1px solid #71877f;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-theme="day"] .px-btn{
+  color:#f9fbf8;background:#587c73;border:1px solid #496b63;
+  box-shadow:0 3px 0 rgba(43,72,65,.16);text-shadow:none;
+}
+html[data-theme="day"] .px-btn:hover{background:#678c82}
+html[data-theme="day"] .px-btn.gray{background:#71818a;border-color:#63737c;color:#fff}
+html[data-theme="day"] .px-btn.gray:hover{background:#82939c}
+html[data-theme="day"] .stats div,
+html[data-theme="day"] .chip,
+html[data-theme="day"] .tl-meta .stage,
+html[data-theme="day"] .team .role,
+html[data-theme="day"] .b-chip,
+html[data-theme="day"] .pick-item,
+html[data-theme="day"] .tab{background:rgba(232,237,232,.78);border-color:rgba(117,139,157,.24);color:#526471}
+html[data-theme="day"] .chip.active,
+html[data-theme="day"] .tab.active{background:#587c73;color:#fff;border-color:#496b63}
+html[data-theme="day"] .chip.active::after{color:#fff}
+html[data-theme="day"] .tl::before{background:rgba(93,122,119,.22)}
+html[data-theme="day"] .img-wrap{background:conic-gradient(#e8ece8 25%,#dce4e2 0 50%,#e8ece8 0 75%,#dce4e2 0) 0 0/24px 24px;border:1px solid rgba(91,116,127,.25);box-shadow:0 5px 14px rgba(47,68,79,.1)}
+html[data-theme="day"] .anniv-showcase{background:linear-gradient(135deg,rgba(255,255,255,.86),rgba(232,238,232,.94));border-color:rgba(168,135,77,.32);box-shadow:0 14px 38px rgba(47,68,79,.1)}
+html[data-theme="day"] .anniv-showcase-image{box-shadow:0 10px 25px rgba(47,68,79,.15)}
+html[data-theme="day"] .anniv-showcase-copy h3{color:#344c56;text-shadow:none}
+html[data-theme="day"] .anniv-showcase-copy p{color:#596d78}
+html[data-theme="day"] .anniv-showcase-copy small{color:#8a744d}
+html[data-theme="day"] .anniv-showcase-kicker{color:#9a8050}
+html[data-theme="day"] .anniv-showcase-controls{border-color:rgba(117,139,157,.2)}
+html[data-theme="day"] .anniv-showcase-btn,
+html[data-theme="day"] .anniv-showcase-pause{background:#f7f8f3;color:#526d68;border-color:rgba(82,120,111,.35)}
+html[data-theme="day"] .anniv-showcase-btn:hover,
+html[data-theme="day"] .anniv-showcase-pause:hover{background:#e6eee9}
+html[data-theme="day"] .anniv-showcase-dot{background:rgba(82,120,111,.24)}
+html[data-theme="day"] .anniv-showcase-dot.active{background:#789b91;box-shadow:0 0 10px rgba(120,155,145,.3)}
+html[data-theme="day"] .theme-flash.day{background:#e8eee9}
+html[data-theme="day"] .hall{color:#eef2ff}
+html[data-theme="day"] .hall .sec-title h2,
+html[data-theme="day"] .hall #teamGrid .item h3{color:inherit;text-shadow:none}
+@media(max-width:760px){
+  html[data-theme="day"] nav.menu a{background:rgba(255,255,255,.68);border-color:rgba(117,139,157,.2);color:#536674}
+  html[data-theme="day"] .glass{box-shadow:0 5px 18px rgba(47,68,79,.07),inset 0 1px 0 rgba(255,255,255,.8)}
+}
