@@ -30,7 +30,7 @@
   function quote(symbol){return state.prices[symbol];}
   function change(symbol){var q=quote(symbol);return q.prev?((q.price/q.prev)-1)*100:0;}
   function totals(){var mv=0;Object.keys(state.holdings).forEach(function(s){var h=state.holdings[s];mv+=h.qty*quote(s).price;});return {mv:mv,equity:state.cash+mv};}
-  function toast(msg,bad){var el=$('stockTradeTip');if(el){el.textContent=msg;el.classList.toggle('is-error',!!bad);}lastToast=msg;}
+  function toast(msg,bad){var el=$('stockTradeTip');if(el){el.textContent=msg;el.classList.toggle('is-error',!!bad);}lastToast=msg;if(window.NANFENG_TOAST)window.NANFENG_TOAST(msg,bad?'error':'success');}
   function selected(){return company(state.selected);}
   function render(){renderAccount();renderQuotes();renderChart();renderOrder();renderHoldings();renderNews();renderTrades();}
   function renderAccount(){var t=totals(),delta=t.equity-100000; $('stockEquity').textContent=money(t.equity);$('stockCash').textContent=money(state.cash);$('stockMarketValue').textContent=money(t.mv);$('stockRealized').textContent=money(state.realized);$('stockEquityDelta').textContent=(delta>=0?'较初始资产 +':'较初始资产 ')+money(delta);$('stockEquityDelta').className=delta>=0?'is-up':'is-down';$('stockDay').textContent='第 '+String(state.round).padStart(2,'0')+' 轮';}

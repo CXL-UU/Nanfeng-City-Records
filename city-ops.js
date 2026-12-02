@@ -23,7 +23,7 @@
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){notice('本地存储不可用，本次模拟仅在当前页面有效。');}}
   function n(v,d){return Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});}
   function signed(v,d){return (v>=0?'+':'')+n(v,d)+'%';}
-  function notice(s){var h=$('policyHint');if(h)h.textContent=s;}
+  function notice(s){var h=$('policyHint');if(h)h.textContent=s;if(window.NANFENG_TOAST)window.NANFENG_TOAST(s);}
   function publish(){var snapshot={day:state.day,gdp:state.gdp,population:state.pop,budget:state.budget,happiness:state.happy,employment:state.employment,environment:state.environment,policy:clone(state.policy),flows:clone(state.flows),latestEvent:state.events[state.events.length-1]||null};try{window.dispatchEvent(new CustomEvent('nanfeng:economy-update',{detail:snapshot}));}catch(e){}}
   window.NANFENG_ECONOMY={getSnapshot:function(){return {day:state.day,gdp:state.gdp,population:state.pop,budget:state.budget,happiness:state.happy,employment:state.employment,environment:state.environment,policy:clone(state.policy),flows:clone(state.flows),latestEvent:state.events[state.events.length-1]||null};},subscribe:function(fn){if(typeof fn!=='function')return function(){};var listener=function(e){fn(e.detail);};window.addEventListener('nanfeng:economy-update',listener);return function(){window.removeEventListener('nanfeng:economy-update',listener);};}};
   function setText(id,v){if($(id))$(id).textContent=v;}

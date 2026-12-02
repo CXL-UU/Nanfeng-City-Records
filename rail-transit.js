@@ -55,5 +55,5 @@
     set('railwayDelayed',(Math.max(0,2+Math.round(Math.sin(phase/18))))+' 列');set('railwayFreight',fmt(8420+phase*1.5)+' 吨');
     if(phase%10===0){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){}}
   }
-  update();setInterval(update,1000);
+  update();setInterval(function(){if(!document.hidden)update();},1000);
 })();

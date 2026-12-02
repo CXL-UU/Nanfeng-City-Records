@@ -29,5 +29,5 @@
   }
   const toggle=$('utilityPause');
   toggle.addEventListener('click',()=>{state.paused=!state.paused;toggle.textContent=state.paused?'恢复数据刷新':'暂停数据刷新';toggle.setAttribute('aria-pressed',String(state.paused));});
-  render(); window.setInterval(tick,1000);
+  render(); window.setInterval(function(){if(!document.hidden)tick();},1000);
 })();
