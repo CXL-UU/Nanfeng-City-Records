@@ -1187,3 +1187,45 @@ html[data-theme="day"] .anniv-memory-copy p{color:#596d78}
 html[data-theme="day"] .anniv-memory-copy small{color:#71866f}
 html[data-theme="day"] .anniv-spark{color:#8b9f7a}
 html[data-theme="day"] .anniv-emblem{color:#fff8df;border-color:#b4a16c;background:linear-gradient(145deg,#9cae9c,#5e7d78);box-shadow:inset 0 0 0 4px rgba(255,255,255,.2),3px 3px 0 rgba(48,70,74,.16)}
+
+
+/* ===== 晴昼都市：人员展示卡片主题修复 ===== */
+html[data-theme="day"] .hall{color:#344c55}
+html[data-theme="day"] .hall .sec-title h2{background:linear-gradient(180deg,#526e68 5%,#78978a 58%,#a18b62);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(255,255,255,.7))}
+html[data-theme="day"] .hall .sec-title::after{background:linear-gradient(90deg,transparent,#9baa8f,transparent)}
+html[data-theme="day"] .hall #teamGrid .item,
+html[data-theme="day"] .hall #teamGrid .item:first-child{color:#344c55;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(231,239,232,.96));border:1px solid rgba(115,143,128,.34);box-shadow:0 8px 22px rgba(57,83,74,.10),inset 0 1px 0 rgba(255,255,255,.95)}
+html[data-theme="day"] .hall #teamGrid .item::after{opacity:.8;background:linear-gradient(#9db4a3,#9db4a3) 0 0/9px 9px no-repeat,linear-gradient(#9db4a3,#9db4a3) 100% 0/9px 9px no-repeat,linear-gradient(#9db4a3,#9db4a3) 0 100%/9px 9px no-repeat,linear-gradient(#9db4a3,#9db4a3) 100% 100%/9px 9px no-repeat}
+html[data-theme="day"] .hall #teamGrid .img-wrap{border:3px solid #91aa9b;box-shadow:0 0 0 4px rgba(145,170,155,.16),0 6px 15px rgba(57,83,74,.13)}
+html[data-theme="day"] .hall #teamGrid .item h3{background:none;-webkit-text-fill-color:#344c55;color:#344c55;filter:none;text-shadow:none}
+html[data-theme="day"] .hall #teamGrid .role{color:#536e65;border:1px solid rgba(111,145,128,.36);background:rgba(219,232,222,.8)}
+html[data-theme="day"] .hall #teamGrid .role::before{color:#78927f}
+@media(hover:hover){html[data-theme="day"] .hall #teamGrid .item:hover{border-color:#8ca99a;box-shadow:0 13px 28px rgba(57,83,74,.16);transform:translateY(-4px)}}
+
+/* ===== 首页城市模拟中心入口卡 ===== */
+.simulation-entry{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.2rem;max-width:920px;margin:1.2rem auto .2rem;padding:1.15rem 1.35rem;text-decoration:none;color:#edf4f1;border:1px solid rgba(137,177,165,.38);background:linear-gradient(115deg,rgba(34,72,76,.94),rgba(24,43,61,.94));box-shadow:0 12px 30px rgba(0,0,0,.18);overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.simulation-entry::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.08) 48%,transparent 70%);transform:translateX(-110%);transition:transform .7s ease}
+.simulation-entry:hover{transform:translateY(-3px);border-color:#a8c9b8;box-shadow:0 17px 36px rgba(0,0,0,.23)}
+.simulation-entry:hover::after{transform:translateX(110%)}
+.simulation-entry-icon{width:58px;height:58px;display:grid;place-items:center;font-size:2rem;background:rgba(219,239,226,.12);border:1px solid rgba(210,235,222,.24)}
+.simulation-entry-kicker{font: .52rem var(--pixel-font);letter-spacing:.06em;color:#b9d5c4}
+.simulation-entry-copy h3{font-size:1.35rem;color:#fff;margin:.22rem 0}
+.simulation-entry-copy p{font-size:.88rem;line-height:1.7;color:#d0dfdc;max-width:570px}
+.simulation-entry-link{display:inline-flex;gap:.5rem;align-items:center;margin-top:.45rem;color:#d9e9bd;font-weight:700;font-size:.88rem}
+.simulation-entry-link b{font-size:1.2rem;transition:transform .2s}
+.simulation-entry:hover .simulation-entry-link b{transform:translateX(5px)}
+.simulation-entry-side{min-width:112px;text-align:right;border-left:1px solid rgba(220,240,229,.2);padding-left:1rem}
+.simulation-entry-side span{display:block;font-size:1.55rem;font-weight:800;line-height:1.2;color:#e4d39a}
+.simulation-entry-side small{display:block;color:#d0dfdc;font-size:.76rem}
+.simulation-entry-side i{display:block;margin-top:.45rem;color:#a9c7b6;font: .42rem var(--pixel-font);font-style:normal;white-space:nowrap}
+html[data-theme="day"] .simulation-entry{color:#344c55;background:linear-gradient(115deg,rgba(248,250,244,.98),rgba(224,236,228,.98));border-color:rgba(113,145,128,.36);box-shadow:0 10px 26px rgba(57,83,74,.10)}
+html[data-theme="day"] .simulation-entry-icon{background:rgba(139,170,149,.15);border-color:rgba(111,145,128,.3)}
+html[data-theme="day"] .simulation-entry-kicker{color:#718d7d}
+html[data-theme="day"] .simulation-entry-copy h3{color:#344c55}
+html[data-theme="day"] .simulation-entry-copy p,html[data-theme="day"] .simulation-entry-side small{color:#5e7475}
+html[data-theme="day"] .simulation-entry-link{color:#587c6b}
+html[data-theme="day"] .simulation-entry-side{border-left-color:rgba(111,145,128,.25)}
+html[data-theme="day"] .simulation-entry-side span{color:#8a7951}
+html[data-theme="day"] .simulation-entry-side i{color:#789184}
+@media(max-width:620px){.simulation-entry{grid-template-columns:auto minmax(0,1fr);gap:.8rem;padding:1rem}.simulation-entry-icon{width:46px;height:46px;font-size:1.6rem}.simulation-entry-copy h3{font-size:1.12rem}.simulation-entry-side{grid-column:2;text-align:left;border-left:0;border-top:1px solid rgba(220,240,229,.2);padding:.55rem 0 0;display:flex;align-items:baseline;gap:.5rem}.simulation-entry-side span{font-size:1.1rem}.simulation-entry-side i{margin:0 0 0 auto}}
+@media(prefers-reduced-motion:reduce){.simulation-entry,.simulation-entry::after,.simulation-entry-link b{transition:none!important}}
