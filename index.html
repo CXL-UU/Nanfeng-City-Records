@@ -1485,5 +1485,11 @@
   startFX();
 })();
 </script>
+<script>
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.addEventListener('click',function(e){var el=e.target.closest('button,.px-btn,.anniv-showcase-dot');if(!el)return;el.classList.remove('nf-feedback');void el.offsetWidth;el.classList.add('nf-feedback');});
+})();
+</script>
 </body>
 </html>
