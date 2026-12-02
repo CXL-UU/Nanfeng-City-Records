@@ -127,7 +127,6 @@
     <nav class="menu">
       <a href="#home">主页</a>
       <a href="#anniversary">周年庆典</a>
-      <a href="simulation.html">城市模拟中心</a>
       <a href="#map">区域规划</a>
       <a href="#story">背景故事</a>
       <a href="#mods">使用模组</a>
@@ -147,7 +146,6 @@
         <div class="go">
           <a class="px-btn" href="#gallery">▶ 浏览作品</a>
           <a class="px-btn gray" href="#map">⌖ 查看地图</a>
-          <a class="px-btn" href="simulation.html">▣ 进入城市模拟中心</a>
         </div>
       </div>
     </section>
@@ -190,7 +188,15 @@
         <h2>值得珍藏的城市记忆</h2>
         <p>这些作品，拼成了我们共同生活过的南风市。</p>
       </div>
-      <div class="anniv-memory-grid" id="annivMemories"></div>
+      <div class="anniv-showcase glass" id="annivMemories" aria-label="周年庆作品轮播">
+        <div class="anniv-showcase-stage" id="annivShowcaseStage" aria-live="polite"></div>
+        <div class="anniv-showcase-controls">
+          <button class="anniv-showcase-btn" type="button" data-anniv-prev aria-label="上一件作品">‹</button>
+          <div class="anniv-showcase-progress" id="annivShowcaseProgress" aria-label="作品轮播进度"></div>
+          <button class="anniv-showcase-btn" type="button" data-anniv-next aria-label="下一件作品">›</button>
+          <button class="anniv-showcase-pause" type="button" data-anniv-pause aria-pressed="false">暂停轮播</button>
+        </div>
+      </div>
 
       <div class="anniv-heading">
         <span class="anniv-eyebrow">FESTIVAL PROGRAM</span>
@@ -304,11 +310,6 @@
       <div class="tl" id="tl"></div>
       <div class="more-wrap" data-g="log" hidden><button class="px-btn gray" data-act="more" data-g="log" type="button">查看更早记录</button></div>
     </section>
-
-    
-
-
-    
 
     <section id="team" class="module hall team">
       <div class="sec-title">
@@ -523,12 +524,34 @@
         return '<article class="anniv-milestone"><span class="milestone-dot">' + (i+1) + '</span><div class="milestone-date">' + esc(x.date || '日期待补充') + (x.stage ? ' · ' + esc(x.stage) : '') + '</div><h3>' + esc(x.title || '城市建设节点') + '</h3><p>' + esc(x.body || '') + '</p><span class="milestone-category">' + esc(x.cat || '城市建设') + '</span></article>';
       }).join('') : '<p class="anniv-empty">建造日志还没有内容，添加日志后，这里就会自动生成城市成长纪事。</p>';
     }
-    var memories = $('#annivMemories');
-    if(memories){
-      var picks = gallery.slice(0,3);
-      memories.innerHTML = picks.length ? picks.map(function(x){
-        return '<article class="anniv-memory glass">' + (x.img ? '<div class="anniv-memory-image"><img src="' + esc(x.img) + '" alt="' + esc(x.name) + '" loading="lazy"></div>' : '<div class="anniv-memory-placeholder">南风市 · 城市记忆</div>') + '<div class="anniv-memory-copy"><span>FEATURED MEMORY</span><h3>' + esc(x.name) + '</h3><p>' + esc(x.desc || '一份值得珍藏的城市记忆。') + '</p>' + (x.builders && x.builders.length ? '<small>建设者：' + esc(x.builders.join('、')) + '</small>' : '') + '</div></article>';
-      }).join('') : '<p class="anniv-empty">作品展览添加内容后，这里会自动展示城市记忆。</p>';
+    var memories = $('#annivMemories'), stage = $('#annivShowcaseStage'), progress = $('#annivShowcaseProgress');
+    if(memories && stage && progress){
+      var picks = gallery.slice();
+      if(window.annivShowcaseTimer) window.clearInterval(window.annivShowcaseTimer);
+      if(!picks.length){
+        stage.innerHTML = '<p class="anniv-empty">作品展览添加内容后，这里会自动展示城市记忆。</p>';
+        progress.innerHTML = ''; return;
+      }
+      var active = 0, paused = false;
+      function showMemory(index){
+        active = (index + picks.length) % picks.length;
+        var x = picks[active];
+        stage.innerHTML = '<article class="anniv-showcase-card" key="' + active + '"><div class="anniv-showcase-image">' + (x.img ? '<img src="' + esc(x.img) + '" alt="' + esc(x.name) + '" loading="lazy">' : '<div class="anniv-memory-placeholder">南风市 · 城市记忆</div>') + '<span class="anniv-showcase-index">' + String(active+1).padStart(2,'0') + ' / ' + String(picks.length).padStart(2,'0') + '</span></div><div class="anniv-showcase-copy"><span class="anniv-showcase-kicker">FEATURED CITY MEMORY · ' + esc(x.cat || '城市作品') + '</span><h3>' + esc(x.name) + '</h3><p>' + esc(x.desc || '一份值得珍藏的城市记忆。').replace(/\n/g,'<br>') + '</p>' + (x.builders && x.builders.length ? '<small>建设者：' + esc(x.builders.join('、')) + '</small>' : '') + '</div></article>';
+        progress.innerHTML = picks.map(function(item,i){ return '<button type="button" class="anniv-showcase-dot' + (i===active?' active':'') + '" data-anniv-index="' + i + '" aria-label="查看作品 ' + (i+1) + '"></button>'; }).join('');
+      }
+      function startShowcase(){ if(window.annivShowcaseTimer) window.clearInterval(window.annivShowcaseTimer); if(!paused && picks.length>1) window.annivShowcaseTimer = window.setInterval(function(){showMemory(active+1);},6500); }
+      showMemory(0); startShowcase();
+      memories.onmouseenter = function(){ if(window.annivShowcaseTimer) window.clearInterval(window.annivShowcaseTimer); };
+      memories.onmouseleave = function(){ startShowcase(); };
+      memories.onclick = function(ev){
+        var dot = ev.target.closest('[data-anniv-index]');
+        if(dot){ showMemory(Number(dot.getAttribute('data-anniv-index'))); startShowcase(); return; }
+        if(ev.target.closest('[data-anniv-prev]')){showMemory(active-1);startShowcase();}
+        if(ev.target.closest('[data-anniv-next]')){showMemory(active+1);startShowcase();}
+        var pause = ev.target.closest('[data-anniv-pause]');
+        if(pause){ paused = !paused; pause.textContent = paused ? '继续轮播' : '暂停轮播'; pause.setAttribute('aria-pressed',String(paused)); startShowcase(); }
+      };
+      document.addEventListener('visibilitychange', function(){ if(document.hidden){if(window.annivShowcaseTimer) window.clearInterval(window.annivShowcaseTimer);} else startShowcase(); });
     }
   }
 
