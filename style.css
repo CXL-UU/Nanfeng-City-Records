@@ -1229,3 +1229,36 @@ html[data-theme="day"] .simulation-entry-side span{color:#8a7951}
 html[data-theme="day"] .simulation-entry-side i{color:#789184}
 @media(max-width:620px){.simulation-entry{grid-template-columns:auto minmax(0,1fr);gap:.8rem;padding:1rem}.simulation-entry-icon{width:46px;height:46px;font-size:1.6rem}.simulation-entry-copy h3{font-size:1.12rem}.simulation-entry-side{grid-column:2;text-align:left;border-left:0;border-top:1px solid rgba(220,240,229,.2);padding:.55rem 0 0;display:flex;align-items:baseline;gap:.5rem}.simulation-entry-side span{font-size:1.1rem}.simulation-entry-side i{margin:0 0 0 auto}}
 @media(prefers-reduced-motion:reduce){.simulation-entry,.simulation-entry::after,.simulation-entry-link b{transition:none!important}}
+
+
+/* ===== 人员规划主题重构：晴昼档案墙 / 夜间典藏舞台 ===== */
+.hall{isolation:isolate;}
+html[data-theme="day"] .hall{
+  color:#304852!important;
+  background:linear-gradient(145deg,#f8faf5 0%,#e9f0e9 52%,#e2ebe6 100%)!important;
+  border:1px solid rgba(105,137,120,.34)!important;
+  border-radius:18px!important;
+  box-shadow:0 16px 42px rgba(54,83,70,.12),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+html[data-theme="day"] .hall::before{display:none!important;animation:none!important}
+html[data-theme="day"] .hall::after{content:"";position:absolute;inset:12px;border:1px solid rgba(126,157,139,.18);border-radius:12px;pointer-events:none;z-index:0}
+html[data-theme="day"] .hall .sec-title::before{color:#80998a!important;text-shadow:none!important}
+html[data-theme="day"] .hall .sec-title h2{
+  color:#38564e!important;background:none!important;-webkit-text-fill-color:#38564e!important;
+  filter:none!important;text-shadow:none!important;letter-spacing:.24em;
+}
+html[data-theme="day"] .hall .sec-title::after{background:linear-gradient(90deg,transparent,#9ab3a1,transparent)!important}
+html[data-theme="day"] .hall #teamGrid .item,
+html[data-theme="day"] .hall #teamGrid .item:first-child{
+  color:#344b54!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(235,242,235,.98))!important;
+  border:1px solid rgba(118,149,130,.38)!important;border-radius:12px!important;
+  box-shadow:0 7px 18px rgba(57,83,72,.09),inset 0 1px 0 #fff!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html[data-theme="day"] .hall #teamGrid .item::after{opacity:.7!important;background:linear-gradient(#9bb3a2,#9bb3a2) 0 0/8px 8px no-repeat,linear-gradient(#9bb3a2,#9bb3a2) 100% 0/8px 8px no-repeat,linear-gradient(#9bb3a2,#9bb3a2) 0 100%/8px 8px no-repeat,linear-gradient(#9bb3a2,#9bb3a2) 100% 100%/8px 8px no-repeat!important}
+html[data-theme="day"] .hall #teamGrid .img-wrap{border:2px solid #9bb5a4!important;box-shadow:0 0 0 4px rgba(139,169,148,.13),0 5px 14px rgba(57,83,72,.14)!important}
+html[data-theme="day"] .hall #teamGrid .item h3{color:#344e56!important;background:none!important;-webkit-text-fill-color:#344e56!important;filter:none!important;text-shadow:none!important}
+html[data-theme="day"] .hall #teamGrid .role{color:#587368!important;background:#e7efe8!important;border:1px solid rgba(111,145,128,.32)!important}
+html[data-theme="day"] .hall #teamGrid .role::before{color:#819a88!important}
+@media(hover:hover){html[data-theme="day"] .hall #teamGrid .item:hover{transform:translateY(-4px);border-color:#88a895!important;box-shadow:0 13px 26px rgba(57,83,72,.15)!important}}
+html[data-theme="night"] .hall{background:radial-gradient(60% 55% at 50% 0%,rgba(255,210,74,.18),transparent 70%),linear-gradient(180deg,#101c2a,#0a111d 65%,#080d15)!important}

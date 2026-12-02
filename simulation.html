@@ -61,6 +61,47 @@ html[data-theme="day"] .sim-toast{background:rgba(248,250,245,.97);color:#304a50
 button:active,.stock-btn:active,.citizen-btn:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.sim-toast{transition:none}}
 </style>
+
+<script>
+(function(){
+  try {
+    var saved=localStorage.getItem('mc_theme');
+    document.documentElement.setAttribute('data-theme', saved==='day'?'day':'night');
+  } catch(e) { document.documentElement.setAttribute('data-theme','night'); }
+})();
+</script>
+<style id="simulation-theme-repair">
+/* 城市模拟中心：所有模块统一使用页面主题变量，避免局部黑底/浅字混搭 */
+html[data-theme="day"] body{background:#edf2ec!important;color:#304653!important}
+html[data-theme="day"] .bg{opacity:.12}
+html[data-theme="day"] .sim-top{background:rgba(249,251,247,.94)!important;color:#304653!important;border:1px solid rgba(115,145,129,.25)!important;box-shadow:0 8px 24px rgba(49,75,65,.09)!important}
+html[data-theme="day"] .sim-brand,html[data-theme="day"] .sim-brand strong,html[data-theme="day"] .sim-nav a{color:#344e59!important}
+html[data-theme="day"] .sim-hero{background:linear-gradient(135deg,#f8faf6,#e6eee8)!important;color:#304653!important;border:1px solid #d5e1d8!important;border-radius:18px;padding:clamp(1.2rem,3vw,2rem)!important}
+html[data-theme="day"] .sim-hero h1,html[data-theme="day"] .sim-hero p,html[data-theme="day"] .sim-hero .eyebrow{color:#304c56!important;text-shadow:none!important}
+html[data-theme="day"] .sim-shortcuts a{background:#f8faf6!important;color:#49685e!important;border:1px solid #cbdacf!important}
+html[data-theme="day"] .sim-notice{background:#f8f4e8!important;color:#786640!important;border-color:#e4d8b9!important}
+html[data-theme="day"] .sim-module,html[data-theme="day"] .rail-module,html[data-theme="day"] .utility-module,html[data-theme="day"] .module{background:linear-gradient(145deg,#f9fbf7,#edf3ee)!important;color:#304653!important;border:1px solid #d5e1d8!important;box-shadow:0 12px 32px rgba(48,75,65,.08)!important}
+html[data-theme="day"] .sim-module:nth-of-type(even),html[data-theme="day"] .rail-module:nth-of-type(even),html[data-theme="day"] .utility-module:nth-of-type(even){background:linear-gradient(145deg,#edf3ee,#e5eee8)!important}
+html[data-theme="day"] .sim-module h1,html[data-theme="day"] .sim-module h2,html[data-theme="day"] .sim-module h3,html[data-theme="day"] .rail-module h1,html[data-theme="day"] .rail-module h2,html[data-theme="day"] .rail-module h3,html[data-theme="day"] .utility-module h1,html[data-theme="day"] .utility-module h2,html[data-theme="day"] .utility-module h3{color:#304c56!important;text-shadow:none!important}
+html[data-theme="day"] .sim-module p,html[data-theme="day"] .sim-module label,html[data-theme="day"] .sim-module small,html[data-theme="day"] .rail-module p,html[data-theme="day"] .rail-module small,html[data-theme="day"] .utility-module p,html[data-theme="day"] .utility-module small{color:#627681}
+html[data-theme="day"] .citizen-terminal,html[data-theme="day"] .stock-terminal,html[data-theme="day"] .city-terminal{background:linear-gradient(145deg,#f9fbf7,#eaf1eb)!important;color:#304653!important;border-color:#cbdacf!important;box-shadow:0 12px 32px rgba(48,75,65,.08)!important}
+html[data-theme="day"] .citizen-kpis article,html[data-theme="day"] .citizen-panel,html[data-theme="day"] .stock-panel,html[data-theme="day"] .stock-account-card,html[data-theme="day"] .city-panel,html[data-theme="day"] .city-card,html[data-theme="day"] .utility-card,html[data-theme="day"] .rail-line-board,html[data-theme="day"] .railway-station-card{background:#fbfcf9!important;color:#344d58!important;border-color:#d5e1d8!important;box-shadow:0 5px 15px rgba(49,75,65,.06)!important}
+html[data-theme="day"] .citizen-kpis strong,html[data-theme="day"] .citizen-panel h3,html[data-theme="day"] .citizen-person-row,html[data-theme="day"] .citizen-voice b,html[data-theme="day"] .citizen-bulletin-item b,html[data-theme="day"] .stock-account-card strong,html[data-theme="day"] .stock-panel h3,html[data-theme="day"] .utility-card strong,html[data-theme="day"] .rail-line-head strong,html[data-theme="day"] .railway-station-card h3{color:#304c56!important}
+html[data-theme="day"] .citizen-person-row,html[data-theme="day"] .citizen-voice,html[data-theme="day"] .citizen-bulletin-item,html[data-theme="day"] .citizen-profile-grid div,html[data-theme="day"] .citizen-day-card{background:#edf3ee!important;color:#425b65!important;border-color:#d7e3d9!important}
+html[data-theme="day"] .citizen-avatar{background:#dce9e2!important;color:#46685c!important;border-color:#b9cec0!important}
+html[data-theme="day"] .citizen-btn,html[data-theme="day"] .stock-btn,html[data-theme="day"] .rail-primary,html[data-theme="day"] .rail-actions button,html[data-theme="day"] .rail-reset{background:#587c73!important;color:#fff!important;border-color:#496b63!important}
+html[data-theme="day"] .citizen-text-btn,html[data-theme="day"] .stock-text-btn{color:#52746a!important}
+html[data-theme="day"] .sim-module input,html[data-theme="day"] .sim-module select,html[data-theme="day"] .sim-module textarea,html[data-theme="day"] .rail-module input,html[data-theme="day"] .rail-module select,html[data-theme="day"] .utility-module input,html[data-theme="day"] .utility-module select{background:#fff!important;color:#304653!important;border:1px solid #cbdacf!important;box-shadow:none!important}
+html[data-theme="day"] .stock-table th{background:#e5eee8!important;color:#405b62!important}html[data-theme="day"] .stock-table td{color:#405661!important;border-color:#dce6de!important}
+html[data-theme="day"] .stock-quote,html[data-theme="day"] .stock-news-item,html[data-theme="day"] .stock-history-item,html[data-theme="day"] .stock-holding-row{background:#f2f6f1!important;color:#405661!important;border-color:#dce6de!important}
+html[data-theme="day"] .rail-flat-track,html[data-theme="day"] .rail-track-base{background:#dce6df!important}
+html[data-theme="day"] .rail-flat-stations span{color:#4b626b!important}
+html[data-theme="day"] .utility-clock{background:#edf3ee!important;border-color:#d5e1d8!important}html[data-theme="day"] .utility-clock strong{color:#304c56!important}
+html[data-theme="day"] .utility-card>span,html[data-theme="day"] .utility-card em,html[data-theme="day"] .utility-card em b{color:#627b79!important}
+html[data-theme="day"] .sim-toast{background:#f9fbf7!important;color:#304c56!important;border-color:#a8c3b4!important}
+html[data-theme="day"] .sim-module:before,html[data-theme="day"] .rail-module:before,html[data-theme="day"] .utility-module:before{border-color:rgba(115,145,129,.22)!important}
+@media(max-width:700px){.sim-top{overflow-x:auto}.sim-nav{min-width:max-content}html[data-theme="day"] .sim-module,html[data-theme="day"] .rail-module,html[data-theme="day"] .utility-module{margin:1.1rem .45rem!important;padding:1rem!important;border-radius:14px!important}}
+</style>
 </head>
 <body><div class="bg" aria-hidden="true"></div>
 <header class="sim-top glass"><a class="sim-brand" href="index.html" style="color:inherit;text-decoration:none"><span class="sim-logo">南</span><span><strong>南风市 · 城市模拟中心</strong><small>NANFENG CITY SIMULATION HUB</small></span></a><nav class="sim-nav"><a href="index.html">返回城市主页</a><a href="#city-ops">城市运营</a><a href="#citizen-life">市民生活</a><a href="#stock-exchange">证券交易</a><a href="#rail-transit">轨道交通</a><a href="#railway-dashboard">铁路枢纽</a><a href="#utility-monitor">电力水利</a></nav></header>
