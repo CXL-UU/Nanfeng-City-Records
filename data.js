@@ -415,6 +415,23 @@ window.MC_DATA = {
         "龙华WX"
       ],
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZT2sPDQtyBIyhVxxw71XK95cBGOuyAAIpJQACCyF4UImXLa8uVRW1PQQ.jpg"
+    },
+    {
+      "name": "南风万象足球馆",
+      "desc": "城市第一座体育馆，刚建好那会儿，广场空旷得能听见回声。",
+      "cat": "单体建筑",
+      "builders": [
+        "风尘仆仆",
+        "风又"
+      ],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgWsQ9p5j4S3iscorPwfGbBw9-ioeAAKVIgACtRqIUIn31pguTDwVPQQ.jpg"
+    },
+    {
+      "name": "元美镇",
+      "desc": "元美站附近，现在连天桥上都种满了草。",
+      "cat": "大型建筑群",
+      "builders": [],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgmsQ-CGKT5dDx7xV6V6Wz-qoQUxCAAKWIgACtRqIUHT8YT75PbzXPQQ.jpg"
     }
   ],
   "team": [
@@ -452,6 +469,11 @@ window.MC_DATA = {
       "name": "风又",
       "role": "副建筑社",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXCmsFBxGDWHH45VSO9-KCZNSMoVQuAAJPHwACt3UoUPq3qwNO7PwCPQQ.png"
+    },
+    {
+      "name": "OpenAI-ChatGPT",
+      "role": "代码顾问社",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgGsQ9cHQgKbGmUexpKNr8aX-OnhGAAKUIgACtRqIUMz9Hbo6lzyEPQQ.jpg"
     }
   ],
   "logs": [
@@ -464,6 +486,18 @@ window.MC_DATA = {
       "builders": [
         "南风真菌",
         "龙华WX"
+      ],
+      "img": ""
+    },
+    {
+      "date": "2026-12-01",
+      "stage": "",
+      "cat": "建筑",
+      "title": "南风万象足球馆",
+      "body": "建造第一个足球馆标志着城市的体育开发顺利开工",
+      "builders": [
+        "风尘仆仆",
+        "风又"
       ],
       "img": ""
     },
@@ -713,5 +747,5 @@ window.MC_DATA = {
       "img": ""
     }
   ],
-  "rev": 1796148532145
+  "rev": 1796274245533
 };
