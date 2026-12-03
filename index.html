@@ -208,6 +208,44 @@
         </div>
       </div>
 
+      <div class="anniv-heading anniv-video-heading" id="anniv-videos">
+        <span class="anniv-eyebrow">NANFENG CITY · VIDEO ARCHIVE</span>
+        <h2>周年庆影像馆</h2>
+        <p>把城市的成长与同行者的祝福，留在影像里。</p>
+      </div>
+      <div class="anniv-video-grid" aria-label="南风市周年庆视频专区">
+        <article class="anniv-video-card glass">
+          <div class="anniv-video-frame" data-bvid="" data-page="1">
+            <div class="anniv-video-placeholder">
+              <span class="anniv-video-play" aria-hidden="true">▶</span>
+              <strong>周年庆混剪视频即将上线</strong>
+              <small>VIDEO 01 · CITY ANNIVERSARY MIX</small>
+            </div>
+            <iframe title="南风市周年庆混剪视频" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="anniv-video-copy">
+            <span>VIDEO 01 / CITY MEMORY</span>
+            <h3>南风市周年庆混剪</h3>
+            <p>从城市初建到灯火相连，回顾南风市一路走来的建设瞬间。</p>
+          </div>
+        </article>
+        <article class="anniv-video-card glass">
+          <div class="anniv-video-frame" data-bvid="" data-page="1">
+            <div class="anniv-video-placeholder">
+              <span class="anniv-video-play" aria-hidden="true">▶</span>
+              <strong>社团成员祝福视频即将上线</strong>
+              <small>VIDEO 02 · COMMUNITY GREETINGS</small>
+            </div>
+            <iframe title="南风市社团成员周年庆祝福视频" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="anniv-video-copy">
+            <span>VIDEO 02 / PEOPLE &amp; STORIES</span>
+            <h3>社团成员祝福特辑</h3>
+            <p>收录建设者与社团成员的祝福、寄语和幕后花絮。</p>
+          </div>
+        </article>
+      </div>
+
       <div class="anniv-heading">
         <span class="anniv-eyebrow">FESTIVAL PROGRAM</span>
         <h2>周年庆典企划</h2>
@@ -1493,6 +1531,24 @@
   updateScroll();
   startTypewriter();
   startFX();
+})();
+</script>
+<script>
+/* 周年庆影像馆：填写 data-bvid 后自动启用 B 站官方嵌入播放器 */
+(function(){
+  var frames = document.querySelectorAll('.anniv-video-frame[data-bvid]');
+  frames.forEach(function(frame){
+    var bvid = (frame.getAttribute('data-bvid') || '').trim();
+    var page = Math.max(1, parseInt(frame.getAttribute('data-page') || '1', 10) || 1);
+    if(!/^BV[0-9A-Za-z]{10}$/.test(bvid)) return;
+    var iframe = frame.querySelector('iframe');
+    var placeholder = frame.querySelector('.anniv-video-placeholder');
+    if(!iframe) return;
+    iframe.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) + '&page=' + page + '&autoplay=0&danmaku=0';
+    iframe.hidden = false;
+    if(placeholder) placeholder.hidden = true;
+    frame.classList.add('is-loaded');
+  });
 })();
 </script>
 <script>
