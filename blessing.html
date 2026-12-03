@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171329">
+<meta name="description" content="南风市每日祝福扭蛋：每天抽取一句温柔祝福，收藏属于自己的小小幸运。">
+<title>每日祝福扭蛋 · 南风市</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('mc_theme')}catch(e){}if(t!=='day'&&t!=='night'){var h=new Date().getHours();t=(h>=6&&h<18)?'day':'night'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--blush:#d9c9ff;--blush2:#f2d7ef;--ink:#f4efff;--muted2:#c4badc}
+body{background:radial-gradient(ellipse at 50% 0%,#3b2b60 0%,#171329 52%,#0c1020 100%);color:var(--ink)}
+.bless-wrap{width:min(100% - 28px,980px);margin:28px auto 60px}
+.bless-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.bless-brand{font-weight:900;letter-spacing:.08em;color:#eee7ff}.bless-brand small{display:block;font-size:.68rem;color:#b9a9df;letter-spacing:.16em}
+.bless-panel{padding:clamp(18px,4vw,34px);border:1px solid rgba(226,211,255,.24);border-radius:22px;background:linear-gradient(145deg,rgba(60,46,91,.82),rgba(24,25,48,.9));box-shadow:0 22px 70px #05051080;overflow:hidden}
+.bless-kicker{text-align:center;color:#d6c4ff;font-size:.72rem;letter-spacing:.2em;font-weight:800}
+.bless-title{text-align:center;font-size:clamp(1.65rem,5vw,2.7rem);margin:8px 0 4px;color:#fff;text-shadow:0 3px 22px #b49aff66}
+.bless-sub{text-align:center;color:#c9bedf;margin:0 auto 22px;max-width:600px}
+.machine-stage{display:grid;place-items:center;min-height:270px;position:relative}
+.machine{width:min(100%,340px);padding:22px 22px 26px;border-radius:46% 46% 26px 26px / 35% 35% 22px 22px;background:linear-gradient(135deg,#f4eaff,#b9a4e8 48%,#8e79c7);border:5px solid #f8edff;box-shadow:inset -12px -12px 0 #715fa5,0 14px 0 #57477e,0 26px 45px #05040f99;position:relative;text-align:center;transition:transform .25s}
+.machine:before{content:"";position:absolute;inset:12px 14px auto;height:126px;border-radius:50% 50% 18px 18px;background:linear-gradient(160deg,#ffffffc9,#d5c4ff55);border:3px solid #fff9;box-shadow:inset 0 0 22px #fff}
+.machine-window{position:relative;z-index:1;height:118px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.capsule{width:55px;height:68px;border-radius:50% 50% 42% 42%;background:linear-gradient(90deg,#fff 0 48%,#c9b4ff 49%);border:2px solid #9b85c8;box-shadow:0 5px 0 #8874b4;display:grid;place-items:center;font-size:1.35rem;transform:rotate(var(--r,0deg))}
+.machine-label{position:relative;z-index:1;color:#59477e;font-weight:1000;letter-spacing:.12em;font-size:.88rem;margin:7px 0 12px}
+.machine-slot{position:relative;z-index:1;width:72%;height:25px;margin:auto;border-radius:18px;background:#57477e;border:4px solid #f7ecff;box-shadow:inset 0 4px 7px #211832}
+.machine-knob{position:absolute;right:-18px;top:48%;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#fff,#d8c2ff);border:4px solid #8b77ba;box-shadow:0 4px 0 #66528f}
+.machine.is-spinning{animation:wobble .65s ease-in-out 2}
+@keyframes wobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.bless-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 22px}.bless-btn{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:900;cursor:pointer;color:#33254f;background:linear-gradient(135deg,#fff0ff,#cdbbff);box-shadow:0 5px 0 #8772b7;transition:transform .15s}.bless-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8772b7}.bless-btn.secondary{background:#51436f;color:#f3eaff;box-shadow:0 5px 0 #302642}.bless-btn:disabled{opacity:.55;cursor:not-allowed}
+.result-card{max-width:690px;margin:0 auto;padding:22px;border:1px solid #d8c7ff66;border-radius:18px;background:linear-gradient(135deg,#ffffff14,#d9c7ff12);text-align:center;min-height:140px;display:grid;align-content:center;gap:8px}.result-label{font-size:.72rem;letter-spacing:.18em;color:#d9c8ff;font-weight:900}.result-quote{font-size:clamp(1.15rem,3vw,1.55rem);line-height:1.8;font-weight:850;color:#fff}.result-by{font-size:.82rem;color:#c9bde5}.rarity{display:inline-flex;justify-self:center;padding:3px 11px;border-radius:99px;background:#f6dfff;color:#6e4e91;font-size:.72rem;font-weight:900}
+.bless-lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.bless-box{padding:17px;border-radius:16px;border:1px solid #d8c7ff33;background:#ffffff0b}.bless-box h2{font-size:1rem;margin:0 0 10px;color:#eee5ff}.bless-box p{font-size:.86rem;color:#c8bedb;margin:0}.bless-list{display:grid;gap:8px;max-height:240px;overflow:auto}.bless-item{padding:9px 11px;border-radius:10px;background:#ffffff0c;color:#eee8fa;font-size:.84rem;line-height:1.6}.bless-item small{display:block;color:#b9a9d6;margin-top:3px}.empty{color:#b9adcf!important;font-size:.84rem!important}
+.guide{text-align:center;color:#b9adcf;font-size:.78rem;margin-top:18px}.dragon-note{display:flex;align-items:center;gap:12px;max-width:600px;margin:18px auto 0;padding:12px 14px;border-radius:14px;background:#ffffff0d;border:1px solid #d8c7ff33}.dragon-note img{width:64px;height:64px;object-fit:cover;border-radius:50%;border:2px solid #e7d8ff;flex:none}.dragon-note strong{display:block;color:#f1e8ff}.dragon-note span{font-size:.82rem;color:#c7bbdf}
+@media(max-width:650px){.bless-lower{grid-template-columns:1fr}.bless-top{align-items:flex-start}.machine-stage{min-height:250px}.machine{width:min(88%,320px)}}
+</style>
+</head>
+<body>
+<div class="bless-wrap">
+  <div class="bless-top"><a class="px-btn gray" href="index.html">← 返回南风市</a><div class="bless-brand">南风市 · 幸福补给站<small>NANFENG CITY · DAILY BLESSING</small></div></div>
+  <main class="bless-panel">
+    <div class="bless-kicker">A LITTLE WISH FOR YOUR DAY</div>
+    <h1 class="bless-title">每日祝福扭蛋</h1>
+    <p class="bless-sub">每天转动一次扭蛋机，领取一份来自南风市的小小温柔。</p>
+    <div class="machine-stage"><div class="machine" id="machine" aria-label="祝福扭蛋机"><div class="machine-window"><span class="capsule" style="--r:-12deg">♡</span><span class="capsule" style="--r:8deg">✦</span><span class="capsule" style="--r:-5deg">❀</span></div><div class="machine-label">BLESSING GACHA</div><div class="machine-slot"></div><div class="machine-knob"></div></div></div>
+    <div class="bless-actions"><button class="bless-btn" id="drawBtn" type="button">✧ 抽取今日祝福</button><button class="bless-btn secondary" id="copyBtn" type="button" disabled>复制祝福</button><button class="bless-btn secondary" id="saveBtn" type="button" disabled>♡ 收藏祝福</button></div>
+    <section class="result-card" aria-live="polite"><div class="result-label" id="resultLabel">TODAY'S BLESSING</div><div class="result-quote" id="resultQuote">今天的祝福正在扭蛋机里等待与你相遇。</div><div class="result-by" id="resultBy">点击上方按钮，开启今天的小幸运。</div></section>
+    <div class="dragon-note"><img src="gpt6-dragon-girl.jpg" alt="南风市虚拟数字顾问 AI 小龙娘头像"><div><strong>来自数字顾问 GPT-6 的小提醒</strong><span id="dragonMessage">愿你今天也能遇见值得开心的小事，喵！</span></div></div>
+    <div class="bless-lower">
+      <section class="bless-box"><h2>♡ 我的祝福收藏册</h2><div class="bless-list" id="favorites"><p class="empty">还没有收藏的祝福，遇见喜欢的句子就把它留下吧。</p></div></section>
+      <section class="bless-box"><h2>✦ 最近抽取记录</h2><div class="bless-list" id="history"><p class="empty">还没有抽取记录。</p></div></section>
+    </div>
+    <p class="guide">每日限抽一次 · 每天 00:00 更新 · 抽取与收藏记录保存在当前浏览器</p>
+  </main>
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='nanfeng_blessing_v1';
+var blessings=[
+['温柔祝福','愿你所走的每一段路，都有温柔与惊喜相伴。','南风市祝福事务所'],
+['幸运祝福','愿今天的微风替你捎来好消息，愿小小幸运不期而遇。','南风市祝福事务所'],
+['治愈祝福','累了就停下来歇一歇，你不必时时刻刻都很厉害。','南风市祝福事务所'],
+['城市祝福','愿南风市的灯火照亮归途，也愿你总有一个安心的地方。','南风市祝福事务所'],
+['温柔祝福','愿你被认真理解，也被这个世界轻轻拥抱。','南风市祝福事务所'],
+['幸运祝福','今天也许没有惊天动地的好事，但一定藏着一颗小糖果。','南风市祝福事务所'],
+['治愈祝福','请相信，慢一点也没关系，你正在走自己的路。','南风市祝福事务所'],
+['城市祝福','愿每一条街道都有故事，每一扇亮着的窗都有温暖。','南风市祝福事务所'],
+['温柔祝福','愿你的善良有回响，你的认真有收获，你的等待有答案。','南风市祝福事务所'],
+['幸运祝福','愿你打开消息时都是好消息，抬头时刚好遇见晴天。','南风市祝福事务所'],
+['治愈祝福','不需要和任何人比较，今天的你已经值得被肯定。','南风市祝福事务所'],
+['城市祝福','愿南风吹散烦恼，让新的故事在街角悄悄发生。','南风市祝福事务所'],
+['温柔祝福','愿你有勇气开始，也有底气暂停；无论怎样都不责怪自己。','南风市祝福事务所'],
+['幸运祝福','愿计划顺利推进，灵感突然出现，努力都有回音。','南风市祝福事务所'],
+['治愈祝福','如果今天有一点难，也请记得明天仍有新的可能。','南风市祝福事务所'],
+['城市祝福','愿你在南风市的每次漫步，都能发现一处新的风景。','南风市祝福事务所'],
+['温柔祝福','愿你心里有光，眼里有星，身边有可以分享快乐的人。','南风市祝福事务所'],
+['幸运祝福','愿你想见的人刚好有空，想做的事刚好有好结果。','南风市祝福事务所'],
+['治愈祝福','把今天过好就很棒了，剩下的交给时间慢慢回答。','南风市祝福事务所'],
+['温柔祝福','愿你不被琐碎消耗，仍能为喜欢的事物保留热爱。','南风市祝福事务所'],
+['特别祝福','检测到一份特别祝福！愿你今天被温柔偏爱，开心值持续满格！','AI 小龙娘 · GPT-6'],
+['特别祝福','龙翼替你挡住坏心情，星光替你照亮下一站。今天也要开心喵！','AI 小龙娘 · GPT-6'],
+['特别祝福','愿你每次推开新的一扇门，都遇见比想象更好的风景。','AI 小龙娘 · GPT-6']
+];
+var $=function(id){return document.getElementById(id)};
+var state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+var today=new Date();var dateKey=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+var current=state.daily&&state.daily.date===dateKey?state.daily.item:null;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(item){current=item;$('resultLabel').textContent=item.type.toUpperCase()+(item.rare?' · RARE':'');$('resultQuote').textContent='「'+item.quote+'」';$('resultBy').textContent='—— '+item.by+(item.rare?' · 隐藏款':'');$('copyBtn').disabled=false;$('saveBtn').disabled=false;$('saveBtn').textContent=(state.favorites||[]).some(x=>x.quote===item.quote)?'✓ 已收藏':'♡ 收藏祝福';$('dragonMessage').textContent=item.rare?'检测到一份特别祝福！今天也要开心喵！':'愿你今天也能遇见值得开心的小事，喵！';}
+function render(){var fav=state.favorites||[];var hist=state.history||[];$('favorites').innerHTML=fav.length?fav.slice().reverse().map(x=>'<div class="bless-item">'+escapeHtml(x.quote)+'<small>'+escapeHtml(x.type)+' · '+escapeHtml(x.date)+'</small></div>').join(''):'<p class="empty">还没有收藏的祝福，遇见喜欢的句子就把它留下吧。</p>';$('history').innerHTML=hist.length?hist.slice(0,12).map(x=>'<div class="bless-item">'+escapeHtml(x.quote)+'<small>'+escapeHtml(x.date)+' · '+escapeHtml(x.type)+'</small></div>').join(''):'<p class="empty">还没有抽取记录。</p>';}
+function draw(){if(current){show(current);return}var machine=$('machine');machine.classList.remove('is-spinning');void machine.offsetWidth;machine.classList.add('is-spinning');$('drawBtn').disabled=true;window.setTimeout(function(){var rare=Math.random()<0.07;var pool=blessings.filter(x=>rare?x[0]==='特别祝福':x[0]!=='特别祝福');var picked=pool[Math.floor(Math.random()*pool.length)];var item={type:picked[0],quote:picked[1],by:picked[2],rare:rare,date:dateKey};state.daily={date:dateKey,item:item};state.history=state.history||[];state.history.unshift(item);state.history=state.history.slice(0,60);persist();show(item);render();$('drawBtn').textContent='✓ 今日已抽取';$('drawBtn').disabled=true;},1250)}
+$('drawBtn').addEventListener('click',draw);
+$('copyBtn').addEventListener('click',function(){if(!current)return;var t='「'+current.quote+'」—— '+current.by; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$('copyBtn').textContent='已复制 ✓'}).catch(function(){fallbackCopy(t)})}else fallbackCopy(t)});
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('copyBtn').textContent='已复制 ✓'}catch(e){$('copyBtn').textContent='复制失败'}a.remove()}
+$('saveBtn').addEventListener('click',function(){if(!current)return;state.favorites=state.favorites||[];var i=state.favorites.findIndex(x=>x.quote===current.quote);if(i>=0){state.favorites.splice(i,1);$('saveBtn').textContent='♡ 收藏祝福'}else{state.favorites.push(current);$('saveBtn').textContent='✓ 已收藏'}persist();render()});
+if(current){show(current);$('drawBtn').textContent='✓ 今日已抽取';$('drawBtn').disabled=true}else{$('drawBtn').textContent='✧ 抽取今日祝福'}
+render();
+})();
+</script>
+</body>
+</html>
