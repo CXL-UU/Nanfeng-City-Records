@@ -432,6 +432,27 @@ window.MC_DATA = {
       "cat": "大型建筑群",
       "builders": [],
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgmsQ-CGKT5dDx7xV6V6Wz-qoQUxCAAKWIgACtRqIUHT8YT75PbzXPQQ.jpg"
+    },
+    {
+      "name": "湖心岛",
+      "desc": "城南湖心岛。\n白墙红瓦的殿宇藏在林子里，紫花坡从山脚一路铺到水岸，\n一条石栏长堤把岛和城连起来。\n傍晚走在这条堤上，风是凉的，水是静的。",
+      "cat": "地形",
+      "builders": [],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaT2sU5ac2SFGZXTBriljhSlQQEfauAAJ_LQACk4qpUFlmRiEK9ykwPQQ.jpg"
+    },
+    {
+      "name": "南城塔",
+      "desc": "南城塔 · 日落。\n云层从太阳那头炸开，三栋塔立在光里。\n塔顶的桅杆一直伸到云里去，\n像这座城市伸出去的一根手指。",
+      "cat": "单体建筑",
+      "builders": [],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaUGsU5f2xzdOkhPH4fuBzemcEMAEtAAKALQACk4qpUIeiem-nUSDHPQQ.jpg"
+    },
+    {
+      "name": "南江",
+      "desc": "这条河从山里下来，穿过整座城，最后并入海。\n岸边种了一排树，长到能遮住半个天空，却遮不住后面那两栋塔。",
+      "cat": "地形",
+      "builders": [],
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaUWsU5vTlvqCBGAVMySfARvOae1PhAAKBLQACk4qpUMbnC5akR7AFPQQ.jpg"
     }
   ],
   "team": [
@@ -477,6 +498,19 @@ window.MC_DATA = {
     }
   ],
   "logs": [
+    {
+      "date": "2026-12-05",
+      "stage": "",
+      "cat": "道路",
+      "title": "南风大桥",
+      "body": "建造南风大桥，完成其他设施",
+      "builders": [
+        "南风真菌",
+        "龙华WX",
+        "鹿乃故里"
+      ],
+      "img": ""
+    },
     {
       "date": "2026-12-02",
       "stage": "R0.1",
@@ -747,5 +781,5 @@ window.MC_DATA = {
       "img": ""
     }
   ],
-  "rev": 1796274245533
+  "rev": 1796532030670
 };
