@@ -109,6 +109,17 @@
 </div>
 
 <div id="toast"></div>
+<div id="personLightbox" class="person-lightbox" role="dialog" aria-modal="true" aria-label="建造成员人物档案" aria-hidden="true">
+  <div class="person-lightbox-shell">
+    <div class="person-lightbox-top"><div><span>南风市 · 人物档案馆</span><small>NANFENG CITY / PEOPLE ARCHIVE</small></div><button type="button" class="person-close" aria-label="关闭人物档案">✕</button></div>
+    <div class="person-lightbox-main">
+      <div class="person-art-frame"><span class="person-frame-mark">✦ MEMBER PROFILE ✦</span><img class="person-art" src="" alt=""></div>
+      <div class="person-profile-copy"><span class="person-profile-kicker">THE PEOPLE OF NANFENG</span><h2 class="person-name">建设者姓名</h2><div class="person-role">成员身份</div><p>每一位同行者，都是南风市故事的一部分。</p><div class="person-profile-index">PERSONNEL ARCHIVE <b class="person-index">01 / 01</b></div><div class="person-profile-actions"><button type="button" class="person-prev" aria-label="上一位成员">‹</button><span>PREVIOUS / NEXT</span><button type="button" class="person-next" aria-label="下一位成员">›</button></div></div>
+    </div>
+    <div class="person-lightbox-foot">✧ 感谢每一位建设者，让城市拥有温度。</div>
+  </div>
+</div>
+
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="作品档案预览">
   <div class="lb-shell">
     <div class="lb-topline">
@@ -992,6 +1003,24 @@
   lbEl.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-lbX,dy=t.clientY-lbY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)lbShow(lbIdx+(dx<0?1:-1));},{passive:true});
   document.addEventListener('keydown',function(e){if(!lbOpen())return;if(e.key==='Escape')closeLB();else if(e.key==='ArrowLeft')lbShow(lbIdx-1);else if(e.key==='ArrowRight')lbShow(lbIdx+1);});
 
+  /* ============ 建造成员人物档案展览 ============ */
+  var personModal=$('#personLightbox'),personImg=$('.person-art',personModal),personItems=[],personIdx=0;
+  function personOpen(){return personModal.classList.contains('open');}
+  function personRender(i){
+    if(!personItems.length)return;personIdx=(i+personItems.length)%personItems.length;
+    var card=personItems[personIdx],im=$('.img-wrap img',card),name=$('[data-f="name"]',card),role=$('[data-f="role"]',card);
+    personImg.src=im?(im.currentSrc||im.src):'';personImg.alt=name?name.textContent.trim():'南风市建设者';
+    $('.person-name',personModal).textContent=name?name.textContent.trim():'未命名成员';
+    $('.person-role',personModal).textContent=role?role.textContent.trim():'南风市建设者';
+    $('.person-index',personModal).textContent=String(personIdx+1).padStart(2,'0')+' / '+String(personItems.length).padStart(2,'0');
+    personModal.setAttribute('data-single',personItems.length<2?'1':'0');
+  }
+  function openPerson(card){personItems=$$('#teamGrid [data-type="member"]');personRender(personItems.indexOf(card));personModal.classList.add('open');personModal.setAttribute('aria-hidden','false');document.documentElement.classList.add('person-lock');$('.person-close',personModal).focus();}
+  function closePerson(){personModal.classList.remove('open');personModal.setAttribute('aria-hidden','true');document.documentElement.classList.remove('person-lock');}
+  $('#teamGrid').addEventListener('click',function(e){var card=e.target.closest('[data-type="member"]');if(!card||e.target.closest('.edit-only,[contenteditable="true"]'))return;openPerson(card);});
+  personModal.addEventListener('click',function(e){if(e.target===personModal||e.target.closest('.person-close'))closePerson();else if(e.target.closest('.person-prev'))personRender(personIdx-1);else if(e.target.closest('.person-next'))personRender(personIdx+1);});
+  document.addEventListener('keydown',function(e){if(!personOpen())return;if(e.key==='Escape')closePerson();else if(e.key==='ArrowLeft')personRender(personIdx-1);else if(e.key==='ArrowRight')personRender(personIdx+1);});
+
   /* ============ 建造人员选择（名单取自「人员规划」） ============ */
   var pickModal = $('#pickModal'), pickTarget = null;
   function teamList(){
@@ -1483,6 +1512,43 @@
         ctx.globalAlpha = .85; ctx.fillStyle = '#ffd24a';
         for(i = 0; i < wins.length; i++) if(wins[i].on) ctx.fillRect(wins[i].x, H + wins[i].y, 6, 8);
         ctx.globalAlpha = 1;
+
+        /* 城市天际线星轨：轨道缓慢旋转，流星沿椭圆轨迹环绕 */
+        var orbitY = H - (W < 760 ? 34 : 46);
+        var orbitRX = Math.max(90, W * (W < 760 ? .43 : .39));
+        var orbitRY = W < 760 ? 19 : 27;
+        ctx.save();
+        ctx.translate(W * .5, orbitY);
+        ctx.rotate(-.055);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, orbitRX, orbitRY, 0, Math.PI * 1.08, Math.PI * 2.03);
+        ctx.strokeStyle = 'rgba(151,190,255,.28)';
+        ctx.lineWidth = 1.2;
+        ctx.shadowColor = 'rgba(139,177,255,.45)';
+        ctx.shadowBlur = 8;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, 0, orbitRX * .88, orbitRY * .72, 0, Math.PI * .12, Math.PI * .91);
+        ctx.strokeStyle = 'rgba(194,166,255,.13)';
+        ctx.lineWidth = 1;
+        ctx.shadowBlur = 0;
+        ctx.stroke();
+        var angle = (ts / 9500) % (Math.PI * 2);
+        var sx = Math.cos(angle) * orbitRX, sy2 = Math.sin(angle) * orbitRY;
+        ctx.globalAlpha = .9;
+        ctx.fillStyle = '#dce9ff';
+        ctx.shadowColor = '#9fc4ff';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(sx, sy2, W < 760 ? 2 : 2.7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = .55;
+        ctx.fillStyle = '#c9b5ff';
+        ctx.shadowColor = '#c9b5ff';
+        ctx.beginPath();
+        ctx.arc(-sx * .72, -sy2 * .72, W < 760 ? 1.4 : 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
       var pal = day ? DAYC : NIGHTC;
       motes.forEach(function(m){
@@ -1577,6 +1643,9 @@
 
   /* ============ 启动 ============ */
   setEditing(false);
+  /* 顶层模块之间插入星轨金色隔断 */
+  (function(){var main=$('main');if(!main)return;$$(':scope > section',main).forEach(function(section){if(section.id==='home')return;var divider=document.createElement('div');divider.className='module-divider';divider.setAttribute('aria-hidden','true');section.parentNode.insertBefore(divider,section);});})();
+
   renderAll();
   initTheme();
   renderStats(true);
