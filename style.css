@@ -1452,3 +1452,104 @@ body.nf-cosmic footer{color:#8999b6;letter-spacing:.04em}
  .nf-reveal{transform:translateY(20px)}
 }
 @media(max-width:420px){body.nf-cosmic #home .hero{min-height:590px}.nf-hero-bottomline span:first-child{display:none}.nf-hero-bottomline{justify-content:flex-end}}
+
+/* ===== COSMIC ARCHIVE v2 · 星空背景、半入画行星、双栏建造时间轴 ===== */
+body.nf-cosmic .bg{
+  background-image:radial-gradient(ellipse at 50% 8%,#172b4b 0%,#0b172b 48%,#050b16 100%)!important;
+  background-color:#050b16;
+  overflow:hidden;
+}
+body.nf-cosmic .bg::before{
+  content:"";position:absolute;inset:-18%;pointer-events:none;opacity:.72;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%,rgba(235,242,255,.95) 45%,transparent 75%),
+    radial-gradient(1px 1px at 68% 24%,rgba(191,211,255,.9) 45%,transparent 75%),
+    radial-gradient(2px 2px at 84% 72%,rgba(222,205,255,.9) 45%,transparent 75%),
+    radial-gradient(1px 1px at 38% 83%,rgba(255,231,184,.9) 45%,transparent 75%),
+    radial-gradient(1px 1px at 53% 47%,rgba(255,255,255,.85) 45%,transparent 75%);
+  background-size:290px 250px,370px 310px,430px 360px,510px 420px,230px 280px;
+  animation:nfStarDrift 95s linear infinite,nfStarPulse 5.5s ease-in-out infinite alternate;
+}
+body.nf-cosmic .bg::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(66,121,178,.12),transparent 38%),
+    radial-gradient(ellipse at 83% 62%,rgba(104,83,165,.11),transparent 42%),
+    linear-gradient(180deg,transparent 65%,rgba(4,9,18,.3));
+  mask-image:none;
+}
+@keyframes nfStarDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-110px,75px,0)}}
+@keyframes nfStarPulse{from{opacity:.38}to{opacity:.9}}
+
+/* 行星只露出一部分，表面纹理持续缓慢流动 */
+.nf-planet{
+  width:clamp(330px,39vw,520px);right:clamp(-250px,-17vw,-145px);top:50%;
+  transform:translateY(-50%);opacity:.9;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 25%,rgba(230,239,255,.95) 0%,rgba(145,171,222,.76) 8%,rgba(76,105,166,.88) 29%,rgba(31,49,91,.98) 62%,#080f24 100%);
+  box-shadow:inset -42px -22px 65px rgba(0,0,0,.76),inset 12px 8px 28px rgba(231,239,255,.18),0 0 75px rgba(126,160,232,.24),0 0 170px rgba(126,160,232,.12);
+  animation:nfPlanetFloat 13s ease-in-out infinite;
+}
+.nf-planet::before{
+  inset:-12%;border-radius:50%;opacity:.68;filter:blur(1.2px);
+  background:repeating-linear-gradient(155deg,transparent 0 18px,rgba(199,216,255,.12) 19px 21px,transparent 22px 43px),linear-gradient(90deg,transparent,rgba(198,216,255,.16),transparent);
+  background-size:100% 100%,220% 100%;animation:nfPlanetSurface 34s linear infinite;
+}
+.nf-planet::after{inset:-10%;border-color:rgba(191,211,255,.25);transform:rotate(-18deg) scaleY(.3);box-shadow:0 0 25px rgba(156,186,255,.2)}
+@keyframes nfPlanetSurface{from{background-position:0 0,0 0}to{background-position:0 0,220% 0}}
+@keyframes nfPlanetFloat{0%,100%{translate:0 -50%}50%{translate:0 calc(-50% - 13px)}}
+.nf-orbit{right:clamp(-230px,-13vw,-110px);width:clamp(430px,58vw,720px);height:clamp(155px,22vw,275px);top:50%;opacity:.8}
+.nf-orbit-b{right:clamp(-270px,-16vw,-140px);width:clamp(500px,68vw,840px);height:clamp(180px,27vw,330px)}
+.nf-orbit-c{right:clamp(-180px,-10vw,-75px);width:clamp(370px,48vw,610px);height:clamp(130px,18vw,225px)}
+
+/* 左侧日期 / 中间星轨节点 / 右侧详情 */
+body.nf-cosmic #tl{padding:.8rem 0 0}
+body.nf-cosmic #tl::before{left:146px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,transparent,rgba(166,194,255,.2) 4%,rgba(193,211,255,.72) 18%,rgba(174,151,230,.42) 82%,transparent);box-shadow:0 0 12px rgba(151,184,255,.24)}
+body.nf-cosmic #tl .tl-item{
+  display:grid;grid-template-columns:126px minmax(0,1fr);column-gap:42px;
+  padding:0 0 1.35rem;align-items:start;position:relative;
+}
+body.nf-cosmic #tl .tl-node{left:136px;top:23px;width:20px;height:20px;border-radius:50%;filter:drop-shadow(0 0 8px rgba(160,190,255,.55))}
+body.nf-cosmic #tl .tl-node::before{clip-path:none;border-radius:50%;border:2px solid rgba(220,232,255,.9);background:radial-gradient(circle,#fff 0 15%,#b9ceff 24%,#788fc5 65%,#39496f 100%);box-shadow:0 0 0 5px rgba(143,174,239,.08),0 0 18px rgba(153,186,255,.65)}
+body.nf-cosmic #tl .tl-node::after{clip-path:none;border-radius:50%;background:rgba(169,197,255,.32)}
+body.nf-cosmic #tl .tl-item::before{left:145px;top:43px;bottom:-10px;width:2px;background:linear-gradient(rgba(170,198,255,.45),rgba(180,160,238,.1));}
+body.nf-cosmic #tl .tl-item.last::before{display:none}
+body.nf-cosmic #tl .tl-date-rail{position:relative;display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding:.55rem 0 0;min-height:52px}
+body.nf-cosmic #tl .tl-date-rail time{font:600 .78rem/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#dbe5ff;letter-spacing:.04em;white-space:nowrap}
+body.nf-cosmic #tl .tl-clock{margin-top:.25rem;color:#e8d2a2;font: .55rem var(--pixel-font);letter-spacing:.08em;text-shadow:0 0 12px rgba(232,210,162,.24)}
+body.nf-cosmic #tl .tl-date-rail i{position:absolute;right:-29px;top:15px;width:14px;height:14px;border:1px solid rgba(205,220,255,.55);border-radius:50%;background:radial-gradient(circle,#f5e6c2 0 2px,rgba(142,169,222,.3) 3px,transparent 4px);box-shadow:0 0 13px rgba(174,199,255,.38)}
+body.nf-cosmic #tl .tl-card{max-width:none;width:100%;min-width:0;padding:1.05rem 1.15rem;border:1px solid rgba(174,198,245,.2);border-radius:12px;background:linear-gradient(145deg,rgba(23,39,67,.84),rgba(9,18,34,.86));box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055)}
+body.nf-cosmic #tl .tl-item.first .tl-card{border-color:rgba(194,211,255,.48);box-shadow:0 14px 36px rgba(0,0,0,.22),0 0 24px rgba(140,172,235,.1)}
+body.nf-cosmic #tl .tl-meta time{display:none}
+body.nf-cosmic #tl .tl-meta .stage{border:1px solid rgba(194,211,255,.2);border-radius:5px;background:rgba(165,190,242,.07)}
+body.nf-cosmic #tl .cat-chip{border:1px solid rgba(220,230,255,.2);border-radius:4px;box-shadow:none}
+body.nf-cosmic #tl .tl-card h3{color:#f0f3ff;font-size:1.08rem;margin:.45rem 0}
+body.nf-cosmic #tl .tl-card .desc{color:#b9c7df;line-height:1.85}
+body.nf-cosmic #tl .project-card{border-color:rgba(120,211,176,.34);background:linear-gradient(145deg,rgba(25,61,62,.72),rgba(9,22,39,.9))}
+body.nf-cosmic #toolbar [data-act="bg"]{display:none!important}
+.log-datetime-fields{display:grid;grid-template-columns:1.2fr .8fr;gap:.7rem}
+@media(max-width:760px){
+  .nf-planet{width:clamp(250px,72vw,360px);right:-145px;top:78%;opacity:.72}
+  .nf-orbit{width:430px;height:155px;right:-185px;top:78%}
+  .nf-orbit-b{width:510px;height:185px;right:-220px}.nf-orbit-c{width:370px;height:130px;right:-155px}
+  body.nf-cosmic #tl::before{left:91px}
+  body.nf-cosmic #tl .tl-item{grid-template-columns:76px minmax(0,1fr);column-gap:30px;padding-bottom:1rem}
+  body.nf-cosmic #tl .tl-node{left:82px;top:20px;width:18px;height:18px}
+  body.nf-cosmic #tl .tl-item::before{left:90px;top:38px}
+  body.nf-cosmic #tl .tl-date-rail{padding-top:.42rem}
+  body.nf-cosmic #tl .tl-date-rail time{font-size:.62rem;white-space:normal;overflow-wrap:anywhere}
+  body.nf-cosmic #tl .tl-clock{font-size:.46rem;letter-spacing:0}
+  body.nf-cosmic #tl .tl-date-rail i{right:-23px;width:11px;height:11px;top:13px}
+  body.nf-cosmic #tl .tl-card{padding:.85rem .8rem}
+  body.nf-cosmic #tl .tl-card h3{font-size:.96rem}
+  body.nf-cosmic #tl .tl-card .desc{font-size:.82rem;line-height:1.75}
+  .log-datetime-fields{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px){
+  body.nf-cosmic #tl::before{left:79px}
+  body.nf-cosmic #tl .tl-item{grid-template-columns:66px minmax(0,1fr);column-gap:27px}
+  body.nf-cosmic #tl .tl-node{left:70px}
+  body.nf-cosmic #tl .tl-item::before{left:78px}
+  body.nf-cosmic #tl .tl-date-rail i{right:-21px}
+}
+@media(prefers-reduced-motion:reduce){body.nf-cosmic .bg::before,.nf-planet,.nf-planet::before{animation:none!important}}

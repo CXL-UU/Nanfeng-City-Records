@@ -55,7 +55,7 @@
     <label>记录类型
       <select id="lfKind"><option value="log">普通建造日志</option><option value="project">在建工程档案</option></select>
     </label>
-    <label>日期<input type="date" id="lfDate"></label>
+    <div class="log-datetime-fields"><label>日期<input type="date" id="lfDate"></label><label>时间（选填）<input type="time" id="lfTime"></label></div>
     <label>版本号 / 阶段标签<input type="text" id="lfStage" maxlength="30" placeholder="如 v0.3 主体结构"></label>
     <label>分类
       <select id="lfCat"><option>建筑</option><option>轨道交通</option><option>道路</option><option>地形</option><option>优化</option></select>
@@ -576,10 +576,10 @@
     o = o || {};
     var project = o.kind === 'project';
     var progress = Math.max(0, Math.min(100, Number(o.progress) || 0));
-    return '<article class="tl-item' + (project ? ' project-log' : '') + '" data-kind="' + (project ? 'project' : 'log') + '" data-location="' + esc(o.location || '') + '" data-progress="' + progress + '" data-status="' + esc(o.status || '建设中') + '" data-phase="' + esc(o.phase || '') + '" data-target="' + esc(o.target || '') + '" data-cat="' + esc(o.cat || '建筑') + '" data-date="' + esc(o.date || '') + '"><span class="tl-node"></span>' +
+    return '<article class="tl-item' + (project ? ' project-log' : '') + '" data-kind="' + (project ? 'project' : 'log') + '" data-location="' + esc(o.location || '') + '" data-progress="' + progress + '" data-status="' + esc(o.status || '建设中') + '" data-phase="' + esc(o.phase || '') + '" data-target="' + esc(o.target || '') + '" data-cat="' + esc(o.cat || '建筑') + '" data-date="' + esc(o.date || '') + '" data-time="' + esc(o.time || '') + '"><span class="tl-node"></span>' +
+      '<div class="tl-date-rail"><time data-edit contenteditable="false">' + esc(o.date || '') + '</time><span class="tl-clock">' + (o.time ? esc(o.time) : '全天记录') + '</span><i aria-hidden="true"></i></div>' +
       '<div class="tl-card item glass' + (o.img ? ' has-img' : '') + (project ? ' project-card' : '') + '">' +
         '<div class="tl-meta">' + (project ? '<span class="project-kicker">在建工程档案</span>' : '') +
-          '<time data-edit contenteditable="false">' + esc(o.date || '') + '</time>' +
           (o.stage ? '<span class="stage" data-edit contenteditable="false">' + esc(o.stage) + '</span>' : '') +
           '<button class="cat-chip" data-act="log-cat" data-c="' + esc(o.cat || '建筑') + '" type="button" title="编辑模式下点击切换分类">' + esc(o.cat || '建筑') + '</button>' +
           (project ? '<span class="project-status" data-project-field="status" data-edit contenteditable="false">' + esc(o.status || '建设中') + '</span>' : '') +
@@ -828,6 +828,7 @@
       var img = $('.img-wrap img', it);
       return {
         date: time ? textOf(time) : '',
+        time: it.getAttribute('data-time') || '',
         stage: stage ? textOf(stage) : '',
         cat: cat ? textOf(cat) : '建筑',
         title: title ? textOf(title) : '',
@@ -1301,7 +1302,7 @@
     var arr = $$('.tl-item', tl);
     arr.forEach(function(it){ it.setAttribute('data-date', getLogDate(it)); });
     arr.map(function(it, i){ return [it, i]; }).sort(function(a, b){
-      var x = a[0].getAttribute('data-date'), y = b[0].getAttribute('data-date');
+      var x = a[0].getAttribute('data-date') + ' ' + (a[0].getAttribute('data-time') || ''), y = b[0].getAttribute('data-date') + ' ' + (b[0].getAttribute('data-time') || '');
       return x < y ? 1 : x > y ? -1 : a[1] - b[1];
     }).forEach(function(p){ tl.appendChild(p[0]); });
   }
@@ -1357,7 +1358,7 @@
     return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function openLogForm(){
-    $('#lfKind').value = 'log'; $('#lfDate').value = todayStr(); $('#lfStage').value = ''; $('#lfCat').value = CATS[0];
+    $('#lfKind').value = 'log'; $('#lfDate').value = todayStr(); $('#lfTime').value = ''; $('#lfStage').value = ''; $('#lfCat').value = CATS[0];
     $('#lfTitle').value = ''; $('#lfBody').value = ''; $('#lfImg').value = ''; $('#lfMsg').textContent = '';
     $('#lfLocation').value = ''; $('#lfProgress').value = 0; $('#lfStatus').value = '建设中'; $('#lfPhase').value = ''; $('#lfTarget').value = '';
     $('#lfProjectFields').hidden = true; fillPickList($('#lfBuilders'), []);
@@ -1379,7 +1380,7 @@
     var title = $('#lfTitle').value.trim();
     if(!title){ $('#lfMsg').textContent = '请填写标题'; $('#lfTitle').focus(); return; }
     var o = {
-      date: $('#lfDate').value || todayStr(), stage: $('#lfStage').value.trim(), cat: $('#lfCat').value,
+      date: $('#lfDate').value || todayStr(), time: $('#lfTime').value || '', stage: $('#lfStage').value.trim(), cat: $('#lfCat').value,
       title: title, body: $('#lfBody').value.trim() || '（暂无正文）', builders: readPickList($('#lfBuilders')), img: $('#lfImg').value.trim(),
       kind: $('#lfKind').value, location: $('#lfLocation').value.trim(), progress: Math.max(0, Math.min(100, Number($('#lfProgress').value) || 0)),
       status: $('#lfStatus').value, phase: $('#lfPhase').value.trim(), target: $('#lfTarget').value
@@ -1475,7 +1476,7 @@
       if(!force && nw === W && Math.abs(nh - H) < 120) return;
       W = cv.width = nw; H = cv.height = nh; ctx.imageSmoothingEnabled = false;
       var small = W < 760, day = isDay(), i;
-      var nm = day ? (small ? 16 : 36) : (small ? 12 : 24), ns = day ? 0 : (small ? 16 : 32);
+      var nm = day ? (small ? 22 : 46) : (small ? 28 : 46), ns = day ? 0 : (small ? 42 : 86);
       motes = []; for(i = 0; i < nm; i++) motes.push({x:rnd(0,W), y:rnd(0,H+16), s:Math.random() < .7 ? 2 : 4, vy:rnd(.12,.45), ph:rnd(0,6.28), sp:rnd(.4,1.2), ci:(Math.random()*4)|0, a:rnd(.4,.9), z:rnd(.4,1)});
       stars = []; for(i = 0; i < ns; i++) stars.push({x:rnd(0,W), y:rnd(0,H), s:Math.random() < .8 ? 2 : 4, ph:rnd(0,6.28), z:rnd(.2,1)});
       clouds = []; for(i = 0; i < (day ? 5 : 4); i++) clouds.push({x:rnd(0,W), y:rnd(30,H*.5), u:((Math.random()*3)|0)*4 + 8, v:rnd(.08,.22)});
