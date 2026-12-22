@@ -286,12 +286,130 @@ window.MC_DATA = {
   ],
   "gallery": [
     {
+      "name": "东城十字路口",
+      "desc": "车流如织，光影交错，在方寸间推演城市的脉搏。",
+      "cat": "大型建筑群",
+      "builders": [
+        "南风真菌",
+        "艾䓭",
+        "风又"
+      ],
+      "date": "2026-12-22",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIbfGsqbI2xzyH4Be4dTaHR6yT7VU51AAKwIAACUddRUWy-iOZYikdZPQQ.jpg"
+    },
+    {
+      "name": "喵宁大学",
+      "desc": "推开这扇大门，通往无限想象的次元。",
+      "cat": "多体建筑",
+      "builders": [],
+      "date": "2026-12-22",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIbfWsqbN6FOood8gzIqOF81z3N7AABQgACsSAAAlHXUVGUOe1jhY_o4T0E.jpg"
+    },
+    {
+      "name": "万象中央公园",
+      "desc": "钢铁森林的呼吸口，绿意与高楼共生。",
+      "cat": "大型建筑群",
+      "builders": [
+        "南风真菌"
+      ],
+      "date": "2026-12-22",
+      "img": "https://user82103.na.imgto.link/public/20261222/88267b1f256b7ac2a55ae297-1000095122.avif"
+    },
+    {
+      "name": "云端站",
+      "desc": "在城市的上空，\n站台叠了两层。\n上层开往远处，下层开回日常，\n中间隔着三十米的风和一整片云。",
+      "cat": "单体建筑",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "龙华WX"
+      ],
+      "date": "2026-12-05",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZT2sPDQtyBIyhVxxw71XK95cBGOuyAAIpJQACCyF4UImXLa8uVRW1PQQ.jpg"
+    },
+    {
+      "name": "南城塔",
+      "desc": "南城塔 · 日落。\n云层从太阳那头炸开，三栋塔立在光里。\n塔顶的桅杆一直伸到云里去，\n像这座城市伸出去的一根手指。",
+      "cat": "单体建筑",
+      "builders": [],
+      "date": "2026-12-04",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaUGsU5f2xzdOkhPH4fuBzemcEMAEtAAKALQACk4qpUIeiem-nUSDHPQQ.jpg"
+    },
+    {
+      "name": "湖心岛",
+      "desc": "城南湖心岛。\n白墙红瓦的殿宇藏在林子里，紫花坡从山脚一路铺到水岸，\n一条石栏长堤把岛和城连起来。\n傍晚走在这条堤上，风是凉的，水是静的。",
+      "cat": "地形",
+      "builders": [],
+      "date": "2026-12-03",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaT2sU5ac2SFGZXTBriljhSlQQEfauAAJ_LQACk4qpUFlmRiEK9ykwPQQ.jpg"
+    },
+    {
+      "name": "元美镇",
+      "desc": "元美站附近，现在连天桥上都种满了草。",
+      "cat": "大型建筑群",
+      "builders": [],
+      "date": "2026-12-03",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgmsQ-CGKT5dDx7xV6V6Wz-qoQUxCAAKWIgACtRqIUHT8YT75PbzXPQQ.jpg"
+    },
+    {
+      "name": "南风万象足球馆",
+      "desc": "城市第一座体育馆，刚建好那会儿，广场空旷得能听见回声。",
+      "cat": "单体建筑",
+      "builders": [
+        "风尘仆仆",
+        "风又"
+      ],
+      "date": "2026-12-03",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgWsQ9p5j4S3iscorPwfGbBw9-ioeAAKVIgACtRqIUIn31pguTDwVPQQ.jpg"
+    },
+    {
+      "name": "东城街道",
+      "desc": "口空着，红绿灯还在换色。\n夕阳从楼缝里漏下来，\n把斑马线烫成一条发亮的河。",
+      "cat": "建筑群",
+      "builders": [
+        "南风真菌"
+      ],
+      "date": "2026-11-15",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXS2sFfoScaA2vk5YBLjD79UM-AYKMAAIvIAACt3UoUMiGSejMDLojPQQ.jpg"
+    },
+    {
+      "name": "云端站双层轨道",
+      "desc": "高架之上，城市在两侧退后。\n这一站没有终点，只有风穿过轨道的声音。",
+      "cat": "道路",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "龙华WX"
+      ],
+      "date": "2026-11-13",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZTmsPDAIC1D0PEe144CCnJXQH9S47AAInJQACCyF4UM9lTGKB7SNxPQQ.jpg"
+    },
+    {
+      "name": "南江",
+      "desc": "这条河从山里下来，穿过整座城，最后并入海。\n岸边种了一排树，长到能遮住半个天空，却遮不住后面那两栋塔。",
+      "cat": "地形",
+      "builders": [],
+      "date": "2026-11-06",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaUWsU5vTlvqCBGAVMySfARvOae1PhAAKBLQACk4qpUMbnC5akR7AFPQQ.jpg"
+    },
+    {
+      "name": "东城口岸",
+      "desc": "江对岸是东城。\n白天，它把整片天空和楼群\n都倒进水里，\n让你分不清哪边是真的。",
+      "cat": "大型建筑群",
+      "builders": [
+        "南风真菌"
+      ],
+      "date": "2026-11-04",
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXC2sFB7sKp3lkfFseYpXurxFlPVs4AAJRHwACt3UoUPa5DzPRwPcXPQQ.jpg"
+    },
+    {
       "name": "万象轨道交通",
       "desc": "落日、钢架、一列绿皮车。 方块世界里的黄昏，也足够温柔。",
       "cat": "轨道",
       "builders": [
         "HD"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXUmsFgWx3Ws-lTf-j28tZSsv-OVlzAAI4IAACt3UoUIdKSvHbAgEJPQQ.jpg"
     },
     {
@@ -301,6 +419,7 @@ window.MC_DATA = {
       "builders": [
         "风尘仆仆"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXUWsFgVhCHSeVfiHJk-4rHKYegtc_AAI3IAACt3UoUBGOBsLTC9D6PQQ.jpg"
     },
     {
@@ -310,6 +429,7 @@ window.MC_DATA = {
       "builders": [
         "天羽悠悠"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXU2sFgYM8clclaFt9jT__o0ArqDaMAAI6IAACt3UoUOuW_JBn4no1PQQ.jpg"
     },
     {
@@ -320,6 +440,7 @@ window.MC_DATA = {
         "南风真菌",
         "风尘仆仆"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIWwGsCnM1VnJ2wHB8X7LkUumGh1WbKAAISIQAClVsZUAZn0Ndrao3EPQQ.jpg"
     },
     {
@@ -329,6 +450,7 @@ window.MC_DATA = {
       "builders": [
         "天羽悠悠"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIWwWsCnVfgNWEGGT9c89GvG1c8ndcQAAITIQAClVsZUM9YX9ehuqg9PQQ.jpg"
     },
     {
@@ -341,6 +463,7 @@ window.MC_DATA = {
         "龙华WX",
         "风尘仆仆"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIWwmsCpx2Evtu1iopPWRlrNxnc5odtAAIcIQAClVsZUFtIvqR8k70VPQQ.jpg"
     },
     {
@@ -352,6 +475,7 @@ window.MC_DATA = {
         "HD",
         "龙华WX"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIWw2sC06Eq7RTJGhR-U49JPxRccGAPAAJ3IQAClVsZUNsVBTj-hLwUPQQ.jpg"
     },
     {
@@ -364,6 +488,7 @@ window.MC_DATA = {
         "龙华WX",
         "风尘仆仆"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIWxGsC0_4twLukfzSIb5zisKwFIB9QAAJ8IQAClVsZUL2bGyGzsBh_PQQ.jpg"
     },
     {
@@ -374,85 +499,8 @@ window.MC_DATA = {
         "龙华WX",
         "风尘仆仆"
       ],
+      "date": "",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIWxWsC1DgTt4AE6CDJWO68CgdSiL9xAAKCIQAClVsZUN91WrmR0QF5PQQ.jpg"
-    },
-    {
-      "name": "东城口岸",
-      "desc": "江对岸是东城。\n白天，它把整片天空和楼群\n都倒进水里，\n让你分不清哪边是真的。",
-      "cat": "大型建筑群",
-      "builders": [
-        "南风真菌"
-      ],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXC2sFB7sKp3lkfFseYpXurxFlPVs4AAJRHwACt3UoUPa5DzPRwPcXPQQ.jpg"
-    },
-    {
-      "name": "东城街道",
-      "desc": "口空着，红绿灯还在换色。\n夕阳从楼缝里漏下来，\n把斑马线烫成一条发亮的河。",
-      "cat": "建筑群",
-      "builders": [
-        "南风真菌"
-      ],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXS2sFfoScaA2vk5YBLjD79UM-AYKMAAIvIAACt3UoUMiGSejMDLojPQQ.jpg"
-    },
-    {
-      "name": "云端站双层轨道",
-      "desc": "高架之上，城市在两侧退后。\n这一站没有终点，只有风穿过轨道的声音。",
-      "cat": "道路",
-      "builders": [
-        "南风真菌",
-        "HD",
-        "龙华WX"
-      ],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZTmsPDAIC1D0PEe144CCnJXQH9S47AAInJQACCyF4UM9lTGKB7SNxPQQ.jpg"
-    },
-    {
-      "name": "云端站",
-      "desc": "在城市的上空，\n站台叠了两层。\n上层开往远处，下层开回日常，\n中间隔着三十米的风和一整片云。",
-      "cat": "单体建筑",
-      "builders": [
-        "南风真菌",
-        "HD",
-        "龙华WX"
-      ],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZT2sPDQtyBIyhVxxw71XK95cBGOuyAAIpJQACCyF4UImXLa8uVRW1PQQ.jpg"
-    },
-    {
-      "name": "南风万象足球馆",
-      "desc": "城市第一座体育馆，刚建好那会儿，广场空旷得能听见回声。",
-      "cat": "单体建筑",
-      "builders": [
-        "风尘仆仆",
-        "风又"
-      ],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgWsQ9p5j4S3iscorPwfGbBw9-ioeAAKVIgACtRqIUIn31pguTDwVPQQ.jpg"
-    },
-    {
-      "name": "元美镇",
-      "desc": "元美站附近，现在连天桥上都种满了草。",
-      "cat": "大型建筑群",
-      "builders": [],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIZgmsQ-CGKT5dDx7xV6V6Wz-qoQUxCAAKWIgACtRqIUHT8YT75PbzXPQQ.jpg"
-    },
-    {
-      "name": "湖心岛",
-      "desc": "城南湖心岛。\n白墙红瓦的殿宇藏在林子里，紫花坡从山脚一路铺到水岸，\n一条石栏长堤把岛和城连起来。\n傍晚走在这条堤上，风是凉的，水是静的。",
-      "cat": "地形",
-      "builders": [],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaT2sU5ac2SFGZXTBriljhSlQQEfauAAJ_LQACk4qpUFlmRiEK9ykwPQQ.jpg"
-    },
-    {
-      "name": "南城塔",
-      "desc": "南城塔 · 日落。\n云层从太阳那头炸开，三栋塔立在光里。\n塔顶的桅杆一直伸到云里去，\n像这座城市伸出去的一根手指。",
-      "cat": "单体建筑",
-      "builders": [],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaUGsU5f2xzdOkhPH4fuBzemcEMAEtAAKALQACk4qpUIeiem-nUSDHPQQ.jpg"
-    },
-    {
-      "name": "南江",
-      "desc": "这条河从山里下来，穿过整座城，最后并入海。\n岸边种了一排树，长到能遮住半个天空，却遮不住后面那两栋塔。",
-      "cat": "地形",
-      "builders": [],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIaUWsU5vTlvqCBGAVMySfARvOae1PhAAKBLQACk4qpUMbnC5akR7AFPQQ.jpg"
     }
   ],
   "team": [
@@ -477,12 +525,12 @@ window.MC_DATA = {
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXT2sFgNd8WeCA_h0dFeahlR4NC40HAAI0IAACt3UoUJk-BVRfEn2ZPQQ.jpg"
     },
     {
-      "name": "风尘仆仆",
+      "name": "艾䓭",
       "role": "主建筑社",
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXUGsFgRp0D9AJ7zXwR4EtNGQ6O9VIAAI2IAACt3UoUGbtwcBsCGdYPQQ.jpg"
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIbe2sqZ7sE6yS1ETkZOtXQQ2BZvimEAAKmIAACUddRUfVyETirn6DOPQQ.png"
     },
     {
-      "name": "鹿乃故里",
+      "name": "范港玫瑰",
       "role": "道路社",
       "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIXCGsFBpsw02u6QNuIWZM4H4VeFjsvAAJNHwACt3UoUJhRVAa6ps5-PQQ.jpg"
     },
@@ -499,7 +547,75 @@ window.MC_DATA = {
   ],
   "logs": [
     {
+      "date": "2026-12-19",
+      "time": "",
+      "stage": "V0.0",
+      "cat": "建筑",
+      "title": "南风云端机场",
+      "body": "为了让南风市不用单单轨道交通来出力，等万象镇经济下来马上建设机场。",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "天羽悠悠",
+        "龙华WX",
+        "艾䓭",
+        "范港玫瑰",
+        "风又"
+      ],
+      "img": "",
+      "kind": "project",
+      "progress": 20,
+      "status": "规划中",
+      "phase": "完成机场高速建设",
+      "target": "2027-02-06",
+      "location": "云端镇"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "18:00",
+      "stage": "V4.0",
+      "cat": "轨道交通",
+      "title": "轨道交通4号",
+      "body": "为了让机场交通更方便，直接进行4号线快速轨道建设，机场从没出生就开始有服务",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "龙华WX"
+      ],
+      "img": "",
+      "kind": "project",
+      "progress": 80,
+      "status": "建设中",
+      "phase": "轨行区完工，建设车站中",
+      "target": "待定",
+      "location": "万象镇，云端镇，"
+    },
+    {
       "date": "2026-12-05",
+      "time": "14:05",
+      "stage": "V0.2",
+      "cat": "道路",
+      "title": "建设万象CBD区",
+      "body": "推动万象官方 CBD 发展，减少南城部分压力",
+      "builders": [
+        "南风真菌",
+        "HD",
+        "天羽悠悠",
+        "艾䓭",
+        "范港玫瑰",
+        "风又"
+      ],
+      "img": "",
+      "kind": "project",
+      "progress": 20,
+      "status": "建设中",
+      "phase": "基础框架完工",
+      "target": "2027-01-02",
+      "location": "万象镇"
+    },
+    {
+      "date": "2026-12-05",
+      "time": "",
       "stage": "",
       "cat": "道路",
       "title": "南风大桥",
@@ -509,10 +625,35 @@ window.MC_DATA = {
         "龙华WX",
         "鹿乃故里"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
+    },
+    {
+      "date": "2026-12-03",
+      "time": "",
+      "stage": "V0.1",
+      "cat": "建筑",
+      "title": "重做云端站",
+      "body": "重做了云端车站，改为双层式大车站",
+      "builders": [
+        "HD"
+      ],
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-12-02",
+      "time": "",
       "stage": "R0.1",
       "cat": "轨道交通",
       "title": "云端站地铁站改进",
@@ -521,10 +662,17 @@ window.MC_DATA = {
         "南风真菌",
         "龙华WX"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-12-01",
+      "time": "",
       "stage": "",
       "cat": "建筑",
       "title": "南风万象足球馆",
@@ -533,10 +681,17 @@ window.MC_DATA = {
         "风尘仆仆",
         "风又"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-12-01",
+      "time": "",
       "stage": "",
       "cat": "轨道交通",
       "title": "云端站改造",
@@ -546,10 +701,17 @@ window.MC_DATA = {
         "HD",
         "龙华WX"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-12-01",
+      "time": "",
       "stage": "V0.1",
       "cat": "道路",
       "title": "铁路位置修正",
@@ -558,10 +720,17 @@ window.MC_DATA = {
         "HD",
         "龙华WX"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-30",
+      "time": "",
       "stage": "V99",
       "cat": "建筑",
       "title": "周年庆确认！",
@@ -575,10 +744,17 @@ window.MC_DATA = {
         "鹿乃故里",
         "风又"
       ],
-      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIYsmsNLZL6X1QPBSpcZCaVAR96_cQlAAKdHwACDy5pULOcoFJiVJryPQQ.jpg"
+      "img": "https://img.i1.pe/file/BQACAgQAAyEGAASauL5iAAIYsmsNLZL6X1QPBSpcZCaVAR96_cQlAAKdHwACDy5pULOcoFJiVJryPQQ.jpg",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-30",
+      "time": "",
       "stage": "V0.1",
       "cat": "建筑",
       "title": "城市体育馆",
@@ -587,10 +763,17 @@ window.MC_DATA = {
         "风尘仆仆",
         "风又"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-29",
+      "time": "",
       "stage": "",
       "cat": "轨道交通",
       "title": "轨道交通叫停",
@@ -598,10 +781,17 @@ window.MC_DATA = {
       "builders": [
         "HD"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-25",
+      "time": "",
       "stage": "",
       "cat": "优化",
       "title": "轨道交通3号线、2号线",
@@ -610,10 +800,17 @@ window.MC_DATA = {
         "南风真菌",
         "HD"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-25",
+      "time": "",
       "stage": "",
       "cat": "轨道交通",
       "title": "轨道交通4号线",
@@ -621,10 +818,17 @@ window.MC_DATA = {
       "builders": [
         "HD"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-24",
+      "time": "",
       "stage": "V0.1",
       "cat": "建筑",
       "title": "曲州大酒店",
@@ -636,10 +840,17 @@ window.MC_DATA = {
         "鹿乃故里",
         "风又"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-24",
+      "time": "",
       "stage": "V10.0",
       "cat": "优化",
       "title": "水域优化",
@@ -647,10 +858,17 @@ window.MC_DATA = {
       "builders": [
         "风又"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-24",
+      "time": "",
       "stage": "V0.7",
       "cat": "轨道交通",
       "title": "路口站改名为东城街道",
@@ -658,10 +876,17 @@ window.MC_DATA = {
       "builders": [
         "HD"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-24",
+      "time": "",
       "stage": "V0.1",
       "cat": "建筑",
       "title": "东城建立",
@@ -670,10 +895,17 @@ window.MC_DATA = {
         "南风真菌",
         "鹿乃故里"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-22",
+      "time": "",
       "stage": "V9.9",
       "cat": "优化",
       "title": "道路优化",
@@ -682,10 +914,17 @@ window.MC_DATA = {
         "龙华WX",
         "鹿乃故里"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-22",
+      "time": "",
       "stage": "V0.6",
       "cat": "优化",
       "title": "轨道交通",
@@ -693,10 +932,17 @@ window.MC_DATA = {
       "builders": [
         "HD"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-21",
+      "time": "",
       "stage": "V1.2",
       "cat": "地形",
       "title": "喵宁镇划入版图",
@@ -704,10 +950,17 @@ window.MC_DATA = {
       "builders": [
         "南风真菌"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-18",
+      "time": "",
       "stage": "V0.1",
       "cat": "建筑",
       "title": "喵宁学院建成",
@@ -715,10 +968,17 @@ window.MC_DATA = {
       "builders": [
         "天羽悠悠"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-12",
+      "time": "",
       "stage": "V1.1",
       "cat": "地形",
       "title": "云端镇跨入版图",
@@ -726,10 +986,17 @@ window.MC_DATA = {
       "builders": [
         "南风真菌"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-06",
+      "time": "",
       "stage": "V0.2内饰建筑",
       "cat": "建筑",
       "title": "市政府内饰",
@@ -741,10 +1008,17 @@ window.MC_DATA = {
         "龙华WX",
         "风尘仆仆"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-05",
+      "time": "",
       "stage": "V0.1红石系统",
       "cat": "轨道交通",
       "title": "红石联动",
@@ -752,10 +1026,17 @@ window.MC_DATA = {
       "builders": [
         "HD"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-11-03",
+      "time": "",
       "stage": "V0.2地形优化",
       "cat": "地形",
       "title": "水域优化",
@@ -763,10 +1044,17 @@ window.MC_DATA = {
       "builders": [
         "南风真菌"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     },
     {
       "date": "2026-10-31",
+      "time": "",
       "stage": "V0.1",
       "cat": "建筑",
       "title": "万象市政府成立",
@@ -778,8 +1066,14 @@ window.MC_DATA = {
         "龙华WX",
         "风尘仆仆"
       ],
-      "img": ""
+      "img": "",
+      "kind": "log",
+      "progress": 0,
+      "status": "建设中",
+      "phase": "",
+      "target": "",
+      "location": ""
     }
   ],
-  "rev": 1796532030670
+  "rev": 1797943138385
 };
