@@ -57,14 +57,24 @@
 <!-- 添加建造日志表单 -->
 <div id="logModal" class="modal">
   <form class="lock-card form-card glass" id="logFormEl" autocomplete="off">
-    <h2>＋ 添加建造日志</h2>
+    <h2>＋ 添加建设记录</h2>
+    <label>记录类型
+      <select id="lfKind"><option value="log">普通建造日志</option><option value="project">在建工程档案</option></select>
+    </label>
     <label>日期<input type="date" id="lfDate"></label>
     <label>版本号 / 阶段标签<input type="text" id="lfStage" maxlength="30" placeholder="如 v0.3 主体结构"></label>
     <label>分类
       <select id="lfCat"><option>建筑</option><option>轨道交通</option><option>道路</option><option>地形</option><option>优化</option></select>
     </label>
-    <label>标题<input type="text" id="lfTitle" maxlength="60" placeholder="这次的主题"></label>
-    <label>正文（这次干了什么）<textarea id="lfBody" rows="4" placeholder="写下这次的进展、遇到的问题、用到的方块…"></textarea></label>
+    <label>标题<input type="text" id="lfTitle" maxlength="60" placeholder="这次的主题 / 工程名称"></label>
+    <div id="lfProjectFields" class="project-fields" hidden>
+      <label>建设地点<input type="text" id="lfLocation" placeholder="如：云端镇·机场片区"></label>
+      <label>工程进度（0–100%）<input type="number" id="lfProgress" min="0" max="100" value="0"></label>
+      <label>工程状态<select id="lfStatus"><option>规划中</option><option selected>建设中</option><option>暂停施工</option><option>已竣工</option></select></label>
+      <label>当前阶段<input type="text" id="lfPhase" maxlength="40" placeholder="如：航站楼主体施工"></label>
+      <label>预计完工日期<input type="date" id="lfTarget"></label>
+    </div>
+    <label>正文（这次干了什么 / 项目简介）<textarea id="lfBody" rows="4" placeholder="写下这次的进展、遇到的问题、用到的方块…"></textarea></label>
     <div class="form-label">建造人员（可多选，也可不选）<div class="pick-list" id="lfBuilders"></div></div>
     <label>图片链接（可留空，留空则不显示图片）<input type="text" id="lfImg" placeholder="https://..."></label>
     <div id="lfMsg"></div>
@@ -533,14 +543,22 @@
   }
   function tplLog(o){
     o = o || {};
-    return '<article class="tl-item" data-cat="' + esc(o.cat || '建筑') + '" data-date="' + esc(o.date || '') + '"><span class="tl-node"></span>' +
-      '<div class="tl-card item glass' + (o.img ? ' has-img' : '') + '">' +
-        '<div class="tl-meta">' +
+    var project = o.kind === 'project';
+    var progress = Math.max(0, Math.min(100, Number(o.progress) || 0));
+    return '<article class="tl-item' + (project ? ' project-log' : '') + '" data-kind="' + (project ? 'project' : 'log') + '" data-location="' + esc(o.location || '') + '" data-progress="' + progress + '" data-status="' + esc(o.status || '建设中') + '" data-phase="' + esc(o.phase || '') + '" data-target="' + esc(o.target || '') + '" data-cat="' + esc(o.cat || '建筑') + '" data-date="' + esc(o.date || '') + '"><span class="tl-node"></span>' +
+      '<div class="tl-card item glass' + (o.img ? ' has-img' : '') + (project ? ' project-card' : '') + '">' +
+        '<div class="tl-meta">' + (project ? '<span class="project-kicker">在建工程档案</span>' : '') +
           '<time data-edit contenteditable="false">' + esc(o.date || '') + '</time>' +
           (o.stage ? '<span class="stage" data-edit contenteditable="false">' + esc(o.stage) + '</span>' : '') +
           '<button class="cat-chip" data-act="log-cat" data-c="' + esc(o.cat || '建筑') + '" type="button" title="编辑模式下点击切换分类">' + esc(o.cat || '建筑') + '</button>' +
+          (project ? '<span class="project-status" data-project-field="status" data-edit contenteditable="false">' + esc(o.status || '建设中') + '</span>' : '') +
         '</div>' +
         '<h3 data-edit contenteditable="false">' + esc(o.title || '') + '</h3>' +
+        (project ? '<div class="project-progress"><div class="project-progress-head"><span>总体建设进度</span><strong data-project-field="progress" data-edit contenteditable="false">' + progress + '%</strong></div><div class="project-progress-track"><i style="width:' + progress + '%"></i></div></div><div class="project-facts">' +
+          '<div><small>建设地点</small><span data-project-field="location" data-edit contenteditable="false">' + esc(o.location || '待补充') + '</span></div>' +
+          '<div><small>当前阶段</small><span data-project-field="phase" data-edit contenteditable="false">' + esc(o.phase || '待确定') + '</span></div>' +
+          '<div><small>预计完工</small><span data-project-field="target" data-edit contenteditable="false">' + esc(o.target || '待定') + '</span></div>' +
+        '</div>' : '') +
         '<p class="desc" data-edit contenteditable="false">' + esc(o.body || '') + '</p>' +
         buildersHTML(o.builders) +
         (o.img ? logImgHTML(o.img) : '') +
@@ -784,7 +802,13 @@
         title: title ? textOf(title) : '',
         body: body ? textOf(body) : '',
         builders: buildersOf(it),
-        img: img ? (img.getAttribute('src') || '') : ''
+        img: img ? (img.getAttribute('src') || '') : '',
+        kind: it.getAttribute('data-kind') === 'project' ? 'project' : 'log',
+        progress: Number(( $('[data-project-field=\"progress\"]', it) ? textOf($('[data-project-field=\"progress\"]', it)).replace('%','') : it.getAttribute('data-progress')) || 0),
+        status: $('[data-project-field=\"status\"]', it) ? textOf($('[data-project-field=\"status\"]', it)) : (it.getAttribute('data-status') || ''),
+        phase: $('[data-project-field=\"phase\"]', it) ? textOf($('[data-project-field=\"phase\"]', it)) : (it.getAttribute('data-phase') || ''),
+        target: $('[data-project-field=\"target\"]', it) ? textOf($('[data-project-field=\"target\"]', it)) : (it.getAttribute('data-target') || ''),
+        location: $('[data-project-field=\"location\"]', it) ? textOf($('[data-project-field=\"location\"]', it)) : (it.getAttribute('data-location') || '')
       };
     });
 
@@ -1297,11 +1321,18 @@
     return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
   function openLogForm(){
-    $('#lfDate').value = todayStr(); $('#lfStage').value = ''; $('#lfCat').value = CATS[0];
-    $('#lfTitle').value = ''; $('#lfBody').value = ''; $('#lfImg').value = ''; $('#lfMsg').textContent = ''; fillPickList($('#lfBuilders'), []);
+    $('#lfKind').value = 'log'; $('#lfDate').value = todayStr(); $('#lfStage').value = ''; $('#lfCat').value = CATS[0];
+    $('#lfTitle').value = ''; $('#lfBody').value = ''; $('#lfImg').value = ''; $('#lfMsg').textContent = '';
+    $('#lfLocation').value = ''; $('#lfProgress').value = 0; $('#lfStatus').value = '建设中'; $('#lfPhase').value = ''; $('#lfTarget').value = '';
+    $('#lfProjectFields').hidden = true; fillPickList($('#lfBuilders'), []);
     modal.classList.add('open');
     setTimeout(function(){ $('#lfTitle').focus(); }, 60);
   }
+  $('#lfKind').addEventListener('change', function(){
+    var isProject = this.value === 'project';
+    $('#lfProjectFields').hidden = !isProject;
+    $('#logFormEl h2').textContent = isProject ? '＋ 新建在建工程档案' : '＋ 添加建造日志';
+  });
   function closeLogForm(){ modal.classList.remove('open'); }
   $('#lfCancel').addEventListener('click', closeLogForm);
   modal.addEventListener('click', function(e){ if(e.target === modal) closeLogForm(); });
@@ -1313,7 +1344,9 @@
     if(!title){ $('#lfMsg').textContent = '请填写标题'; $('#lfTitle').focus(); return; }
     var o = {
       date: $('#lfDate').value || todayStr(), stage: $('#lfStage').value.trim(), cat: $('#lfCat').value,
-      title: title, body: $('#lfBody').value.trim() || '（暂无正文）', builders: readPickList($('#lfBuilders')), img: $('#lfImg').value.trim()
+      title: title, body: $('#lfBody').value.trim() || '（暂无正文）', builders: readPickList($('#lfBuilders')), img: $('#lfImg').value.trim(),
+      kind: $('#lfKind').value, location: $('#lfLocation').value.trim(), progress: Math.max(0, Math.min(100, Number($('#lfProgress').value) || 0)),
+      status: $('#lfStatus').value, phase: $('#lfPhase').value.trim(), target: $('#lfTarget').value
     };
     var tl = $('#tl');
     if(curFilter !== 'all' && curFilter !== o.cat) curFilter = 'all';
@@ -1323,7 +1356,7 @@
     sortLog(); renderLog(); observeOne(it);
     prep($('.tl-card', it), 0);
     applyEditingState();
-    renderStats(false); closeLogForm(); toast('✓ 日志已添加');
+    renderStats(false); closeLogForm(); toast(o.kind === 'project' ? '✓ 工程档案已添加' : '✓ 日志已添加');
     it.scrollIntoView({behavior:'smooth', block:'center'});
   });
 

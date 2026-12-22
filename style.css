@@ -527,6 +527,25 @@ body.editing .hero p.typing::before,body.editing .hero p.typing::after{display:n
 .cat-chip[data-c="优化"]{background:#2f6fb5}
 body.editing .cat-chip{cursor:pointer}
 .tl-card .desc{white-space:pre-line}
+
+/* 在建工程档案 */
+.project-card{border-color:rgba(93,211,93,.42);background:linear-gradient(135deg,rgba(32,75,65,.18),rgba(20,35,54,.12)),var(--glass)}
+.project-kicker{font-size:.68rem;font-weight:800;letter-spacing:.08em;color:#75dca2;padding:.2rem .48rem;border:1px solid rgba(117,220,162,.45);background:rgba(38,112,79,.16)}
+.project-status{font-size:.72rem;padding:.18rem .5rem;border-radius:2px;background:rgba(93,211,93,.15);color:#72d99b;border:1px solid rgba(93,211,93,.35)}
+.project-progress{margin:.9rem 0 .75rem;padding:.75rem;background:rgba(0,0,0,.12);border:1px solid var(--stroke)}
+.project-progress-head{display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.82rem;margin-bottom:.5rem;color:var(--muted)}
+.project-progress-head strong{font-family:var(--pixel-font);font-size:.85rem;color:var(--gold)}
+.project-progress-track{height:9px;background:rgba(120,140,150,.22);overflow:hidden;border:1px solid var(--stroke)}
+.project-progress-track i{display:block;height:100%;background:linear-gradient(90deg,#48b77c,#a6df83);box-shadow:0 0 12px rgba(93,211,120,.25)}
+.project-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.75rem 0}
+.project-facts>div{padding:.55rem .65rem;background:rgba(0,0,0,.1);border:1px solid var(--stroke);min-width:0}
+.project-facts small{display:block;color:var(--muted);font-size:.68rem;margin-bottom:.25rem}
+.project-facts span{display:block;font-size:.82rem;overflow-wrap:anywhere}
+.project-fields{display:grid;gap:.65rem;padding:.75rem;border:1px dashed var(--stroke);background:rgba(93,211,120,.06)}
+.project-fields[hidden]{display:none!important}
+html[data-theme="day"] .project-card{background:linear-gradient(135deg,rgba(93,180,130,.1),rgba(255,255,255,.7))}
+html[data-theme="day"] .project-status{color:#24794c}
+@media(max-width:600px){.project-facts{grid-template-columns:1fr}.project-facts>div{display:flex;justify-content:space-between;gap:.75rem}.project-facts small{margin:0}}
 .tl-card.has-img .add-img{display:none!important}
 .tl-card:not(.has-img) .rm-img{display:none!important}
 
