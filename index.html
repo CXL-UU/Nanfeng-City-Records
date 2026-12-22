@@ -120,7 +120,7 @@
   </div>
 </div>
 
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="作品档案预览">
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="作品档案预览" aria-hidden="true">
   <div class="lb-shell">
     <div class="lb-topline">
       <div><span class="lb-kicker">NANFENG CITY · DIGITAL ARCHIVE</span><span class="lb-collection">万象收藏集 / 作品档案</span></div>
@@ -387,7 +387,7 @@
     <section id="gallery" class="module glass">
       <div class="sec-title">
         <h2><span class="en" data-bind="sectionTitles.gallery.en"></span><span data-bind="sectionTitles.gallery.title" data-edit contenteditable="false"></span></h2>
-        <button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button>
+        <div class="gallery-tools"><label class="gallery-sort-label" for="gallerySort">排序</label><select id="gallerySort" class="gallery-sort" aria-label="作品排序"><option value="newest">最新发布优先</option><option value="oldest">最早发布优先</option><option value="name">按名称排序</option></select><button class="px-btn small edit-only" data-act="add-gal" type="button">＋ 添加作品</button></div>
       </div>
       <div class="tl-filters" data-g="gal">
         <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
@@ -553,11 +553,13 @@
   }
   function tplGal(g){
     g = g || {};
-    return '<figure class="item glass" data-type="gal" data-cat="' + esc(cardCat('gal', g.cat)) + '">' +
+    var pubDate = g.date || (g._new ? (function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})() : '');
+    return '<figure class="item glass" data-type="gal" data-cat="' + esc(cardCat('gal', g.cat)) + '" data-date="' + esc(pubDate) + '">' +
       imgWrapHTML('', '建筑截图', g.img) +
       '<div class="tag-row">' + catChipHTML('gal', g.cat) + '</div>' +
       '<h3 data-edit contenteditable="false" data-f="name">' + esc(g.name || '建筑名称') + '</h3>' +
       '<p class="desc" data-edit contenteditable="false" data-f="desc">' + esc(g.desc || '') + '</p>' +
+      '<div class="gallery-date-row"><span class="gallery-date-view">' + (pubDate ? '发布于 ' + esc(pubDate) : '发布日期待补充') + '</span><label class="gallery-date-editor edit-only">发布日期<input class="gallery-date-input" type="date" value="' + esc(pubDate) + '" aria-label="作品发布日期"></label></div>' +
       buildersHTML(g.builders) +
       '<button class="px-btn small danger edit-only" data-act="del" type="button">🗑 删除</button>' +
     '</figure>';
@@ -707,9 +709,31 @@
     $$('.tl-card').forEach(function(c, i){ prep(c, (i % 5) * 80); });
   }
 
-  /* 模组 / 作品：分类筛选 */
+  /* 模组 / 作品：分类筛选与作品发布日期排序 */
+  function sortGalleryDOM(){
+    var grid = $('#galGrid'), sort = $('#gallerySort'); if(!grid || !sort) return;
+    var cards = $$('.item[data-type="gal"]', grid), mode = sort.value || 'newest';
+    cards.sort(function(a,b){
+      var da=a.getAttribute('data-date')||'', db=b.getAttribute('data-date')||'';
+      if(mode==='name'){var an=$('[data-f="name"]',a),bn=$('[data-f="name"]',b);return (an?an.textContent:'').localeCompare(bn?bn.textContent:'','zh-CN');}
+      if(!da&&!db)return 0; if(!da)return 1; if(!db)return -1;
+      return mode==='oldest'?da.localeCompare(db):db.localeCompare(da);
+    });
+    cards.forEach(function(card){grid.appendChild(card);});
+  }
+  var gallerySort=$('#gallerySort');
+  if(gallerySort) gallerySort.addEventListener('change',function(){sortGalleryDOM();renderCards('gal');});
+  document.addEventListener('change',function(e){
+    if(e.target&&e.target.classList.contains('gallery-date-input')){
+      var card=e.target.closest('[data-type="gal"]'); if(!card)return;
+      card.setAttribute('data-date',e.target.value||'');
+      var view=$('.gallery-date-view',card); if(view)view.textContent=e.target.value?'发布于 '+e.target.value:'发布日期待补充';
+      sortGalleryDOM();
+    }
+  });
   function renderCards(g, replay){
     var c = CARD[g], grid = $(c.grid); if(!grid) return;
+    if(g==='gal') sortGalleryDOM();
     var items = $$(c.sel, grid), f = cardFilter[g], matched = 0;
     items.forEach(function(it){
       var chip = $('.cat-chip', it), cat = chip ? chip.textContent.trim() : '';
@@ -807,6 +831,7 @@
         desc: textOf($('[data-f="desc"]', el)),
         cat: textOf($('.cat-chip', el)) || CARD.gal.cats[0],
         builders: buildersOf(el),
+        date: el.getAttribute('data-date') || ($('.gallery-date-input', el) && $('.gallery-date-input', el).value) || '',
         img: imgSrcOf(el)
       };
     });
@@ -990,13 +1015,15 @@
     $$('.lb-thumb',lbEl).forEach(function(t,j){t.classList.toggle('active',j===lbIdx);t.setAttribute('aria-current',j===lbIdx?'true':'false');});
     var active=$('.lb-thumb.active',lbEl);if(active)active.scrollIntoView({block:'nearest',inline:'nearest'});
   }
+  var lbReturnFocus=null;
   function openLB(img){
+    if(!img||!img.getAttribute('src'))return;
     var scope=img.closest('#galGrid')?'#galGrid .item:not([hidden]) .img-wrap img':img.closest('#tl')?'#tl .tl-item:not([hidden]) .img-wrap img':null;
-    lbList=scope?$$(scope).filter(function(m){return m.getAttribute('src');}):[img];
+    lbList=scope?$$(scope).filter(function(m){return m.getAttribute('src');}):[img]; lbReturnFocus=img;
     $('.lb-thumbs',lbEl).innerHTML=lbList.map(function(m,i){return '<button class="lb-thumb" type="button" data-lb-index="'+i+'" aria-label="查看作品 '+(i+1)+'"><img src="'+esc(m.currentSrc||m.src)+'" alt="" loading="lazy"></button>';}).join('');
-    lbShow(Math.max(0,lbList.indexOf(img)));lbEl.classList.add('open');document.documentElement.classList.add('lb-lock');$('.lb-close',lbEl).focus();
+    lbShow(Math.max(0,lbList.indexOf(img)));lbEl.classList.add('open');lbEl.setAttribute('aria-hidden','false');document.documentElement.classList.add('lb-lock');$('.lb-close',lbEl).focus();
   }
-  function closeLB(){lbEl.classList.remove('open');document.documentElement.classList.remove('lb-lock');}
+  function closeLB(){lbEl.classList.remove('open');lbEl.setAttribute('aria-hidden','true');document.documentElement.classList.remove('lb-lock');if(lbReturnFocus&&document.contains(lbReturnFocus))lbReturnFocus.focus();lbReturnFocus=null;}
   lbEl.addEventListener('click',function(e){
     var thumb=e.target.closest('[data-lb-index]');if(thumb){lbShow(Number(thumb.getAttribute('data-lb-index')));return;}
     var b=e.target.closest('.lb-nav');if(b&&b.classList.contains('lb-prev'))lbShow(lbIdx-1);else if(b&&b.classList.contains('lb-next'))lbShow(lbIdx+1);else if(b&&b.classList.contains('lb-close'))closeLB();else if(e.target===lbEl)closeLB();
@@ -1111,7 +1138,7 @@
     }else if(act === 'flip'){
       btn.closest('.split').classList.toggle('reverse');
     }else if(act === 'add-mod'){ addItem('#modGrid', tplMod());
-    }else if(act === 'add-gal'){ addItem('#galGrid', tplGal());
+    }else if(act === 'add-gal'){ addItem('#galGrid', tplGal({_new:true}));
     }else if(act === 'add-member'){ addItem('#teamGrid', tplMember());
     }else if(act === 'del'){
       if(confirm('确定删除这一项吗？')){ btn.closest('.item').remove(); renderStats(false); renderCards('mod'); renderCards('gal'); }
@@ -1690,5 +1717,6 @@
 })();
 </script>
 <script src="cosmic-showcase.js" defer></script>
+<script src="startrail.js" defer></script>
 </body>
 </html>
