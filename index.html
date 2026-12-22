@@ -564,9 +564,10 @@
   }
   function tplMember(m){
     m = m || {};
-    return '<article class="item glass" data-type="member">' +
+    var memberName = m.name || 'Steve_ID';
+    return '<article class="item glass" data-type="member" tabindex="0" role="button" aria-label="查看成员档案：' + esc(memberName) + '">' +
       imgWrapHTML('sq', '成员头像', m.img) +
-      '<div class="m-info"><h3 data-edit contenteditable="false" data-f="name">' + esc(m.name || 'Steve_ID') + '</h3>' +
+      '<div class="m-info"><h3 data-edit contenteditable="false" data-f="name">' + esc(memberName) + '</h3>' +
       '<div class="role" data-edit contenteditable="false" data-f="role">' + esc(m.role || '分工：主建筑师') + '</div></div>' +
       '<button class="px-btn small danger edit-only" data-act="del" type="button">🗑 删除</button>' +
     '</article>';
@@ -1004,21 +1005,29 @@
   document.addEventListener('keydown',function(e){if(!lbOpen())return;if(e.key==='Escape')closeLB();else if(e.key==='ArrowLeft')lbShow(lbIdx-1);else if(e.key==='ArrowRight')lbShow(lbIdx+1);});
 
   /* ============ 建造成员人物档案展览 ============ */
-  var personModal=$('#personLightbox'),personImg=$('.person-art',personModal),personItems=[],personIdx=0;
+  var personModal=$('#personLightbox'),personImg=$('.person-art',personModal),personFrame=$('.person-art-frame',personModal),personItems=[],personIdx=0,personReturnFocus=null,personTouchX=0,personTouchY=0;
   function personOpen(){return personModal.classList.contains('open');}
   function personRender(i){
     if(!personItems.length)return;personIdx=(i+personItems.length)%personItems.length;
     var card=personItems[personIdx],im=$('.img-wrap img',card),name=$('[data-f="name"]',card),role=$('[data-f="role"]',card);
-    personImg.src=im?(im.currentSrc||im.src):'';personImg.alt=name?name.textContent.trim():'南风市建设者';
+    var src=im?(im.getAttribute('src')||''):'';
+    personImg.onerror=function(){personImg.hidden=true;personFrame.setAttribute('data-empty','true');};
+    personImg.onload=function(){personImg.hidden=false;personFrame.removeAttribute('data-empty');};
+    personImg.alt=name?name.textContent.trim():'南风市建设者';
+    if(src){personImg.hidden=false;personFrame.removeAttribute('data-empty');personImg.src=src;}
+    else{personImg.removeAttribute('src');personImg.hidden=true;personFrame.setAttribute('data-empty','true');}
     $('.person-name',personModal).textContent=name?name.textContent.trim():'未命名成员';
     $('.person-role',personModal).textContent=role?role.textContent.trim():'南风市建设者';
     $('.person-index',personModal).textContent=String(personIdx+1).padStart(2,'0')+' / '+String(personItems.length).padStart(2,'0');
     personModal.setAttribute('data-single',personItems.length<2?'1':'0');
   }
-  function openPerson(card){personItems=$$('#teamGrid [data-type="member"]');personRender(personItems.indexOf(card));personModal.classList.add('open');personModal.setAttribute('aria-hidden','false');document.documentElement.classList.add('person-lock');$('.person-close',personModal).focus();}
-  function closePerson(){personModal.classList.remove('open');personModal.setAttribute('aria-hidden','true');document.documentElement.classList.remove('person-lock');}
+  function openPerson(card){personItems=$$('#teamGrid [data-type="member"]');var idx=personItems.indexOf(card);if(idx<0||!personItems.length)return;personReturnFocus=card;personRender(idx);personModal.classList.add('open');personModal.setAttribute('aria-hidden','false');document.documentElement.classList.add('person-lock');$('.person-close',personModal).focus();}
+  function closePerson(){personModal.classList.remove('open');personModal.setAttribute('aria-hidden','true');document.documentElement.classList.remove('person-lock');if(personReturnFocus&&document.contains(personReturnFocus))personReturnFocus.focus();personReturnFocus=null;}
   $('#teamGrid').addEventListener('click',function(e){var card=e.target.closest('[data-type="member"]');if(!card||e.target.closest('.edit-only,[contenteditable="true"]'))return;openPerson(card);});
+  $('#teamGrid').addEventListener('keydown',function(e){var card=e.target.closest('[data-type="member"]');if(!card||e.target!==card||e.target.closest('[contenteditable="true"]'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openPerson(card);}});
   personModal.addEventListener('click',function(e){if(e.target===personModal||e.target.closest('.person-close'))closePerson();else if(e.target.closest('.person-prev'))personRender(personIdx-1);else if(e.target.closest('.person-next'))personRender(personIdx+1);});
+  personModal.addEventListener('touchstart',function(e){var t=e.changedTouches[0];personTouchX=t.clientX;personTouchY=t.clientY;},{passive:true});
+  personModal.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-personTouchX,dy=t.clientY-personTouchY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)personRender(personIdx+(dx<0?1:-1));},{passive:true});
   document.addEventListener('keydown',function(e){if(!personOpen())return;if(e.key==='Escape')closePerson();else if(e.key==='ArrowLeft')personRender(personIdx-1);else if(e.key==='ArrowRight')personRender(personIdx+1);});
 
   /* ============ 建造人员选择（名单取自「人员规划」） ============ */
@@ -1679,5 +1688,6 @@
   document.addEventListener('click',function(e){var el=e.target.closest('button,.px-btn,.anniv-showcase-dot');if(!el)return;el.classList.remove('nf-feedback');void el.offsetWidth;el.classList.add('nf-feedback');});
 })();
 </script>
+<script src="cosmic-showcase.js" defer></script>
 </body>
 </html>
