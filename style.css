@@ -1375,3 +1375,65 @@ html.lb-lock,html.lb-lock body{overflow:hidden!important}
 @media(hover:hover) and (pointer:fine){.simulation-entry:hover::after,.item:hover::after{opacity:1}.simulation-entry:hover{transform:translateY(-3px);border-color:rgba(176,204,255,.45)}}
 @media(max-width:700px){.nf-startrail-hint{right:.75rem;bottom:.65rem;font-size:6px;letter-spacing:.1em}.nf-startrail-canvas{opacity:.82}.nf-planet{opacity:.28;transform:translate(18%,6%) scale(.72)}}
 @media(prefers-reduced-motion:reduce){.bg::after{animation:none}.nf-startrail-canvas{opacity:.65}}
+
+
+/* ===== 建造成员：点击进入全屏人物展览 ===== */
+.hall #teamGrid .item{cursor:zoom-in;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.hall #teamGrid .item .edit-only{cursor:pointer}
+.person-lock{overflow:hidden}
+.person-lightbox{position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;padding:clamp(.5rem,2.5vw,1.5rem);background:radial-gradient(ellipse at 50% 35%,rgba(39,57,91,.92),rgba(4,7,15,.97) 72%);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.person-lightbox.open{display:flex;animation:personFade .35s ease both}
+@keyframes personFade{from{opacity:0}to{opacity:1}}
+.person-lightbox-shell{position:relative;width:min(1100px,100%);max-height:94vh;overflow:auto;padding:clamp(1rem,3vw,2rem);border:1px solid rgba(255,210,74,.48);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.075),transparent 42%),linear-gradient(145deg,rgba(12,23,43,.97),rgba(7,11,23,.98));box-shadow:0 25px 90px rgba(0,0,0,.6),0 0 45px rgba(255,204,89,.12),inset 0 1px 0 rgba(255,255,255,.12)}
+.person-lightbox-shell::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,218,132,.14);border-radius:12px;pointer-events:none}
+.person-lightbox-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,210,74,.3);color:#ffe5a2}
+.person-lightbox-top>div{display:flex;flex-direction:column;gap:.1rem;font-weight:800;letter-spacing:.12em}.person-lightbox-top small{font-size:.62rem;letter-spacing:.2em;color:#aebbd2}
+.person-close{width:40px;height:40px;border:1px solid rgba(255,210,74,.4);border-radius:50%;background:rgba(255,255,255,.06);color:#ffe8b0;font-size:1.1rem;cursor:pointer}
+.person-lightbox-main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);gap:clamp(1rem,3vw,2.5rem);align-items:center;padding:clamp(1rem,3vw,2rem) 0}
+.person-art-frame{position:relative;min-height:360px;height:min(62vh,620px);display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(255,210,74,.35);border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(84,111,165,.24),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.055),rgba(7,14,29,.35));box-shadow:inset 0 0 35px rgba(0,0,0,.3)}
+.person-art-frame::before,.person-art-frame::after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,210,74,.18);clip-path:polygon(0 0,18% 0,18% 1px,1px 1px,1px 18%,0 18%,0 0,100% 0,100% 18%,calc(100% - 1px) 18%,calc(100% - 1px) 1px,82% 1px,82% 0,100% 0,100% 100%,82% 100%,82% calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 82%,100% 82%,100% 100%,0 100%)}
+.person-art{position:relative;z-index:1;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.4));animation:personReveal .55s ease both}
+.person-art[hidden]{display:none}.person-art-frame[data-empty="true"]::after{content:"NO PORTRAIT · 暂无人物图片";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,226,160,.72);font-size:.75rem;letter-spacing:.18em;text-align:center;padding:1rem;background:radial-gradient(circle,rgba(255,210,74,.08),transparent 58%)}
+@keyframes personReveal{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.person-frame-mark{position:absolute;z-index:2;top:12px;left:16px;color:#f5d58e;font-size:.62rem;letter-spacing:.2em;text-shadow:0 1px 8px #000}
+.person-profile-copy{padding:clamp(.5rem,2vw,1.5rem);color:#eaf0ff}.person-profile-kicker{color:#e4c477;font-size:.68rem;letter-spacing:.24em}.person-name{margin:.8rem 0 .5rem;color:#fff0c6;font-size:clamp(1.8rem,4vw,3.2rem);letter-spacing:.12em;text-shadow:0 0 22px rgba(255,211,115,.2);overflow-wrap:anywhere}.person-role{display:inline-block;padding:.35rem .9rem;border:1px solid rgba(255,210,74,.45);border-radius:99px;background:rgba(255,210,74,.09);color:#ffe2a0;font-size:.9rem}.person-profile-copy p{margin:1.4rem 0;color:#b7c2d7;line-height:2}.person-profile-index{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-top:1px solid rgba(255,210,74,.22);border-bottom:1px solid rgba(255,210,74,.22);font-size:.68rem;letter-spacing:.13em;color:#9caac3}.person-profile-index b{color:#f7d78e;font-variant-numeric:tabular-nums}
+.person-profile-actions{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:1.4rem;color:#aab7cf;font-size:.65rem;letter-spacing:.16em}.person-profile-actions button{width:42px;height:42px;border:1px solid rgba(255,210,74,.45);border-radius:50%;background:rgba(255,210,74,.08);color:#ffe5a4;font-size:1.7rem;line-height:1;cursor:pointer}.person-lightbox[data-single="1"] .person-profile-actions{opacity:.35;pointer-events:none}
+.person-lightbox-foot{position:relative;z-index:1;padding-top:1rem;border-top:1px solid rgba(255,210,74,.2);text-align:center;color:#d4bd83;font-size:.8rem;letter-spacing:.12em}
+@media(max-width:700px){.person-lightbox{padding:.45rem}.person-lightbox-shell{max-height:96vh;padding:.85rem;border-radius:13px}.person-lightbox-main{grid-template-columns:1fr;gap:.8rem;padding:1rem 0}.person-art-frame{height:48vh;min-height:220px;max-height:430px}.person-profile-copy{padding:.35rem .3rem}.person-name{font-size:1.7rem;margin:.35rem 0}.person-profile-copy p{margin:.65rem 0;line-height:1.6}.person-profile-actions{margin-top:.7rem}.person-lightbox-foot{font-size:.68rem}}
+
+
+
+/* ===== 建造日志：日期左栏 / 内容右栏的双栏时间轴 ===== */
+.tl{padding-top:.45rem}
+.tl::before{left:117px;top:12px;bottom:12px;width:2px;background:linear-gradient(180deg,rgba(104,225,150,.12),rgba(104,225,150,.72) 18%,rgba(104,225,150,.32) 82%,rgba(104,225,150,.08));box-shadow:0 0 12px rgba(93,211,140,.2)}
+.tl-item{display:grid;grid-template-columns:100px minmax(0,1fr);column-gap:36px;align-items:start;padding:0 0 1.35rem 0}
+.tl-date-rail{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;gap:.32rem;padding:.42rem 0 0;text-align:right;min-width:0;color:var(--muted)}
+.tl-date-rail time{font-family:var(--pixel-font);font-size:.62rem;line-height:1.55;color:#d9e8f8;white-space:normal;overflow-wrap:anywhere}
+.tl-clock{font-size:.65rem;color:#8fa9c8;letter-spacing:.04em}
+.tl-date-rail i{display:block;width:32px;height:1px;margin-top:.18rem;background:linear-gradient(90deg,transparent,rgba(225,198,123,.8));box-shadow:0 0 8px rgba(225,198,123,.3)}
+.tl-node{left:108px;top:13px;width:18px;height:18px}
+.tl-item::before{left:116px;top:28px;bottom:-26px;width:2px;background:linear-gradient(rgba(93,211,140,.68),rgba(93,211,140,.16))}
+.tl-card{grid-column:2;grid-row:1;min-width:0;max-width:none;margin:0;border-color:rgba(147,176,218,.24);transition:border-color .25s,transform .25s,box-shadow .25s}
+.tl-item.first .tl-card{border-color:rgba(93,211,140,.55)}
+.tl-card h3{overflow-wrap:anywhere}
+.tl-item:not(.lit) .tl-node{transform:scale(0)}
+@media(max-width:700px){
+ .tl::before{left:93px}
+ .tl-item{grid-template-columns:76px minmax(0,1fr);column-gap:28px;padding-bottom:1.1rem}
+ .tl-date-rail{padding-top:.35rem;gap:.25rem}
+ .tl-date-rail time{font-size:.56rem}
+ .tl-clock{font-size:.6rem}
+ .tl-date-rail i{width:24px}
+ .tl-node{left:84px;top:12px;width:18px;height:18px}
+ .tl-item::before{left:92px;top:27px;bottom:-22px}
+ .tl-card{padding:.8rem!important}
+}
+@media(max-width:390px){
+ .tl::before{left:81px}
+ .tl-item{grid-template-columns:65px minmax(0,1fr);column-gap:25px}
+ .tl-date-rail time{font-size:.52rem}
+ .tl-clock{font-size:.56rem}
+ .tl-node{left:72px;width:17px;height:17px}
+ .tl-item::before{left:80px}
+}
+@media(prefers-reduced-motion:reduce){.person-lightbox.open,.person-art{animation:none!important}}
