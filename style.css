@@ -1437,3 +1437,53 @@ html.lb-lock,html.lb-lock body{overflow:hidden!important}
  .tl-item::before{left:80px}
 }
 @media(prefers-reduced-motion:reduce){.person-lightbox.open,.person-art{animation:none!important}}
+
+
+/* ===== 在建工程 / 普通建造日志分区 ===== */
+.project-board{
+  margin:0 0 2rem;
+  padding:1.1rem;
+  border:1px solid rgba(117,190,255,.22);
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(74,125,190,.10),rgba(35,54,86,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 34px rgba(0,0,0,.12);
+}
+.project-board-head,.log-archive-head{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  margin-bottom:1rem;
+}
+.project-board-head h3,.log-archive-head h3{font-size:1.18rem;letter-spacing:.04em;margin:.12rem 0}
+.project-board-head p,.log-archive-head p{font-size:.82rem;color:var(--muted);margin:0}
+.project-board-en{font-family:var(--pixel-font);font-size:.52rem;letter-spacing:.12em;color:#9ec9ff}
+.project-list{display:grid;gap:1rem}
+.project-list:empty{display:none}
+.project-list .tl-item{padding-bottom:0;grid-template-columns:88px minmax(0,1fr);column-gap:30px}
+.project-list .tl-date-rail{grid-column:1}
+.project-list .tl-card{grid-column:2}
+.project-list .tl-item::before{bottom:0}
+.project-list .tl-item:last-child::before{display:none}
+.project-list .project-card{border-color:rgba(113,183,255,.32);background:linear-gradient(135deg,rgba(35,76,125,.24),rgba(22,34,58,.35)),var(--glass)}
+.project-list .project-status{color:#a9d7ff;background:rgba(70,142,220,.15);border-color:rgba(117,190,255,.38)}
+.project-list .project-progress-track i{background:linear-gradient(90deg,#4d9fff,#a9d9ff);box-shadow:0 0 14px rgba(91,169,255,.35);transition:width .25s ease}
+.project-edit-hint{display:block;color:#9ec9ff;font-size:.68rem;margin-top:.45rem}
+.project-edit-hint.edit-only{display:none}
+body.editing .project-edit-hint.edit-only{display:block}
+.project-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;
+  min-height:116px;padding:1.2rem;text-align:center;border:1px dashed rgba(145,180,225,.25);
+  border-radius:10px;color:var(--muted);background:rgba(0,0,0,.08)
+}
+.project-empty span{font-size:1.35rem;color:#9ec9ff}
+.project-empty strong{color:var(--text);font-size:.9rem}
+.project-empty small{font-size:.75rem}
+.log-archive-head{margin:1.5rem 0 .8rem;padding-top:1.1rem;border-top:1px solid rgba(145,180,225,.2)}
+.log-archive-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+#projectList [data-project-field="progress"]{min-width:2.5em;display:inline-block;text-align:right}
+body.editing #projectList [data-project-field="progress"]{outline:1px dashed rgba(255,210,74,.55);outline-offset:3px;cursor:text}
+@media(max-width:600px){
+  .project-board{padding:.8rem;margin-bottom:1.5rem}
+  .project-board-head,.log-archive-head{align-items:flex-start;flex-direction:column}
+  .project-board-head .px-btn{align-self:flex-start}
+  .project-list .tl-item{grid-template-columns:65px minmax(0,1fr);column-gap:25px}
+  .log-archive-actions{width:100%}
+}

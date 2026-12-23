@@ -409,6 +409,28 @@
         <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
         <button class="px-btn small gray edit-only" data-act="log-sort" type="button">⇅ 按日期排序</button>
       </div>
+      <div class="project-board">
+        <div class="project-board-head">
+          <div>
+            <span class="project-board-en">PROJECTS IN PROGRESS</span>
+            <h3>在建工程</h3>
+            <p>持续更新施工进度，达到 100% 后自动归档到普通建造日志。</p>
+          </div>
+          <button class="px-btn small edit-only" data-act="add-project" type="button">＋ 添加在建项目</button>
+        </div>
+        <div class="project-list" id="projectList"></div>
+      </div>
+      <div class="log-archive-head">
+        <div>
+          <span class="project-board-en">COMPLETED BUILD RECORDS</span>
+          <h3>普通建造日志</h3>
+          <p>收录已完成的建设节点与城市成长记录。</p>
+        </div>
+        <div class="log-archive-actions">
+          <button class="px-btn small edit-only" data-act="add-log" type="button">＋ 添加日志</button>
+          <button class="px-btn small gray edit-only" data-act="log-sort" type="button">⇅ 按日期排序</button>
+        </div>
+      </div>
       <div class="tl-filters" data-g="log">
         <button class="chip active" data-act="filter" data-f="all" type="button">全部</button>
         <button class="chip" data-act="filter" data-f="建筑" type="button">建筑</button>
@@ -587,7 +609,7 @@
           (project ? '<span class="project-status" data-project-field="status" data-edit contenteditable="false">' + esc(o.status || '建设中') + '</span>' : '') +
         '</div>' +
         '<h3 data-edit contenteditable="false">' + esc(o.title || '') + '</h3>' +
-        (project ? '<div class="project-progress"><div class="project-progress-head"><span>总体建设进度</span><strong data-project-field="progress" data-edit contenteditable="false">' + progress + '%</strong></div><div class="project-progress-track"><i style="width:' + progress + '%"></i></div></div><div class="project-facts">' +
+        (project ? '<div class="project-progress"><div class="project-progress-head"><span>总体建设进度</span><strong data-project-field="progress" data-edit contenteditable="false" role="textbox" aria-label="工程进度，编辑模式下填写百分比">' + progress + '%</strong></div><div class="project-progress-track"><i style="width:' + progress + '%"></i></div><small class="project-edit-hint edit-only">编辑进度至 100% 并移出输入焦点，即自动归档</small></div><div class="project-facts">' +
           '<div><small>建设地点</small><span data-project-field="location" data-edit contenteditable="false">' + esc(o.location || '待补充') + '</span></div>' +
           '<div><small>当前阶段</small><span data-project-field="phase" data-edit contenteditable="false">' + esc(o.phase || '待确定') + '</span></div>' +
           '<div><small>预计完工</small><span data-project-field="target" data-edit contenteditable="false">' + esc(o.target || '待定') + '</span></div>' +
@@ -630,13 +652,13 @@
 
   /* ============ 周年庆专题：复用真实日志、作品与成员数据 ============ */
   function renderAnniversary(){
-    var d = currentData || {}, logs = (d.logs || []).slice().filter(function(x){ return x && (x.date || x.title); });
+    var d = currentData || {}, logs = (d.logs || []).slice().filter(function(x){ return x && x.kind !== 'project' && (x.date || x.title); });
     logs.sort(function(a,b){ return String(a.date || '').localeCompare(String(b.date || '')); });
     var gallery = (d.gallery || []).filter(function(x){ return x && x.name; });
     var team = (d.team || []).filter(function(x){ return x && x.name; });
     var stats = $('#annivStats');
     if(stats) stats.innerHTML = [
-      [gallery.length, '收录城市作品'], [logs.length, '记录建设节点'], [team.length, '同行建设成员']
+      [gallery.length, '收录城市作品'], [(d.logs || []).filter(function(x){ return !x || x.kind !== 'project'; }).length, '记录建设节点'], [team.length, '同行建设成员']
     ].map(function(x){ return '<div class="anniv-stat"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
     var timeline = $('#annivTimeline');
     if(timeline){
@@ -695,12 +717,26 @@
     $('#galGrid').innerHTML  = (d.gallery || []).map(tplGal).join('');
     $('#teamGrid').innerHTML = (d.team || []).map(tplMember).join('');
 
-    var tl = $('#tl');
+    var tl = $('#tl'), projectList = $('#projectList');
+    var allLogData = (d.logs || []).map(function(x){
+      if(x && x.kind === 'project' && Number(x.progress || 0) >= 100){
+        x.kind = 'log'; x.stage = x.stage || '竣工归档';
+        x.body = (x.body || '') + (x.body ? '\n\n' : '') + '项目已完成，系统已自动归档至普通建造日志。';
+      }
+      return x;
+    });
+    d.logs = allLogData;
+    var logItems = allLogData.filter(function(x){ return !x || x.kind !== 'project'; });
+    var projectItems = allLogData.filter(function(x){ return x && x.kind === 'project'; });
     if(tl){
-      tl.innerHTML = (d.logs || []).map(tplLog).join('');
+      tl.innerHTML = logItems.map(tplLog).join('');
       renderLog();
-      observeLog();
     }
+    if(projectList){
+      projectList.innerHTML = projectItems.map(tplLog).join('') || '<div class="project-empty"><span>✧</span><strong>目前没有在建项目</strong><small>新的建设计划可以从这里开始记录。</small></div>';
+      renderProjects();
+    }
+    observeLog();
 
     $$('.img-wrap img').forEach(syncImg);
     renderCards('mod'); renderCards('gal');
@@ -844,7 +880,7 @@
       };
     });
 
-    d.logs = $$('#tl .tl-item').map(function(it){
+    d.logs = $$('#tl .tl-item, #projectList .tl-item').map(function(it){
       var time = $('time', it);
       var stage = $('.stage', it);
       var cat = $('.cat-chip', it);
@@ -1359,6 +1395,20 @@
       c.setAttribute('data-n', f === 'all' ? n : all.filter(function(it){ return it.getAttribute('data-cat') === f; }).length);
     });
   }
+  function renderProjects(){
+    var board = $('#projectList'); if(!board) return;
+    var items = $$('.tl-item', board);
+    items.forEach(function(it, i){
+      var progress = Math.max(0, Math.min(100, Number(it.getAttribute('data-progress')) || 0));
+      var p = $('[data-project-field="progress"]', it);
+      var bar = $('.project-progress-track i', it);
+      if(p && !p.matches(':focus')) p.textContent = progress + '%';
+      if(bar) bar.style.width = progress + '%';
+      it.classList.toggle('first', i === 0);
+      it.classList.toggle('last', i === items.length - 1);
+      var card = $('.tl-card', it); if(card) card.classList.toggle('has-img', !!$('.img-wrap', card));
+    });
+  }
   function replayLog(){
     var k = 0;
     $$('.tl-item:not([hidden]) .tl-card').forEach(function(c){
@@ -1384,11 +1434,12 @@
     var d = new Date();
     return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
-  function openLogForm(){
-    $('#lfKind').value = 'log'; $('#lfDate').value = todayStr(); $('#lfTime').value = ''; $('#lfStage').value = ''; $('#lfCat').value = CATS[0];
+  function openLogForm(kind){
+    $('#lfKind').value = kind || 'log'; $('#lfDate').value = todayStr(); $('#lfTime').value = ''; $('#lfStage').value = ''; $('#lfCat').value = CATS[0];
     $('#lfTitle').value = ''; $('#lfBody').value = ''; $('#lfImg').value = ''; $('#lfMsg').textContent = '';
     $('#lfLocation').value = ''; $('#lfProgress').value = 0; $('#lfStatus').value = '建设中'; $('#lfPhase').value = ''; $('#lfTarget').value = '';
-    $('#lfProjectFields').hidden = true; fillPickList($('#lfBuilders'), []);
+    var isProject = $('#lfKind').value === 'project';
+    $('#lfProjectFields').hidden = !isProject; $('#logFormEl h2').textContent = isProject ? '＋ 新建在建工程档案' : '＋ 添加建造日志'; fillPickList($('#lfBuilders'), []);
     modal.classList.add('open');
     setTimeout(function(){ $('#lfTitle').focus(); }, 60);
   }
@@ -1412,16 +1463,68 @@
       kind: $('#lfKind').value, location: $('#lfLocation').value.trim(), progress: Math.max(0, Math.min(100, Number($('#lfProgress').value) || 0)),
       status: $('#lfStatus').value, phase: $('#lfPhase').value.trim(), target: $('#lfTarget').value
     };
-    var tl = $('#tl');
+    var isProject = o.kind === 'project';
+    if(isProject && o.progress >= 100){
+      o.kind = 'log'; o.stage = o.stage || '竣工归档';
+      o.body = (o.body || '') + (o.body ? '\n\n' : '') + '项目已完成，系统已自动归档至普通建造日志。';
+    }
+    var target = o.kind === 'project' ? $('#projectList') : $('#tl');
     if(curFilter !== 'all' && curFilter !== o.cat) curFilter = 'all';
-    tl.insertAdjacentHTML('afterbegin', tplLog(o));
-    var it = tl.firstElementChild;
+    target.insertAdjacentHTML('afterbegin', tplLog(o));
+    var it = target.firstElementChild;
     var imgEl = $('img', it); if(imgEl) syncImg(imgEl);
-    sortLog(); renderLog(); observeOne(it);
-    prep($('.tl-card', it), 0);
+    if(o.kind === 'project'){ renderProjects(); }
+    else { sortLog(); renderLog(); }
+    observeOne(it); prep($('.tl-card', it), 0);
     applyEditingState();
-    renderStats(false); closeLogForm(); toast(o.kind === 'project' ? '✓ 工程档案已添加' : '✓ 日志已添加');
+    renderStats(false); closeLogForm();
+    toast(isProject && o.progress < 100 ? '✓ 在建项目已添加' : (isProject ? '✓ 进度达到 100%，已自动归档' : '✓ 日志已添加'));
     it.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  function archiveProjectItem(it){
+    if(!it || it.getAttribute('data-kind') !== 'project') return;
+    var progressEl = $('[data-project-field="progress"]', it);
+    var raw = progressEl ? textOf(progressEl).replace(/[^0-9.]/g, '') : it.getAttribute('data-progress');
+    var progress = Math.max(0, Math.min(100, Number(raw) || 0));
+    if(progress < 100) return;
+    var stage = $('.stage', it);
+    var title = $('h3', it), body = $('.desc', it), time = $('time', it), cat = $('.cat-chip', it);
+    var img = $('.img-wrap img', it);
+    var completed = {
+      kind:'log', date:time ? textOf(time) : it.getAttribute('data-date') || todayStr(),
+      time:it.getAttribute('data-time') || '', stage:stage ? textOf(stage) : '竣工归档',
+      cat:cat ? textOf(cat) : it.getAttribute('data-cat') || '建筑',
+      title:title ? textOf(title) : '建设项目完工',
+      body:(body ? textOf(body) : '') + ((body && textOf(body)) ? '\n\n' : '') + '项目已完成，系统已自动归档至普通建造日志。',
+      builders:buildersOf(it), img:img ? (img.getAttribute('src') || '') : ''
+    };
+    var archived = document.createElement('div');
+    archived.innerHTML = tplLog(completed);
+    var newItem = archived.firstElementChild;
+    $('#tl').insertAdjacentElement('afterbegin', newItem);
+    it.remove();
+    var newImg = $('img', newItem); if(newImg) syncImg(newImg);
+    sortLog(); renderLog(); renderProjects(); observeOne(newItem);
+    prep($('.tl-card', newItem), 0); applyEditingState(); renderStats(false);
+    toast('✓ 项目已达到 100%，自动转入普通建造日志');
+  }
+  document.addEventListener('input', function(e){
+    var p = e.target && e.target.closest ? e.target.closest('#projectList [data-project-field="progress"]') : null;
+    if(!p) return;
+    var card = p.closest('.tl-item'), bar = $('.project-progress-track i', card);
+    var value = Math.max(0, Math.min(100, Number(textOf(p).replace(/[^0-9.]/g,'')) || 0));
+    if(bar) bar.style.width = value + '%';
+  });
+  document.addEventListener('focusout', function(e){
+    var p = e.target && e.target.closest ? e.target.closest('#projectList [data-project-field="progress"]') : null;
+    if(!p || !editing) return;
+    var it = p.closest('.tl-item');
+    var value = Math.max(0, Math.min(100, Number(textOf(p).replace(/[^0-9.]/g,'')) || 0));
+    it.setAttribute('data-progress', value);
+    p.textContent = value + '%';
+    var bar = $('.project-progress-track i', it); if(bar) bar.style.width = value + '%';
+    if(value >= 100) archiveProjectItem(it);
   });
 
   /* 点击（日志） */
@@ -1450,14 +1553,15 @@
     }
     if(!editing) return;
     var it = b.closest('.tl-item');
-    if(act === 'add-log'){ openLogForm(); }
+    if(act === 'add-log'){ openLogForm('log'); }
+    else if(act === 'add-project'){ openLogForm('project'); }
     else if(act === 'log-sort'){ sortLog(); renderLog(); toast('已按日期排序'); }
     else if(act === 'log-cat'){
       var i = (CATS.indexOf(b.textContent.trim()) + 1) % CATS.length;
       b.textContent = CATS[i]; b.setAttribute('data-c', CATS[i]); renderLog();
     }
     else if(act === 'log-del'){
-      if(confirm('确定删除这条日志吗？')){ it.remove(); renderLog(); renderStats(false); }
+      if(confirm('确定删除这条记录吗？')){ it.remove(); if(it.closest('#projectList')) renderProjects(); else renderLog(); renderStats(false); }
     }
     else if(act === 'log-addimg'){
       var url = prompt('请输入图片链接（图床 URL，可先留空稍后再填）：', '');
