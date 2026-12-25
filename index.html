@@ -277,33 +277,33 @@
       </div>
       <div class="anniv-video-grid" aria-label="南风市周年庆视频专区">
         <article class="anniv-video-card glass">
-          <div class="anniv-video-frame" data-bvid="" data-page="1">
+          <div class="anniv-video-frame" data-bvid="BV1DwSMzmE9E" data-page="1" data-aid="117845681904597" data-cid="44759975637">
             <div class="anniv-video-placeholder">
               <span class="anniv-video-play" aria-hidden="true">▶</span>
-              <strong>周年庆混剪视频即将上线</strong>
+              <strong>南风市周年庆混剪 01</strong>
               <small>VIDEO 01 · CITY ANNIVERSARY MIX</small>
             </div>
             <iframe title="南风市周年庆混剪视频" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
           <div class="anniv-video-copy">
             <span>VIDEO 01 / CITY MEMORY</span>
-            <h3>南风市周年庆混剪</h3>
+            <h3>南风市周年庆混剪 01</h3>
             <p>从城市初建到灯火相连，回顾南风市一路走来的建设瞬间。</p>
           </div>
         </article>
         <article class="anniv-video-card glass">
-          <div class="anniv-video-frame" data-bvid="" data-page="1">
+          <div class="anniv-video-frame" data-bvid="BV1P7SMzqELY" data-page="1" data-aid="117845715325213" data-cid="44760171049">
             <div class="anniv-video-placeholder">
               <span class="anniv-video-play" aria-hidden="true">▶</span>
-              <strong>社团成员祝福视频即将上线</strong>
+              <strong>南风市周年庆混剪 02 · 祝福寄语</strong>
               <small>VIDEO 02 · COMMUNITY GREETINGS</small>
             </div>
             <iframe title="南风市社团成员周年庆祝福视频" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
           <div class="anniv-video-copy">
             <span>VIDEO 02 / PEOPLE &amp; STORIES</span>
-            <h3>社团成员祝福特辑</h3>
-            <p>收录建设者与社团成员的祝福、寄语和幕后花絮。</p>
+            <h3>南风市周年庆混剪 02 · 祝福寄语</h3>
+            <p>记录周年庆特别寄语，以及建设者与同行伙伴送来的祝福。</p>
           </div>
         </article>
       </div>
@@ -1807,7 +1807,13 @@
     var iframe = frame.querySelector('iframe');
     var placeholder = frame.querySelector('.anniv-video-placeholder');
     if(!iframe) return;
-    iframe.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(bvid) + '&page=' + page + '&autoplay=0&danmaku=0';
+    var aid = (frame.getAttribute('data-aid') || '').trim();
+    var cid = (frame.getAttribute('data-cid') || '').trim();
+    iframe.src = 'https://player.bilibili.com/player.html?isOutside=true'
+      + (aid ? '&aid=' + encodeURIComponent(aid) : '')
+      + '&bvid=' + encodeURIComponent(bvid)
+      + (cid ? '&cid=' + encodeURIComponent(cid) : '')
+      + '&page=' + page + '&autoplay=0&danmaku=0';
     iframe.hidden = false;
     if(placeholder) placeholder.hidden = true;
     frame.classList.add('is-loaded');
