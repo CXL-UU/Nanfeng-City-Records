@@ -1487,3 +1487,21 @@ body.editing #projectList [data-project-field="progress"]{outline:1px dashed rgb
   .project-list .tl-item{grid-template-columns:65px minmax(0,1fr);column-gap:25px}
   .log-archive-actions{width:100%}
 }
+
+
+/* ===== 周年纪念馆：永久档案与历届收藏 ===== */
+.anniv-archive-stamp{width:min(230px,70%);margin:1.35rem auto 1.1rem;padding:.75rem 1rem;border:1px solid rgba(255,210,74,.55);background:linear-gradient(135deg,rgba(255,210,74,.16),rgba(255,255,255,.035));display:flex;flex-direction:column;gap:.12rem;box-shadow:0 0 28px rgba(255,210,74,.08),inset 0 0 18px rgba(255,210,74,.05)}
+.anniv-archive-stamp span{font-size:.7rem;letter-spacing:.25em;color:#ffe7a6}.anniv-archive-stamp b{font-size:1.15rem;letter-spacing:.12em;color:#fff0bb}.anniv-archive-stamp small{font: .55rem var(--pixel-font);color:#d9c18a;letter-spacing:.12em}
+.anniv-edition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.anniv-edition{display:flex;align-items:center;gap:1.1rem;padding:1.2rem;min-width:0;border:1px solid rgba(255,210,74,.25);background:linear-gradient(135deg,rgba(255,210,74,.09),rgba(16,27,44,.5))}
+.anniv-edition-number{width:76px;height:76px;flex:none;display:grid;place-items:center;border:1px solid rgba(255,210,74,.5);background:rgba(255,210,74,.08);color:#ffe5a0;font:1.15rem var(--pixel-font);box-shadow:inset 0 0 18px rgba(255,210,74,.08)}
+.anniv-edition-copy{min-width:0}.anniv-edition-copy>span{font:.52rem var(--pixel-font);color:var(--gold);letter-spacing:.08em}.anniv-edition-copy h3{margin:.35rem 0;color:#fff0bb;font-size:1.08rem}.anniv-edition-copy p{color:#cbd4e7;font-size:.82rem}.anniv-edition-copy b{display:block;margin-top:.45rem;color:#f2d995;font-size:.75rem}.anniv-edition.is-future{opacity:.78;border-style:dashed}.anniv-edition.is-future .anniv-edition-number{color:#b9c5d8;border-color:rgba(185,197,216,.35);background:rgba(185,197,216,.05)}.anniv-edition.is-future .anniv-edition-copy>span,.anniv-edition.is-future .anniv-edition-copy b{color:#b9c5d8}
+@media(max-width:700px){.anniv-edition-grid{grid-template-columns:1fr}.anniv-edition{padding:1rem}.anniv-edition-number{width:62px;height:62px;font-size:1rem}}
+html[data-theme="day"] .anniv-archive-stamp{background:linear-gradient(135deg,#f6f0dc,#edf1e8);border-color:#c8b77f;box-shadow:0 8px 22px rgba(47,68,79,.08)}
+html[data-theme="day"] .anniv-archive-stamp span,html[data-theme="day"] .anniv-archive-stamp b{color:#52675e}
+html[data-theme="day"] .anniv-archive-stamp small{color:#8a744d}
+html[data-theme="day"] .anniv-edition{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(232,238,232,.9));border-color:rgba(168,135,77,.28)}
+html[data-theme="day"] .anniv-edition-copy h3{color:#344c56}
+html[data-theme="day"] .anniv-edition-copy p{color:#596d78}
+html[data-theme="day"] .anniv-edition-copy b,html[data-theme="day"] .anniv-edition-copy>span{color:#71866f}
+html[data-theme="day"] .anniv-edition-number{color:#657f72;border-color:rgba(117,139,157,.3);background:rgba(120,155,145,.08)}
